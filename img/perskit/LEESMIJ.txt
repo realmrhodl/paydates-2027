@@ -1,0 +1,36 @@
+Paydates.nl — huisstijlkleuren
+Lettertype: Poppins (Regular, Medium, SemiBold, Bold)
+
+Paydates paars     #7351c0    Hoofdkleur, knoppen, links
+Header             #6849ad    Topnavigatie
+Paars donker       #5b3ba3    Hover / donker accent
+Paars donkerder    #462d7e    Diepe achtergrond
+Paars licht        #a089d4    Licht accent
+Paars lichter      #cdc1e9    Zachtere vlakken
+Goud               #EEBD22    VIP ads, highlights
+Tekst              #343a40    Lopende tekst
+Achtergrond        #edf0f7    Pagina-achtergrond
+Vlak licht         #f8f9fc    Kaarten / lichte vlakken
+Lijn               #dfe4f1    Randen en scheidingen
+Wit                #FFFFFF    Kaarten, tekst op paars
+
+Logo
+- logo-wit.png          Wit icoon, transparant — op donkere of paarse achtergrond
+- logo-paars.png        Paars icoon, transparant — op lichte achtergrond
+- logo-op-paars.png     Wit icoon op paars vlak
+- logo-op-wit.png       Paars icoon op wit vlak
+- woordmerk-licht.png   Icoon + woordmerk, wit op paars
+- woordmerk-donker.png  Icoon + woordmerk, paars/donker op wit
+- app-icon-512.png      App-icoon 512×512
+- apple-touch-icon-180.png
+- favicon-32.png / favicon.ico
+
+Beeld
+- og-beeld.jpg                  Social/header-beeld 1200×630
+- screenshot-homepage-desktop.jpg
+- screenshot-homepage-mobiel.jpg
+- screenshot-advertentie-desktop.jpg
+- screenshot-advertentie-mobiel.jpg
+
+Gebruik het beeld met bronvermelding Paydates.nl. Verander de kleuren of verhoudingen van het logo niet.
+Paydates is een merk van Forest Road Capital B.V. Paydates.nl wordt geëxploiteerd door Forest Road B.V., Amsterdam.
