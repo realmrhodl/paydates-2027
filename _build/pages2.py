@@ -167,7 +167,7 @@ $('#ad').innerHTML=`
    <button type="button" data-bump="${x.id}" data-bump-name="${esc(x.n)}" class="btn btn-pd w-full mt-3"><i class="fa fa-circle-arrow-up"></i> Omhoog plaatsen</button>
    <div class="flex justify-center gap-4 mt-2 text-[11px] text-ink-muted"><span><i class="fa fa-phone mr-1"></i>Bellen</span><span><i class="fa fa-comment-sms mr-1"></i>SMS 3010</span><span><a href="credits.html" class="hover:text-pd"><i class="fa fa-coins mr-1"></i>Credits</a></span></div>
   </div>
-  <a href="adverteren.html#vip" class="adc adc-gold flex-col p-4"><div class="text-[11px] font-bold tracking-[.2em] text-gold">VIP BOOST</div><div class="text-[17px] font-bold mt-1">Ook zo zichtbaar worden?</div><p class="text-[12px] text-white/80 mt-1">Sta bovenaan in jouw stad met een gouden kader.</p><span class="adbtn shine py-2 mt-3 text-[12px]">Bekijk VIP</span></a>
+  <a href="adverteren.html#vip" class="adc adc-gold flex-col p-4"><div class="text-[11px] font-bold tracking-[.2em] text-gold">VIP ADS</div><div class="text-[17px] font-bold mt-1">Ook zo zichtbaar worden?</div><p class="text-[12px] text-white/80 mt-1">Sta bovenaan in jouw stad met een gouden kader.</p><span class="adbtn shine py-2 mt-3 text-[12px]">Bekijk VIP</span></a>
  </aside>
 </div>
 <section class="mt-6"><div class="flex items-end justify-between mb-3"><h2 class="text-[15px] font-semibold text-[#212529]">Vergelijkbare advertenties</h2><a href="${cityPage(x.c)}" class="text-[12px] text-pd">Meer in ${esc(x.c)} <i class="fa fa-angle-right"></i></a></div>

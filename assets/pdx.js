@@ -46,7 +46,7 @@ function seed(){
     const id='u_l'+x.id, un=(String(x.n||'user').toLowerCase().replace(/[^a-z0-9]+/g,'')||'user')+x.id;
     const k=pick(kyc);
     users.push({id,username:un,name:x.n||un,email:un+'@demo.paydates.test',pw:'demo',role:i%9===0?'bedrijf':'adverteerder',status:pick(st),credits:Math.floor(rnd()*60)*10,kyc:k,created:daysAgo(30+Math.floor(rnd()*700)),lastLogin:daysAgo(Math.floor(rnd()*40)),city:x.c||'',marketing:rnd()>.35,notes:[],bv:'bv_forest',listingId:x.id});
-    ads.push({id:'a_l'+x.id,listingId:x.id,owner:id,title:x.s||x.n,cat:x.g||'Vrouw',type:x.t||'Escort',city:x.c||'',status:'live',mod:'goedgekeurd',created:daysAgo(20+Math.floor(rnd()*300)),expires:daysAgo(-Math.floor(5+rnd()*25)),bumps:Math.floor(rnd()*9),top:false,vip:!!x.vip,views:Math.floor(200+rnd()*4000),clicks:Math.floor(10+rnd()*300),img:x.img||''});
+    ads.push({id:'a_l'+x.id,listingId:x.id,owner:id,title:x.s||x.n,cat:x.g||'Vrouw',type:x.t||'Escort',city:x.c||'',status:'live',mod:'goedgekeurd',created:daysAgo(20+Math.floor(rnd()*300)),expires:daysAgo(-Math.floor(5+rnd()*25)),bumps:Math.floor(rnd()*9),top:false,vip:!!(x.vip||x.top),views:Math.floor(200+rnd()*4000),clicks:Math.floor(10+rnd()*300),img:x.img||''});
   });
   // klanten
   ['jeroen','mark84','sven_utr','dennis','tom.nl','bas_r','kevin','rick','niels','lars'].forEach((n,i)=>users.push({id:'u_k'+i,username:n,name:n,email:n.replace(/[^a-z0-9]/g,'')+'@demo.paydates.test',pw:'demo',role:'klant',status:i===7?'verbannen':'actief',credits:Math.floor(rnd()*30)*10,kyc:'geen',created:daysAgo(Math.floor(rnd()*500)),lastLogin:daysAgo(Math.floor(rnd()*60)),city:pick(['Amsterdam','Rotterdam','Den Haag','Utrecht','Eindhoven','Groningen']),marketing:rnd()>.5,notes:[],bv:'bv_forest'}));
@@ -59,11 +59,11 @@ function seed(){
     users, ads, kyc:kycq,
     bv:[
       {id:'bv_forest',legal:'Forest Road B.V.',trade:'Paydates.nl',kvk:'97957232',btw:'NL868303550B01',address:'Herengracht 449A, 1017 BR Amsterdam',email:'support@paydates.nl',invoicePrefix:'PD',primary:true,brands:['Paydates.nl','Paydates Chat','Seksclubs & privéhuizen'],note:'Exploitant volgens bedrijfsinformatie.html'},
-      {id:'bv_brand',legal:'Forest Road Capital B.V.',trade:'Merkhouder Paydates®',kvk:'',btw:'',address:'',email:'support@paydates.nl',invoicePrefix:'',primary:false,brands:['Merk Paydates® (handelsmerk)'],note:'Merkhouder volgens bedrijfsinformatie.html. KvK/BTW nog aanvullen.'},
+      {id:'bv_brand',legal:'Forest Road Capital B.V.',trade:'Merkhouder Paydates',kvk:'',btw:'',address:'',email:'support@paydates.nl',invoicePrefix:'',primary:false,brands:['Merk Paydates'],note:'Merkhouder volgens bedrijfsinformatie.html. KvK/BTW nog aanvullen.'},
       {id:'bv_highclass',legal:'(HighClass – nog vast te stellen)',trade:'HighClass',kvk:'',btw:'',address:'',email:'support@paydates.nl',invoicePrefix:'HC',primary:false,brands:[],note:'Placeholder voor later; geen gegevens verzonnen.'}
     ],
     ownership:{default:'bv_forest',assets:[
-      {k:'domein paydates.nl',bv:'bv_forest'},{k:'merk Paydates®',bv:'bv_brand'},{k:'advertenties & credits',bv:'bv_forest'},{k:'facturatie & btw',bv:'bv_forest'},{k:'Paydates Chat',bv:'bv_forest'},{k:'Seksclubs-database',bv:'bv_forest'},{k:'Sponsorship & banners',bv:'bv_forest'},{k:'HighClass (toekomst)',bv:'bv_highclass'}]},
+      {k:'domein paydates.nl',bv:'bv_forest'},{k:'merk Paydates',bv:'bv_brand'},{k:'advertenties & credits',bv:'bv_forest'},{k:'facturatie & btw',bv:'bv_forest'},{k:'Paydates Chat',bv:'bv_forest'},{k:'Seksclubs-database',bv:'bv_forest'},{k:'Sponsorship & banners',bv:'bv_forest'},{k:'HighClass (toekomst)',bv:'bv_highclass'}]},
     pay:{
       live:false,
       methods:[
@@ -117,16 +117,16 @@ function seed(){
 
 /* migratie: velden die de live Paydates-admin/-account ook heeft (zonder reset van bestaande demo-data) */
 function migrate(d){
-  if(d.m>=8)return false;
+  if(d.m>=9)return false;
   if(!(d.m>=5)){
   const r=d.pay.rates; if(r.bump===8)r.bump=20; if(r.adPrice==null)r.adPrice=0; if(r.bump10==null)r.bump10=150; if(r.autoBumpDay==null)r.autoBumpDay=15;
   /* V2-verdienmodel (concept): laagdrempelig instappen via 1× bellen/SMS, schalen via bundels, groot geld bij bedrijven */
   d.pay.agencyPlans=d.pay.agencyPlans||[
     {k:'agency_s',t:'Agency S',eur:99,profiles:10,features:['Tot 10 profielen onder 1 account','Bedrijfslabel + logo','1 factuur per maand']},
     {k:'agency_m',t:'Agency M',eur:249,profiles:30,features:['Tot 30 profielen','Inclusief 30 omhoog-acties per maand','Statistieken per profiel']},
-    {k:'agency_l',t:'Agency L',eur:499,profiles:999,features:['Onbeperkt profielen','Inclusief 1 TOP-plek per dag','Vaste accountmanager']}];
+    {k:'agency_l',t:'Agency L',eur:499,profiles:999,features:['Onbeperkt profielen','Inclusief 1 VIP ad','Vaste accountmanager']}];
   d.pay.model=d.pay.model||{target:50000,rows:[
-    ['sms','Omhoog via bellen/SMS (1×, €2)',3000,2],['bump10','Bundel 10× omhoog (150 cr = €15)',200,15],['top','TOP-plaatsing per dag (€5)',400,5],['vip','VIP 7 dagen (€30)',150,30],
+    ['sms','Omhoog via bellen/SMS (1×, €2)',3000,2],['bump10','Bundel 10× omhoog (150 cr = €15)',200,15],['vip','VIP ads 7 dagen (€30)',150,30],
     ['credits','Overige creditbundels (gem. €50)',100,50],['agency_s','Agency S (€99/mnd)',40,99],['agency_m','Agency M (€249/mnd)',25,249],['agency_l','Agency L (€499/mnd)',12,499],
     ['club_p','Club Premium (€49/mnd)',80,49],['club_s','Club Spotlight (€99/mnd)',25,99],['banner','Banners (gem. €99/mnd)',40,99],['sponsor','Homepage-sponsorweek (€1.000)',4,1000]]};
   d.cats=d.cats||[['Vrouw','Vrouwen','vrouwen'],['Man','Mannen','mannen'],['Shemale','Shemales','shemales'],['Stel','Stellen','stellen'],['Trans','Trans','trans']].map((c,i)=>({id:'cat_'+c[2],k:c[0],t:c[1],slug:c[2],active:true,order:i+1}));
@@ -158,7 +158,27 @@ function migrate(d){
     (d.reviews||[]).forEach(r=>{if(r.text&&r.text.endsWith(' (demo)'))r.text=r.text.slice(0,-7);});
     (d.reports||[]).forEach(r=>{if(r.text)r.text=r.text.replace(' (demo-melding).','.');});
     (d.support||[]).forEach(t=>{if(t.text)t.text=t.text.replace(' (demo-ticket).','.');});
-    d.m=8; return true;
+    d.m=8;
+  }
+  /* m9: TOP-plaatsing en VIP samengevoegd tot VIP ads (bestaande VIP-prijs: 300 cr / 7 dagen) */
+  if(!(d.m>=9)){
+    (d.ads||[]).forEach(a=>{
+      if(a.top && !a.vip){
+        a.vip=true;
+        if(a.topUntil && !a.vipUntil) a.vipUntil=a.topUntil;
+      }
+      if(a.top) a.top=false;
+    });
+    if(d.pay && d.pay.model && Array.isArray(d.pay.model.rows)){
+      d.pay.model.rows=d.pay.model.rows.filter(r=>r[0]!=='top');
+      d.pay.model.rows.forEach(r=>{ if(r[0]==='vip') r[1]='VIP ads 7 dagen (€30)'; });
+    }
+    if(d.pay && d.pay.agencyPlans){
+      d.pay.agencyPlans.forEach(pl=>{
+        if(Array.isArray(pl.features)) pl.features=pl.features.map(f=>String(f).replace('1 TOP-plek per dag','1 VIP ad'));
+      });
+    }
+    d.m=9; return true;
   }
   return false;
 }

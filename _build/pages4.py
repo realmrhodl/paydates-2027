@@ -36,7 +36,7 @@ bi='''<table class="w-full text-[14px]"><tbody class="divide-y divide-line">
 <tr><td class="py-2.5 pr-4 text-ink-muted">Adres</td><td>Herengracht 449A, 1017 BR Amsterdam</td></tr>
 <tr><td class="py-2.5 pr-4 text-ink-muted">KvK-nummer</td><td>97957232</td></tr>
 <tr><td class="py-2.5 pr-4 text-ink-muted">E-mail</td><td><a href="mailto:support@paydates.nl">support@paydates.nl</a> · <a href="mailto:support@paydates.nl">support@paydates.nl</a></td></tr>
-<tr><td class="py-2.5 pr-4 text-ink-muted">Merk</td><td>Paydates<sup>®</sup> is een geregistreerd handelsmerk van Forest Road Capital B.V.</td></tr></tbody></table>
+<tr><td class="py-2.5 pr-4 text-ink-muted">Merk</td><td>Paydates is een merk van Forest Road Capital B.V.</td></tr></tbody></table>
 <h2>Wat Paydates.nl is</h2><p>Paydates.nl is een advertentieplatform. Wij bemiddelen niet en zijn geen partij bij afspraken tussen adverteerders en bezoekers. Adverteerders zijn zelf verantwoordelijk voor hun advertentie en hun dienstverlening.</p>
 <h2>Melden</h2><p>Zie je een advertentie die niet klopt, of vermoed je mensenhandel, dwang of minderjarigheid? <a href="melden.html">Meld het direct</a>. Bij acuut gevaar bel je 112; anoniem melden kan bij Meld Misdaad Anoniem (0800-7000).</p>'''
 doc('bedrijfsinformatie.html','Bedrijfsinformatie – Forest Road B.V. | Paydates.nl','Bedrijfsgegevens van Paydates.nl: exploitant Forest Road B.V., Amsterdam.','Bedrijfsinformatie','',bi,'legal',[('Bedrijfsinformatie',None)])

@@ -14,7 +14,7 @@
   var id=900000+Math.abs([].reduce.call(adId,function(h,ch){return (h*31+ch.charCodeAt(0))|0},7))%99999;
   var x={id:id,href:'',g:a.cat||'Vrouw',t:(a.types&&a.types[0])||a.type||'Escort',n:a.name||a.title,s:a.subtitle||a.title,c:a.city||'Amsterdam',a:a.age||'',
     photos:[],img:base.img,desc:a.desc||'',prices:prices,kenm:Object.entries(a.kenm||{}).filter(function(k){return k[1]}),
-    mog:(a.mog||[]).map(function(m){return [m[0],m[1]?'+€ '+m[1]:'']}),avail:a.avail||[],langs:[],now:false,p:a.hour||0,f:a.photos||0,vid:a.videos||0,v:0,vip:a.vip?1:0,top:a.top?1:0,ago:'zojuist',
+    mog:(a.mog||[]).map(function(m){return [m[0],m[1]?'+€ '+m[1]:'']}),avail:a.avail||[],langs:[],now:false,p:a.hour||0,f:a.photos||0,vid:a.videos||0,v:0,vip:(a.vip||a.top)?1:0,top:0,ago:'zojuist',
     ct:{tel:ct.tel||c0.tel||'',wa:(ct.wa||c0.wa)?String(ct.tel||c0.tel||'').replace(/\D/g,''):'',web:ct.web||'',ig:ct.ig||'',snap:ct.snap||'',x:ct.x||'',of:ct.of||'',f2f:ct.f2f||'',fc:ct.fc||'',tg:ct.tg||''},preview:true};
   x.photos=[x.img];L.unshift(x);window.PDX_AD_PREVIEW=x;
   q.set('id',id);history.replaceState(null,'','?'+q.toString());

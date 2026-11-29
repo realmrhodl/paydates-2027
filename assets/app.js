@@ -113,10 +113,10 @@ function pdImg(src,alt,opt){
 function card(x,w='',i){
   i=i==null?99:+i;
   const eager=i<4,lcp=i===0;
-  return `<a href="advertentie.html?id=${x.id}" class="card group block bg-white rounded-lg overflow-hidden shadow-block hover:shadow-pill transition ${x.vip?'ring-2 ring-gold':''} ${w}">
+  return `<a href="advertentie.html?id=${x.id}" class="card group block bg-white rounded-lg overflow-hidden shadow-block hover:shadow-pill transition ${(x.vip||x.top)?'ring-2 ring-gold':''} ${w}">
    <div class="relative aspect-[3/4] overflow-hidden bg-pd-lighter">
      ${pdImg(x.img,`${x.n} – ${x.s}`,{eager,lcp,class:'ph absolute inset-0 w-full h-full object-cover',w:400,h:533})}
-     <div class="absolute top-1.5 left-1.5 flex gap-1">${x.vip?'<span class="mini !bg-gold !text-[#212529]">VIP</span>':''}${x.vid?'<span class="mini"><i class="fa fa-play"></i> video</span>':''}</div>
+     <div class="absolute top-1.5 left-1.5 flex gap-1">${(x.vip||x.top)?'<span class="mini !bg-gold !text-[#212529]">VIP</span>':''}${x.vid?'<span class="mini"><i class="fa fa-play"></i> video</span>':''}</div>
      <button type="button" data-fav="${x.id}" aria-label="Favoriet" class="fav absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-pd text-[12px]"><i class="${favs.has(x.id)?'fa-solid':'fa-regular'} fa-heart"></i></button>
      ${x.now?'<span class="absolute bottom-1.5 left-1.5 mini !bg-[#2f9e44]"><i class="fa fa-circle text-[6px]"></i> Nu beschikbaar</span>':''}
    </div>
@@ -132,15 +132,15 @@ function card(x,w='',i){
      ${x.ago?`<div class="mt-1.5 text-[10px] text-ink-muted"><i class="fa fa-circle-arrow-up mr-1"></i>${x.ago}</div>`:''}
    </div></a>`;
 }
-const nativeAd=`<a href="adverteren.html#top" class="adc adc-purple flex-col rounded-lg min-h-[260px] p-4 text-left">
-  <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-[18px]"><i class="fa fa-arrow-trend-up"></i></div>
-  <div class="text-[11px] font-bold tracking-[.18em] text-pd-lighter mt-4">TOP-PLAATSING</div>
+const nativeAd=`<a href="adverteren.html#vip" class="adc adc-purple flex-col rounded-lg min-h-[260px] p-4 text-left">
+  <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-[18px]"><i class="fa fa-crown"></i></div>
+  <div class="text-[11px] font-bold tracking-[.18em] text-pd-lighter mt-4">VIP ADS</div>
   <div class="text-[18px] font-bold leading-tight mt-1">Hier had jouw advertentie kunnen staan</div>
-  <p class="text-[12px] text-white/80 mt-2 leading-snug">Sta tussen de best bekeken profielen van Nederland.</p>
+  <p class="text-[12px] text-white/80 mt-2 leading-snug">Bovenaan en opvallend, met gouden kader.</p>
   <span class="adbtn shine mt-auto py-2 text-[12px]">Plaats advertentie</span></a>`;
 const mobileAd=`<a href="adverteren.html#vip" class="xl:hidden col-span-full adc adc-purple h-[100px] items-center gap-3 px-4">
   <span class="w-11 h-11 shrink-0 rounded-full shine flex items-center justify-center text-[18px]"><i class="fa fa-crown"></i></span>
-  <span class="min-w-0 flex-1"><span class="block text-[15px] font-bold leading-tight">VIP Boost</span><span class="block text-[11px] text-white/80 leading-snug">Bovenaan in jouw stad, met gouden kader.</span></span>
+  <span class="min-w-0 flex-1"><span class="block text-[15px] font-bold leading-tight">VIP ads</span><span class="block text-[11px] text-white/80 leading-snug">Bovenaan en opvallend, met gouden kader.</span></span>
   <span class="adbtn bg-white text-pd px-3 py-1.5 text-[12px] shrink-0">Boost</span></a>`;
 function grid(list){let h='';list.forEach((x,i)=>{h+=card(x,'',i);if(i===6)h+=nativeAd;if(i===9)h+=mobileAd;});return h;}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
@@ -294,14 +294,14 @@ function sheet(){if(sh){sh.remove();sh=null;}
    <a class="pd-bs-btn" href="mijn-advertenties.html?boost=${encodeURIComponent(a.id)}&m=cr"><i class="fa fa-coins"></i> ${R.bump} credits</a>`
     :`<a class="pd-bs-btn pd" href="mijn-advertenties.html?boost=${encodeURIComponent(a.id)}&m=cr"><i class="fa fa-coins"></i> ${R.bump} credits</a>
    <a class="pd-bs-btn" href="mijn-advertenties.html?boost=${encodeURIComponent(a.id)}&m=btc"><i class="fa-brands fa-bitcoin"></i> Bitcoin · ${eur(R.smsCallEur)}</a>`;
-   return `<div class="pd-bs-ad"><div class="pd-bs-ad-h"><b>${esc(a.title)}</b><small>${esc(a.city||'')}${a.vip?' · VIP':''}${a.top?' · TOP':''} · ${(a.bumps||0)}× omhoog</small></div>
+   return `<div class="pd-bs-ad"><div class="pd-bs-ad-h"><b>${esc(a.title)}</b><small>${esc(a.city||'')}${(a.vip||a.top)?' · VIP':''} · ${(a.bumps||0)}× omhoog</small></div>
    <div class="pd-bs-act">${pay}</div></div>`;}).join('')
   :`<div class="pd-bs-empty"><i class="fa fa-rectangle-list"></i><p>${ads.length?'Geen advertentie live om te boosten.':'Je hebt nog geen advertentie.'}</p><a class="pd-bs-btn pd" href="${ads.length?'mijn-advertenties.html':'advertentie-plaatsen.html'}">${ads.length?'Naar mijn advertenties':'<i class="fa fa-plus"></i> Advertentie plaatsen'}</a></div>`;
  sh.innerHTML=`<div class="pd-bs-panel"><div class="pd-bs-grip"></div>
   <div class="pd-bs-top"><div><div class="pd-bs-t"><i class="fa fa-rocket"></i> Boost</div><div class="pd-bs-s">Zet je advertentie direct weer bovenaan in je stad.</div></div><button type="button" class="pd-bs-x" data-bs-x aria-label="Sluiten"><i class="fa fa-xmark"></i></button></div>
   <div class="pd-bs-bal"><span><i class="fa fa-coins"></i> Saldo <b>${Number(u.credits||0).toLocaleString('nl-NL')}</b> credits</span><a href="credits.html">Opwaarderen</a></div>
   <div class="pd-bs-list">${rows}</div>
-  <div class="pd-bs-more"><a href="mijn-advertenties.html"><i class="fa fa-crown"></i> TOP, VIP &amp; elke dag automatisch omhoog</a><a href="dashboard.html"><i class="fa fa-gauge"></i> Dashboard</a></div>
+  <div class="pd-bs-more"><a href="mijn-advertenties.html"><i class="fa fa-crown"></i> VIP ads &amp; elke dag automatisch omhoog</a><a href="dashboard.html"><i class="fa fa-gauge"></i> Dashboard</a></div>
   <p class="pd-bs-note">In Nederland kun je ook bellen of sms’en (via je telefoonrekening). Buiten Nederland plaats je omhoog met credits of Bitcoin.</p></div>`;
  document.body.appendChild(sh);document.body.style.overflow='hidden';requestAnimationFrame(()=>sh.classList.add('open'));
  const close=()=>{if(!sh)return;const el=sh;sh=null;el.classList.remove('open');document.body.style.overflow='';setTimeout(()=>el.remove(),200);};

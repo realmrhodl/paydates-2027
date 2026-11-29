@@ -22,7 +22,7 @@ function sortL(r){
   if(st.sort==='new')r.sort((a,b)=>b.id-a.id);
   else if(st.sort==='plo')r.sort((a,b)=>(a.p||1e9)-(b.p||1e9));
   else if(st.sort==='phi')r.sort((a,b)=>(b.p||0)-(a.p||0));
-  else r.sort((a,b)=>(b.vip-a.vip)||(b.top-a.top)||(b.v-a.v)||(b.f-a.f));
+  else r.sort((a,b)=>((b.vip||b.top?1:0)-(a.vip||a.top?1:0))||(b.v-a.v)||(b.f-a.f));
   return r;
 }
 function render(){

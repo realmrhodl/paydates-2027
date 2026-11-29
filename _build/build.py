@@ -37,7 +37,7 @@ body=body.replace('<a href="#" class="px-3 py-2 rounded hover:bg-[#7351c017]"><i
 body=body.replace('<a href="#" class="mt-3 block text-center rounded-pill bg-white text-pd','<a href="adverteren.html" class="mt-3 block text-center rounded-pill bg-white text-pd')
 body=body.replace('<a href="#" class="block px-4 pb-3 text-[12px] text-pd','<a href="locaties.html" class="block px-4 pb-3 text-[12px] text-pd')
 body=body.replace('<a href="#" class="adc adc-light h-[250px]','<a href="register.html?type=bedrijf" class="adc adc-light h-[250px]')
-body=body.replace('<a href="#" class="text-[12px] text-pd hover:text-pd-darker whitespace-nowrap">Ook in TOP?','<a href="adverteren.html#top" class="text-[12px] text-pd hover:text-pd-darker whitespace-nowrap">Ook in TOP?')
+body=body.replace('<a href="#" class="text-[12px] text-pd hover:text-pd-darker whitespace-nowrap">Zelf een VIP ad?','<a href="adverteren.html#vip" class="text-[12px] text-pd hover:text-pd-darker whitespace-nowrap">Zelf een VIP ad?')
 # paginering -> naar zoekpagina met alle resultaten
 body=re.sub(r'<div class="mt-6 flex flex-wrap justify-center gap-1 text-\[13px\]">.*?</div>','<div class="mt-6 flex justify-center"><a href="search.html" class="btn btn-ghost">Bekijk alle advertenties <i class="fa fa-angle-right"></i></a></div>',body,flags=re.S)
 body=re.sub(r'<select class="rounded border border-line bg-white px-2 py-1.5 text-\[12px\]">.*?</select>','<select id="hSort" aria-label="Sorteer advertenties" class="rounded border border-line bg-white px-2 py-1.5 text-[12px]"><option value="rec">Sorteer: Aanbevolen</option><option value="new">Nieuwste</option><option value="plo">Prijs laag–hoog</option><option value="phi">Prijs hoog–laag</option></select>',body,flags=re.S)
@@ -56,7 +56,7 @@ script=re.sub(r'const nativeAd=`.*?`;\n','const nativeAd=PD.nativeAd;\n',script,
 script=re.sub(r'const mobileAd=`.*?`;\n','const mobileAd=PD.mobileAd;\n',script,count=1,flags=re.S)
 script=script.replace("const $=s=>document.querySelector(s);","const $=s=>document.querySelector(s);const SORT={v:'rec'};")
 script=script.replace('<a href="${x.href}" target="_blank" rel="noopener" class="text-center shrink-0">','<a href="advertentie.html?id=${x.id}" class="text-center shrink-0">')
-script=script.replace('`<a href="#" class="w-[150px] sm:w-[170px] shrink-0 rounded-lg border-2 border-dashed','`<a href="adverteren.html#top" class="w-[150px] sm:w-[170px] shrink-0 rounded-lg border-2 border-dashed')
+script=script.replace('`<a href="#" class="w-[150px] sm:w-[170px] shrink-0 rounded-lg border-2 border-dashed','`<a href="adverteren.html#vip" class="w-[150px] sm:w-[170px] shrink-0 rounded-lg border-2 border-dashed')
 script=script.replace('r.sort((a,b)=>b.vip-a.vip);',"if(SORT.v==='new')r.sort((a,b)=>b.id-a.id);else if(SORT.v==='plo')r.sort((a,b)=>(a.p||1e9)-(b.p||1e9));else if(SORT.v==='phi')r.sort((a,b)=>(b.p||0)-(a.p||0));else r.sort((a,b)=>b.vip-a.vip);")
 script=script.replace("(st.ageMax>=60||x.a<=st.ageMax)","(st.ageMax>=60||!x.a||x.a<=st.ageMax)")
 script=script.replace("$('#mSearchBtn').onclick=()=>{$('#mSearch').classList.toggle('hidden');$('#q2').focus()};\n","$('#hSort').onchange=e=>{SORT.v=e.target.value;render()};\n")

@@ -19,21 +19,21 @@ R.advertenties=function(){
     const cnt=k=>k==='all'?d.ads.filter(a=>!isDel(a)).length:d.ads.filter(a=>a.status===k).length;
     const tabs=[['wacht','Wacht op goedkeuring'],['live','Live'],['gepauzeerd','Gepauzeerd'],['afgekeurd','Afgekeurd'],['verlopen','Verlopen'],['all','Alles'],['verwijderd','Verwijderd']].map(t=>[t[0],t[1],cnt(t[0])]);
     const L=d.ads.filter(a=>(F.tab==='all'?!isDel(a):a.status===F.tab)&&(!F.owner||a.owner===F.owner)&&(!F.cat||a.cat===F.cat)&&(!F.type||a.type===F.type)
-      &&(!F.boost||(F.boost==='vip'&&a.vip)||(F.boost==='top'&&a.top)||(F.boost==='auto'&&a.auto)||(F.boost==='geen'&&!a.vip&&!a.top&&!a.auto))
+      &&(!F.boost||(F.boost==='vip'&&(a.vip||a.top))||(F.boost==='auto'&&a.auto)||(F.boost==='geen'&&!a.vip&&!a.top&&!a.auto))
       &&(!q||[a.title,a.city,a.type,a.cat,(uById(a.owner)||{}).username].join(' ').toLowerCase().includes(q)));
     const per=50,pages=Math.max(1,Math.ceil(L.length/per));F.page=Math.min(F.page,pages-1);
     main().innerHTML=head('Advertenties','Goedkeuren, afkeuren, bewerken, verwijderen en promoten. Nieuwe en gewijzigde advertenties gaan eerst langs moderatie.',
       `${F.owner?`<a class="pdx-btn" href="advertenties.html?tab=${F.tab}">Filter eigenaar wissen</a>`:''}<button class="pdx-btn" id="aExp"><i class="fa fa-file-csv"></i> Export</button>`)+
-    `<div class="pdx-grid pdx-g4" style="margin-bottom:14px">${kpi('Wacht op goedkeuring',cnt('wacht'))}${kpi('Live',cnt('live'))}${kpi('Auto-promotie aan',d.ads.filter(a=>a.auto&&!isDel(a)).length,r.autoBumpDay+' cr per dag')}${kpi('VIP / TOP',d.ads.filter(a=>a.vip).length+' / '+d.ads.filter(a=>a.top).length)}</div>`+
+    `<div class="pdx-grid pdx-g4" style="margin-bottom:14px">${kpi('Wacht op goedkeuring',cnt('wacht'))}${kpi('Live',cnt('live'))}${kpi('Auto-promotie aan',d.ads.filter(a=>a.auto&&!isDel(a)).length,r.autoBumpDay+' cr per dag')}${kpi('VIP ads',d.ads.filter(a=>a.vip||a.top).length)}</div>`+
     tabsH(tabs,F.tab)+
     `<div class="pdx-card"><div class="pdx-card-h" style="flex-wrap:wrap;gap:8px"><span class="pdx-row" style="flex-wrap:wrap"><input class="pdx-in" style="max-width:260px" id="aq" placeholder="Zoek titel, stad, gebruiker…" value="${esc(F.q)}">
       <select class="pdx-in" style="width:auto" id="acat"><option value="">Alle categorieën</option>${opt(d.cats.map(c=>[c.k,c.t]),F.cat)}</select>
       <select class="pdx-in" style="width:auto" id="atype"><option value="">Alle soorten</option>${opt(d.adTypes.map(t=>t.t),F.type)}</select>
-      <select class="pdx-in" style="width:auto" id="aboost"><option value="">Promotie: alles</option>${opt([['vip','VIP'],['top','TOP'],['auto','Auto-promotie'],['geen','Geen promotie']],F.boost)}</select></span><span class="pdx-xs pdx-muted">${L.length} advertenties</span></div>
+      <select class="pdx-in" style="width:auto" id="aboost"><option value="">Promotie: alles</option>${opt([['vip','VIP ads'],['auto','Auto-promotie'],['geen','Geen promotie']],F.boost)}</select></span><span class="pdx-xs pdx-muted">${L.length} advertenties</span></div>
     <div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Advertentie</th><th>Eigenaar</th><th>Categorie</th><th>Status</th><th>Promotie</th><th title="Elke dag automatisch omhoog">Auto</th><th>Loopt tot</th><th>Stats</th><th style="text-align:right">Acties</th></tr></thead><tbody>${L.slice(F.page*per,F.page*per+per).map(a=>{const u=uById(a.owner)||{};return `<tr>
       <td><b>${esc(a.title)}</b><div class="pdx-xs pdx-muted">${esc(a.type)} · ${esc(a.city)} · ${fmtD(a.created)}</div>${a.modNote?`<div class="pdx-xs" style="color:#c92a2a">${esc(a.modNote)}</div>`:''}${isDel(a)?`<div class="pdx-xs pdx-muted">Verwijderd ${fmtDT(a.deletedAt)} door ${esc(a.deletedBy||'?')}</div>`:''}</td>
       <td class="pdx-small"><a href="gebruiker.html?id=${u.id}" style="color:#7351c0">${esc(u.username||'?')}</a> ${kycB(u.kyc||'geen')}</td><td class="pdx-xs">${esc(a.cat||'')}</td><td>${adB(a.status)}</td>
-      <td class="pdx-xs">${a.vip?'<span class="pdx-badge gold">VIP</span> ':''}${a.top?'<span class="pdx-badge warn">TOP</span> ':''}${a.bumps?a.bumps+'× omhoog':''}${a.lastBump?`<div class="pdx-muted">laatst ${fmtDT(a.lastBump)}</div>`:''}</td>
+      <td class="pdx-xs">${(a.vip||a.top)?'<span class="pdx-badge gold">VIP</span> ':''}${a.bumps?a.bumps+'× omhoog':''}${a.lastBump?`<div class="pdx-muted">laatst ${fmtDT(a.lastBump)}</div>`:''}</td>
       <td>${isDel(a)?'':`<label class="pdx-switch"><input type="checkbox" data-auto="${a.id}" ${a.auto?'checked':''}><span></span></label>`}</td>
       <td class="pdx-xs">${fmtD(a.expires)}</td><td class="pdx-xs">${a.views||0} views · ${a.clicks||0} kliks</td>
       <td style="text-align:right;white-space:nowrap">${isDel(a)?`<button class="pdx-btn sm green" data-restore="${a.id}">Herstellen</button> <button class="pdx-btn sm red" data-purge="${a.id}">Definitief</button>`:
@@ -67,16 +67,14 @@ R.advertenties=function(){
 function promo(id,cb){const d=db();const a=d.ads.find(x=>x.id===id);const r=d.pay.rates;
   modal('Promoten: '+esc(a.title),`<p class="pdx-small pdx-muted">Als moderator kun je gratis promoten (bijv. compensatie) of de adverteerder laten betalen met credits.</p>
    <div class="pdx-f" style="margin-top:8px"><label class="pdx-opt"><input type="radio" name="pa" value="bump" checked> Nu omhoog (${r.bump} cr)</label>
-   <label class="pdx-opt"><input type="radio" name="pa" value="top"> TOP-plaatsing 1 dag (${r.topDay} cr)</label>
-   <label class="pdx-opt"><input type="radio" name="pa" value="vip"> VIP 7 dagen (${r.vip7} cr)</label>
+   <label class="pdx-opt"><input type="radio" name="pa" value="vip"> VIP ads 7 dagen (${r.vip7} cr)</label>
    <label class="pdx-opt"><input type="radio" name="pa" value="auto"> Auto-promotie aanzetten (${r.autoBumpDay} cr/dag)</label>
    <label class="pdx-opt"><input type="radio" name="pa" value="off"> Alle promotie uitzetten</label>
    <label class="pdx-lbl" style="margin-top:6px">Betaling</label><select class="pdx-in" id="pw"><option value="gratis">Gratis (door moderatie)</option><option value="credits">Afschrijven van credits adverteerder</option></select></div>`,m=>{
     const act=m.querySelector('[name=pa]:checked').value,pay=m.querySelector('#pw').value;const d2=db();const x=d2.ads.find(y=>y.id===id);const u=d2.users.find(y=>y.id===x.owner);
-    const cost={bump:r.bump,top:r.topDay,vip:r.vip7,auto:0,off:0}[act];
+    const cost={bump:r.bump,vip:r.vip7,auto:0,off:0}[act];
     if(pay==='credits'&&cost){if(!u||u.credits<cost){toast('Adverteerder heeft te weinig credits');return false;}u.credits-=cost;u.ledger=u.ledger||[];u.ledger.unshift({at:P.now(),delta:-cost,t:'Promotie ('+act+') door moderatie: '+x.title,bal:u.credits});}
     if(act==='bump'){x.bumps=(x.bumps||0)+1;x.lastBump=P.now();}
-    if(act==='top'){x.top=true;x.topUntil=new Date(Date.now()+864e5).toISOString();}
     if(act==='vip'){x.vip=true;x.vipUntil=new Date(Date.now()+7*864e5).toISOString();}
     if(act==='auto')x.auto=true;
     if(act==='off'){x.top=false;x.vip=false;x.auto=false;}
@@ -239,7 +237,7 @@ R.betalingen=function(){basePay();
     const orders=d.users.flatMap(u=>(u.ledger||[]).filter(l=>l.delta>0||/kocht|bundel|aankoop|betaal/i.test(l.t)).map(l=>({u,l})));
     const box=document.getElementById('pdxPayExtra')||document.createElement('div');box.id='pdxPayExtra';
     box.innerHTML=`<div class="pdx-card" style="margin-top:16px"><div class="pdx-card-h"><span><i class="fa fa-chart-line"></i> V2-verdienmodel · omzetscenario per maand</span><span class="pdx-xs pdx-muted">doel ${eur(M.target)}</span></div>
-      <div class="pdx-card-b pdx-small"><b>Instap:</b> 1× omhoog via bellen/SMS ${eur(r.smsCallEur)} (geen saldo nodig) · <b>Groei:</b> 10× omhoog ${r.bump10} cr, auto-omhoog ${r.autoBumpDay} cr/dag, TOP ${r.topDay} cr/dag, VIP ${r.vip7} cr/7d · <b>Groot:</b> agencies, clubpakketten, banners, sponsorweken. Het oude “promoten voor 8 credits” is vervangen.</div>
+      <div class="pdx-card-b pdx-small"><b>Instap:</b> 1× omhoog via bellen/SMS ${eur(r.smsCallEur)} (geen saldo nodig) · <b>Groei:</b> 10× omhoog ${r.bump10} cr, auto-omhoog ${r.autoBumpDay} cr/dag, VIP ads ${r.vip7} cr/7d · <b>Groot:</b> agencies, clubpakketten, banners, sponsorweken. Het oude “promoten voor 8 credits” is vervangen.</div>
       <div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Bron</th><th style="width:110px">Aantal / mnd</th><th style="width:110px">Prijs (€)</th><th style="text-align:right">Omzet</th></tr></thead><tbody>${M.rows.map((x,i)=>`<tr><td>${esc(x[1])}</td><td><input class="pdx-in" type="number" min="0" data-mc="${i}" value="${x[2]}"></td><td><input class="pdx-in" type="number" min="0" data-me="${i}" value="${x[3]}"></td><td style="text-align:right"><b>${eur(x[2]*x[3])}</b></td></tr>`).join('')}
       <tr><td><b>Totaal</b></td><td></td><td></td><td style="text-align:right;font-size:16px"><b style="color:${tot>=M.target?'#2b8a3e':'#c92a2a'}">${eur(tot)}</b><div class="pdx-xs pdx-muted">${Math.round(tot/M.target*100)}% van doel · ${tot?Math.round(big/tot*100):0}% uit grote adverteerders</div></td></tr></tbody></table></div></div>
      <div class="pdx-grid pdx-g2" style="margin-top:16px"><div class="pdx-card"><div class="pdx-card-h">Agency-accounts (per maand)</div><div class="pdx-card-b" style="display:grid;gap:10px">${p.agencyPlans.map((a,i)=>`<div class="pdx-between"><div><b>${esc(a.t)}</b><div class="pdx-xs pdx-muted">${a.features.map(esc).join(' · ')}</div></div><input class="pdx-in" style="width:90px" type="number" data-ag="${i}" value="${a.eur}"></div>`).join('')}</div></div>
