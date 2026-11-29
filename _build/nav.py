@@ -11,7 +11,7 @@ NAV=[('vrouwen','vrouwen.html','Vrouwen'),('mannen','mannen.html','Mannen'),('tr
      ('nieuws','nieuws.html','Nieuws')]
 
 # Meer: Jobs + informatieve pagina's
-MEER=[('Informatie',[('seksclubs.html','fa-building','Seksclubs &amp; Privéhuizen'),('jobs.html','fa-briefcase','Werken bij een seksbedrijf'),('partners.html','fa-bag-shopping','Erotische webshops'),('online.html','fa-users','Gebruikers online'),('woordenboek.html','fa-book','Woordenboek'),
+MEER=[('Informatie',[('seksclubs.html','fa-building','Seksclubs &amp; Privéhuizen'),('pornsterren.html','fa-clapperboard','Pornsterren'),('jobs.html','fa-briefcase','Werken bij een seksbedrijf'),('partners.html','fa-bag-shopping','Erotische webshops'),('online.html','fa-users','Gebruikers online'),('woordenboek.html','fa-book','Woordenboek'),
         ('faq.html','fa-circle-question','Veelgestelde vragen'),('veilig-daten.html','fa-shield-heart','Veilig daten'),('pers.html','fa-newspaper','Pers &amp; media'),('gangbangs.html','fa-champagne-glasses','Gangbangs &amp; feesten'),('contact.html','fa-envelope','Contact')]),
       ('Adverteerders',[('adverteren.html','fa-rectangle-ad','Adverteren &amp; tarieven'),('credits.html','fa-coins','Credits kopen'),
         ('verificatie.html','fa-circle-check','Accountverificatie'),('banners.html','fa-handshake','Banners &amp; partners')])]

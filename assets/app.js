@@ -310,3 +310,18 @@ function sheet(){if(sh){sh.remove();sh=null;}
 b.addEventListener('click',sheet);
 if(new URLSearchParams(location.search).get('boost')==='open')sheet();
 })();
+
+/* Footer: stedenlijst open op desktop, dichtgeklapt op mobiel */
+(function(){
+  const mq=window.matchMedia('(min-width:768px)');
+  function sync(){
+    document.querySelectorAll('footer details.pd-foot-acc').forEach(d=>{
+      if(mq.matches) d.setAttribute('open','');
+      else d.removeAttribute('open');
+    });
+  }
+  if(mq.addEventListener) mq.addEventListener('change',sync);
+  else if(mq.addListener) mq.addListener(sync);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',sync);
+  else sync();
+})();

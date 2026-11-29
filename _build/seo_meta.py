@@ -82,5 +82,5 @@ seen=[];[seen.append(u) for u in urls if u not in seen]
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n'%(E(u),today) for u in seen)+'</urlset>\n')
 beta='beta.' in BASE
 open(os.path.join(ROOT,'robots.txt'),'w').write(('User-agent: *\nDisallow: /\n# beta: niet indexeren (zet ook X-Robots-Tag: noindex of basic-auth)\n' if beta else
- 'User-agent: *\nDisallow: /account.html\nDisallow: /login.html\nDisallow: /register.html\nDisallow: /wachtwoord-vergeten.html\nDisallow: /factuur.html\nDisallow: /profiel.html\n\nSitemap: %s/sitemap.xml\n'%BASE))
+ 'User-agent: *\nDisallow: /account.html\nDisallow: /login.html\nDisallow: /register.html\nDisallow: /wachtwoord-vergeten.html\nDisallow: /factuur.html\nDisallow: /profiel.html\n\nDisallow: /admin/\nDisallow: /dashboard.html\nDisallow: /mijn-advertenties.html\nDisallow: /advertentie-plaatsen.html\nDisallow: /kyc.html\nDisallow: /bedrijf-claimen.html\n\nSitemap: %s/sitemap.xml\n'%BASE))
 print('seo_meta: %d urls in sitemap, base %s'%(len(seen),BASE))

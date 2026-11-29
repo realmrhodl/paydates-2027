@@ -23,6 +23,7 @@ const CAT=[ // label, href, icon, extra zoekwoorden, teller
  ['Agencies','agency.html','fa-building','agency bureau escortbureau club privehuis clubs','Bureaus & clubs'],
  ['Seksclubs & Privéhuizen','seksclubs.html','fa-champagne-glasses','seksclub seksclubs sexclub sexclubs privehuis privéhuis privehuizen privéhuizen club clubs gentlemens club boccaccio laren','Clubs & privéhuizen'],
  ["Video's",'videos.html','fa-play','videos video filmpjes clips teasers porno',(D.V||[]).length+" video's"],
+ ['Pornsterren','pornsterren.html','fa-clapperboard','pornsterren pornstar pornoster pornosterren pse pornstar experience romy indy','Pornsterren & PSE'],
  ['Gangbangs & seksfeesten','gangbangs.html','fa-champagne-glasses','gangbang bukkake swingersfeest seksfeest feest party sexparty bi-feest','Feesten promoten & vinden'],
  ['Escort','search.html?type=Escort','fa-car','escorts outcall op locatie',cnt(x=>x.t==='Escort')],
  ['Privé ontvangst','search.html?type='+encodeURIComponent('Privé ontvangst'),'fa-house','prive ontvangst incall thuis',cnt(x=>x.t==='Privé ontvangst')],
