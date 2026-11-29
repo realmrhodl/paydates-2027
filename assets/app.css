@@ -584,3 +584,18 @@ h1[id], h2[id], h3[id], section[id],
 #vip, #top-plaatsing, #prijzen, #betalen, #banners, #feest, #bedrijf{
   scroll-margin-top:80px;
 }
+
+/* Type filters: compact wrapping chips (no enclosing box) */
+.tchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tchips .tchip{
+  flex:0 0 auto;min-width:0;min-height:40px;padding:0 14px;margin:0;
+  border:1px solid #e4dcf3;border-radius:999px;background:#fff;color:#534a68;
+  font:inherit;font-weight:600;font-size:12.5px;line-height:1.15;letter-spacing:.01em;
+  white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:none;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent
+}
+.tchips .tchip:hover{background:#f3f0f8;color:#7351c0;border-color:#7351c0}
+.tchips .tchip.on{background:#7351c0;color:#fff;border-color:#7351c0;box-shadow:0 1px 2px rgba(72,40,130,.28)}
+.tchips .tchip:focus-visible{outline:2px solid #7351c0;outline-offset:2px}
