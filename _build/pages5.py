@@ -61,7 +61,10 @@ def term_page(t):
     {"@type":"DefinedTerm","name":term,"description":f"{bet}. {uitleg}","url":f"{SITE}/{sl}","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Paydates woordenboek","url":SITE}},
     {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Wat betekent {term}?","acceptedAnswer":{"@type":"Answer","text":f"{term} betekent: {bet}. {uitleg}"}}]},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paydates.nl/"},{"@type":"ListItem","position":2,"name":"Woordenboek","item":SITE},{"@type":"ListItem","position":3,"name":term,"item":f"{SITE}/{sl}"}]}]}
-  others=[x for x in T if x[4]==cat and x[1]!=sl][:8]
+  others=[x for x in T if x[4]==cat and x[1]!=sl and x[1]!='top'][:8]
+  meer=('' if not others else
+    '<div class="block pd-wb-more"><div class="block-h">Meer in %s</div><div class="pd-wb-more-grid">%s</div></div>'%(E(cat),
+      ''.join('<a href="woordenboek-%s.html" class="pd-wb-more-card"><span class="pd-wb-more-t">%s</span><span class="pd-wb-more-d">%s</span><i class="fa fa-angle-right pd-wb-more-a" aria-hidden="true"></i></a>'%(x[1],E(x[0]),E(x[2])) for x in others)))
   body=f'''<div class="max-w-[1100px] mx-auto px-3 lg:px-6 py-5">{crumbs([('Woordenboek','woordenboek.html'),(term,None)])}
 <div class="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-4 mt-3">
 <article class="block p-5 sm:p-8 min-w-0">
@@ -74,7 +77,7 @@ def term_page(t):
  {f'<h2 class="text-[15px] font-semibold text-[#212529] mt-6 mb-2">Gerelateerde begrippen</h2><div class="flex flex-wrap gap-1.5">{rels}</div>' if rels else ''}
  <div class="mt-6 pt-4 border-t border-line flex flex-wrap gap-2"><a href="woordenboek.html" class="btn btn-ghost !py-2 !text-[13px]"><i class="fa fa-angle-left"></i> Alle begrippen</a><a href="search.html" class="btn btn-pd !py-2 !text-[13px]"><i class="fa fa-magnifying-glass"></i> Zoek een paydate</a></div>
 </article>
-<aside class="space-y-3"><div class="block"><div class="block-h">Meer in {E(cat)}</div><ul class="p-2">{''.join(f'<li><a href="woordenboek-{x[1]}.html" class="flex justify-between gap-2 px-2 py-1.5 rounded hover:bg-[#7351c010]"><b class="text-[#212529]">{E(x[0])}</b><span class="text-[12px] text-ink-muted truncate">{E(x[2])}</span></a></li>' for x in others)}</ul></div>
+<aside class="space-y-3">{meer}
 <a href="veilig-daten.html" class="block p-4 hover:shadow-pill"><div class="font-semibold text-[#212529]"><i class="fa fa-shield-halved text-pd mr-1"></i>Veilig daten</div><p class="text-[12px] text-ink-muted mt-1">Tips voor een veilige en respectvolle afspraak.</p></a></aside>
 </div></div>'''
   extra=f'<link rel="canonical" href="{SITE}/{sl}">\n<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>'

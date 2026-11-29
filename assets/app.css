@@ -557,3 +557,24 @@ details.pd-foot-acc[open] summary .pd-foot-acc-closed{display:none}
   footer details.pd-foot-acc>summary{display:none}
   footer details.pd-foot-acc>ul{display:grid!important}
 }
+
+/* Woordenboek: "Meer in …" related cards */
+.pd-wb-more-grid{display:grid;grid-template-columns:1fr;gap:8px;padding:12px}
+@media(min-width:640px) and (max-width:1023px){
+  /* Aside is full-width below lg; two columns fit comfortably on tablet. */
+  .pd-wb-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.pd-wb-more-card{
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  min-width:0;min-height:44px;padding:10px 32px 10px 12px;
+  border:1px solid #e6e2ee;border-radius:10px;background:#fff;
+  text-decoration:none;color:inherit;
+  transition:border-color .15s,background-color .15s,box-shadow .15s;
+}
+.pd-wb-more-card:hover,.pd-wb-more-card:focus-visible{
+  border-color:#7351c0;background:#7351c00d;box-shadow:0 1px 4px #2b183414;
+  outline:none;
+}
+.pd-wb-more-t{display:block;font-weight:700;font-size:13px;line-height:1.3;color:#212529}
+.pd-wb-more-d{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#6b6578}
+.pd-wb-more-a{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#7351c0;font-size:13px;pointer-events:none}
