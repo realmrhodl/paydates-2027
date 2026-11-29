@@ -325,3 +325,24 @@ if(new URLSearchParams(location.search).get('boost')==='open')sheet();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',sync);
   else sync();
 })();
+
+/* Chatballon: lazy-load, niet op login/register/chatten/admin */
+(function(){
+  try{
+    var path=(location.pathname||'');
+    var file=(path.split('/').pop()||'index.html');
+    if(/^(login|register|chatten)\.html$/i.test(file)) return;
+    if(/\/admin(\/|$)/i.test(path)) return;
+    function load(){
+      if(window.__pdChatBoot) return;
+      window.__pdChatBoot=1;
+      var el=document.createElement('script');
+      el.src='assets/pd-chat.js';
+      el.defer=true;
+      el.async=true;
+      document.head.appendChild(el);
+    }
+    if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:4000});
+    else addEventListener('load',function(){setTimeout(load,1);});
+  }catch(e){}
+})();
