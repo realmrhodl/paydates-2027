@@ -12,7 +12,11 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 .adc-light{background:linear-gradient(135deg,#ffffff 0%,#f3effb 100%);color:#343a40;border:1px solid #e4dcf3}
 .adlabel{position:absolute;top:6px;right:8px;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.65}
 .adbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:1.125rem;font-weight:700;white-space:nowrap}
-.shine{background:linear-gradient(90deg,#EEBD22,#ffe27a,#EEBD22);color:#212529}
+.shine{background:#E8B41A;background-image:linear-gradient(90deg,#E0A818,#E8B41A,#E0A818);color:#1A1228}
+.adbtn.shine{color:#1A1228;-webkit-text-fill-color:#1A1228}
+.adbtn.shine:hover{background:#D4A017;background-image:none;color:#1A1228;-webkit-text-fill-color:#1A1228}
+.adbtn.shine:focus{color:#1A1228;-webkit-text-fill-color:#1A1228}
+.adbtn.shine:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #2b1d52}
 .pill{background:#fff;color:#5d738d;font-weight:600;border-radius:1.125rem;border:2px solid transparent;box-shadow:0 0 .875rem 0 #e3e4e5;transition:.15s}
 .pill:hover{background:#7351c017;color:#7351c0}
 .pill.on{border-color:#7351c0;color:#7351c0}
