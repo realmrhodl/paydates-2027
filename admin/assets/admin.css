@@ -39,3 +39,25 @@ td .pdx-btn.sm{margin:1px 0}
   .adm-top .pdx-btn,.adm-top #burger,.adm-top #logout{min-height:40px;min-width:40px}
   .adm-main,.pdx-main,main{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+
+/* ===== Button spacing (sitewide) ===== */
+.adm-tabs{gap:8px}
+.adm-tabs a,.adm-tabs button{
+  min-height:40px;
+  box-sizing:border-box;
+  padding:8px 12px;
+  display:inline-flex;
+  align-items:center;
+}
+.adm-side a{
+  min-height:40px;
+  box-sizing:border-box;
+  padding:10px 12px;
+}
+.adm-top .pdx-btn,.adm-top #burger,.adm-top #logout,.adm-top .burger{
+  min-height:40px;
+  min-width:40px;
+  box-sizing:border-box;
+}
+.adm-pager{gap:8px}
+.adm-pager .pdx-btn,td .pdx-btn,td .pdx-btn.sm{min-height:40px;margin:4px 4px 4px 0;padding-left:12px;padding-right:12px}

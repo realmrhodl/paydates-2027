@@ -622,3 +622,68 @@ h1[id], h2[id], h3[id], section[id],
 .pd-pkg-more{display:block;text-align:center;margin-top:8px;font-size:12.5px;font-weight:600;color:#7351c0}
 .pd-pkg-more:hover{color:#5b3ba3}
 #bedrijf-clubs{scroll-margin-top:80px}
+
+/* ===== Button spacing (sitewide) ===== */
+.btn,a.btn,button.btn{
+  min-height:40px!important;
+  box-sizing:border-box;
+  padding-left:max(12px,var(--pd-btn-px,1.2rem));
+  padding-right:max(12px,var(--pd-btn-px,1.2rem));
+}
+.adbtn,a.adbtn,span.adbtn,button.adbtn{
+  min-height:40px!important;
+  box-sizing:border-box;
+  padding-left:12px;
+  padding-right:12px;
+}
+.pill,a.pill,button.pill,.tchip,button.tchip,a.tchip{
+  min-height:40px!important;
+  box-sizing:border-box;
+  padding-left:12px;
+  padding-right:12px;
+  display:inline-flex;
+  align-items:center;
+}
+.gseg button{padding-left:10px;padding-right:10px}
+button.fav{
+  width:40px!important;
+  height:40px!important;
+  min-width:40px;
+  min-height:40px;
+  padding:10px;
+  box-sizing:border-box;
+  top:8px!important;
+  right:8px!important;
+}
+header nav[aria-label="Account"] a{
+  min-width:40px;
+  min-height:40px;
+  box-sizing:border-box;
+  padding-left:10px;
+  padding-right:10px;
+}
+.pd-bnav-i{
+  box-sizing:border-box;
+  padding-left:10px;
+  padding-right:10px;
+}
+.pd-chat-fab{box-sizing:border-box;padding:10px}
+button#resetBtn,select#hSort,select#chatRegion,select#fSort,#openFilters,button#filterBtn{
+  min-height:40px;
+  box-sizing:border-box;
+  padding-left:12px;
+  padding-right:12px;
+}
+a.inline-block.rounded-pill,a.rounded-pill.border,a.inline-flex.items-center.gap-1.rounded-pill,a.inline-flex.items-center.gap-1\.5.mt-4{
+  min-height:40px;
+  box-sizing:border-box;
+  padding-left:12px;
+  padding-right:12px;
+  display:inline-flex;
+  align-items:center;
+}
+/* pill-rijen met krappe gap-1 / gap-1.5: minstens 8px tussen knoppen */
+.flex.gap-1:has(> .pill),.flex.gap-1:has(> a.pill),.flex.gap-1:has(> button.pill),.flex.gap-1:has(> .tchip),
+.flex.gap-1\.5:has(> .pill),.flex.gap-1\.5:has(> a.pill),.flex.gap-1\.5:has(> button.pill),.flex.gap-1\.5:has(> .tchip){
+  gap:8px;
+}
