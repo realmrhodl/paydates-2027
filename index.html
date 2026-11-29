@@ -482,7 +482,7 @@
        <div><i class="fa fa-check w-3.5 text-ink-muted"></i> Privé ontvangst</div>
      </div>
      <div class="mt-1.5 text-[10px] text-ink-muted"><i class="fa fa-circle-arrow-up mr-1"></i>2 weken geleden</div>
-   </div></a><a href="adverteren.html#vip" class="adc adc-purple flex-col rounded-lg min-h-[260px] p-4 text-left">
+   </div></a><a href="adverteren.html#vip" class="hidden xl:flex adc adc-purple flex-col rounded-lg min-h-[260px] p-4 text-left">
   <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-[18px]"><i class="fa fa-arrow-trend-up"></i></div>
   <div class="text-[11px] font-bold tracking-[.18em] text-pd-lighter mt-4">VIP ADS</div>
   <div class="text-[18px] font-bold leading-tight mt-1">Hier had jouw advertentie kunnen staan</div>
@@ -538,10 +538,7 @@
        <div><i class="fa fa-check w-3.5 text-ink-muted"></i> Massage</div>
      </div>
      <div class="mt-1.5 text-[10px] text-ink-muted"><i class="fa fa-circle-arrow-up mr-1"></i>2 weken geleden</div>
-   </div></a><a href="adverteren.html#vip" class="xl:hidden col-span-full adc adc-purple h-[100px] items-center gap-3 px-4">
-  <span class="w-11 h-11 shrink-0 rounded-full shine flex items-center justify-center text-[18px]"><i class="fa fa-crown"></i></span>
-  <span class="min-w-0 flex-1"><span class="block text-[15px] font-bold leading-tight">VIP Boost</span><span class="block text-[11px] text-white/80 leading-snug">Bovenaan in jouw stad, met gouden kader.</span></span>
-  <span class="adbtn bg-white text-pd px-3 py-1.5 text-[12px] shrink-0">Boost</span></a><a href="advertentie.html?id=227" class="card group block bg-white rounded-lg overflow-hidden shadow-block hover:shadow-pill transition  ">
+   </div></a><a href="advertentie.html?id=227" class="card group block bg-white rounded-lg overflow-hidden shadow-block hover:shadow-pill transition  ">
    <div class="relative aspect-[3/4] overflow-hidden bg-pd-lighter">
      <img src="img/remote/thumbs/1722590083_4018-w800.webp" srcset="img/remote/thumbs/1722590083_4018-w400.webp 400w, img/remote/thumbs/1722590083_4018-w800.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1023px) 33vw, 220px" width="400" height="533" alt="Charlie – High Class Masseuse ontvangt" loading="lazy" decoding="async" class="ph absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='img/remote/images/1722590083_4018.png'">
      <div class="absolute top-1.5 left-1.5 flex gap-1"></div>
@@ -575,7 +572,13 @@
        <div><i class="fa fa-check w-3.5 text-ink-muted"></i> Privé ontvangst</div>
      </div>
      <div class="mt-1.5 text-[10px] text-ink-muted"><i class="fa fa-circle-arrow-up mr-1"></i>1 jaar geleden</div>
-   </div></a><a href="advertentie.html?id=736" class="card group block bg-white rounded-lg overflow-hidden shadow-block hover:shadow-pill transition  ">
+   </div></a><a href="adverteren.html#vip" class="xl:hidden col-span-full adc adc-purple adc-mobi min-h-[100px] items-center gap-3 px-4 py-3">
+  <span class="w-11 h-11 shrink-0 rounded-full shine flex items-center justify-center text-[18px] text-[#1A1228]"><i class="fa fa-crown"></i></span>
+  <span class="min-w-0 flex-1 flex flex-col justify-center gap-0.5">
+    <span class="text-[15px] font-bold leading-tight text-white">VIP ads</span>
+    <span class="text-[11px] text-white/80 leading-snug">Bovenaan en opvallend, met gouden kader.</span>
+  </span>
+  <span class="adbtn bg-white text-pd px-3 py-1.5 text-[12px] shrink-0">Boost</span></a><a href="advertentie.html?id=736" class="card group block bg-white rounded-lg overflow-hidden shadow-block hover:shadow-pill transition  ">
    <div class="relative aspect-[3/4] overflow-hidden bg-pd-lighter">
      <img src="img/remote/thumbs/1789976320_8671-w800.webp" srcset="img/remote/thumbs/1789976320_8671-w400.webp 400w, img/remote/thumbs/1789976320_8671-w800.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1023px) 33vw, 220px" width="400" height="533" alt="Djulio &amp; Vera – GEILE TRIO" loading="lazy" decoding="async" class="ph absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='img/remote/images/1789976320_8671.jpeg'">
      <div class="absolute top-1.5 left-1.5 flex gap-1"><span class="mini"><i class="fa fa-play"></i> video</span></div>
@@ -1422,7 +1425,7 @@ function render(){
   let r=L.filter(x=>(!st.q||(x.n+' '+x.s+' '+x.c+' '+x.t).toLowerCase().includes(st.q))&&(!st.city||x.c===st.city)&&(!st.type||x.t===st.type)&&(!st.gender||x.g===st.gender)&&(st.ageMax>=60||!x.a||x.a<=st.ageMax)
     &&(!st.flags.has('verified')||x.v)&&(!st.flags.has('video')||x.vid)&&(!st.flags.has('price')||x.p));
   if(SORT.v==='new')r.sort((a,b)=>b.id-a.id);else if(SORT.v==='plo')r.sort((a,b)=>(a.p||1e9)-(b.p||1e9));else if(SORT.v==='phi')r.sort((a,b)=>(b.p||0)-(a.p||0));else r.sort((a,b)=>b.vip-a.vip);
-  let h='';r.forEach((x,i)=>{h+=card(x,'',i);if(i===6)h+=nativeAd;if(i===9)h+=mobileAd;});
+  const mobAt=r.length>=12?11:r.length>=6?5:r.length>=2?r.length-r.length%2-1:-1;let h='';r.forEach((x,i)=>{h+=card(x,'',i);if(i===6)h+=nativeAd;if(mobAt>=0&&i===mobAt)h+=mobileAd;});
   $('#grid').innerHTML=h||'<div class="col-span-full block text-center text-ink-muted py-16">Geen advertenties gevonden met deze filters.</div>';
   $('#count').textContent=`(${r.length} advertenties)`;
   document.querySelectorAll('.cityLink').forEach(a=>{const on=a.dataset.city===st.city;a.classList.toggle('bg-[#7351c017]',on);a.classList.toggle('text-pd',on)});

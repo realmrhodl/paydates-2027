@@ -132,17 +132,20 @@ function card(x,w='',i){
      ${x.ago?`<div class="mt-1.5 text-[10px] text-ink-muted"><i class="fa fa-circle-arrow-up mr-1"></i>${x.ago}</div>`:''}
    </div></a>`;
 }
-const nativeAd=`<a href="adverteren.html#vip" class="adc adc-purple flex-col rounded-lg min-h-[260px] p-4 text-left">
+const nativeAd=`<a href="adverteren.html#vip" class="hidden xl:flex adc adc-purple flex-col rounded-lg min-h-[260px] p-4 text-left">
   <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center text-[18px]"><i class="fa fa-crown"></i></div>
   <div class="text-[11px] font-bold tracking-[.18em] text-pd-lighter mt-4">VIP ADS</div>
   <div class="text-[18px] font-bold leading-tight mt-1">Hier had jouw advertentie kunnen staan</div>
   <p class="text-[12px] text-white/80 mt-2 leading-snug">Bovenaan en opvallend, met gouden kader.</p>
   <span class="adbtn shine mt-auto py-2 text-[12px]">Plaats advertentie</span></a>`;
-const mobileAd=`<a href="adverteren.html#vip" class="xl:hidden col-span-full adc adc-purple h-[100px] items-center gap-3 px-4">
-  <span class="w-11 h-11 shrink-0 rounded-full shine flex items-center justify-center text-[18px]"><i class="fa fa-crown"></i></span>
-  <span class="min-w-0 flex-1"><span class="block text-[15px] font-bold leading-tight">VIP ads</span><span class="block text-[11px] text-white/80 leading-snug">Bovenaan en opvallend, met gouden kader.</span></span>
+const mobileAd=`<a href="adverteren.html#vip" class="xl:hidden col-span-full adc adc-purple adc-mobi min-h-[100px] items-center gap-3 px-4 py-3">
+  <span class="w-11 h-11 shrink-0 rounded-full shine flex items-center justify-center text-[18px] text-[#1A1228]"><i class="fa fa-crown"></i></span>
+  <span class="min-w-0 flex-1 flex flex-col justify-center gap-0.5">
+    <span class="text-[15px] font-bold leading-tight text-white">VIP ads</span>
+    <span class="text-[11px] text-white/80 leading-snug">Bovenaan en opvallend, met gouden kader.</span>
+  </span>
   <span class="adbtn bg-white text-pd px-3 py-1.5 text-[12px] shrink-0">Boost</span></a>`;
-function grid(list){let h='';list.forEach((x,i)=>{h+=card(x,'',i);if(i===6)h+=nativeAd;if(i===9)h+=mobileAd;});return h;}
+function grid(list){let h='';const n=list.length,mobAt=n>=12?11:n>=6?5:n>=2?n-n%2-1:-1;list.forEach((x,i)=>{h+=card(x,'',i);if(i===6)h+=nativeAd;if(mobAt>=0&&i===mobAt)h+=mobileAd;});return h;}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
 
 window.PD={D,L:D.L,$,$$,esc,slug,qs,card,grid,nativeAd,mobileAd,toast,cityPage,mediaUrl,pdImg,bumpCountry,bumpIsNl,bumpCcFromPhone};

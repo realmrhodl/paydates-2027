@@ -8,6 +8,8 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 .adc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 100% 0,rgba(255,255,255,.18),transparent 55%),radial-gradient(90% 70% at 0 100%,rgba(0,0,0,.22),transparent 60%)}
 .adc::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:14px 14px}
 .adc-purple{background:linear-gradient(135deg,#7351c0 0%,#5b3ba3 55%,#462d7e 100%)}
+.adc .block{background:none;box-shadow:none;border-radius:0}
+.adc-mobi{grid-column:1/-1}
 .adc-gold{background:linear-gradient(160deg,#2a1d4d 0%,#462d7e 60%,#5b3ba3 100%)}
 .adc-light{background:linear-gradient(135deg,#ffffff 0%,#f3effb 100%);color:#343a40;border:1px solid #e4dcf3}
 .adlabel{position:absolute;top:6px;right:8px;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.65}
