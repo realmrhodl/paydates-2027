@@ -124,7 +124,7 @@ a.onl-card:hover{background:#f8f6fd;border-color:#d9cff0}
 .cr-pack-pop{border-color:#7351c0;background:#7351c00d}
 .cr-badge{position:absolute;top:-9px;right:10px;font-size:10px;font-weight:700;background:#7351c0;color:#fff;border-radius:4px;padding:1px 7px}
 .cr-bonus{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:700;color:#2b8a3e;background:#2f9e4418;border-radius:999px;padding:2px 8px}.cr-bonus-0{color:#8a8fa3;background:#f1f3f8}
-.cr-use{background:#fff;border-radius:.7rem;padding:14px;box-shadow:0 1px 3px rgba(214,221,237,.6);border:1px solid transparent}
+.cr-use{background:#fff;border-radius:.7rem;padding:14px;box-shadow:0 1px 3px rgba(214,221,237,.6);border:1px solid transparent;display:flex;flex-direction:column;height:100%}.cr-use .btn{margin-top:auto}
 .cr-use-hl{border-color:#7351c0;background:linear-gradient(180deg,#f7f3fe,#fff)}
 .cr-cost{font-size:12px;font-weight:700;color:#5b3ba3;background:#7351c012;border-radius:999px;padding:3px 9px;white-space:nowrap}
 #chatpas:target{box-shadow:0 0 0 3px #7351c055}

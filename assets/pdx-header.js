@@ -25,6 +25,8 @@ function logout(e){if(e)e.preventDefault();try{if(window.PDX&&PDX.logout)PDX.log
 let done=false;
 function apply(){
   const u=user(); if(!u)return; const cr=nl(u.credits);
+  const crBal=document.getElementById('credBal');
+  if(crBal){crBal.setAttribute('data-pdx-credits','');crBal.textContent=cr;document.querySelector('.cr-bal [data-cr-login]')?.remove();}
   const hnav=document.querySelector('header nav[aria-label="Account"]');
   if(hnav){
     let c=hnav.querySelector('a[href="credits.html"]');
