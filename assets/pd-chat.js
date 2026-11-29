@@ -65,6 +65,19 @@ var CSS='\
 .pd-chat-note{font-size:11.5px;color:#5d738d;padding:0 12px 8px}\
 .pd-chat-ghost{height:38px;border-radius:10px;background:#ece8f5;width:70%}\
 .pd-chat-ghost.w2{width:54%;align-self:flex-end;background:#e4dcf3}\
+.pd-chat-row:has(.pd-chat-hits){max-width:100%;width:100%}\
+.pd-chat-row:has(.pd-chat-hits) .pd-chat-b{max-width:100%;width:100%}\
+.pd-chat-hits{display:flex;flex-direction:column;gap:6px;margin-top:8px}\
+.pd-chat-hit{display:flex;gap:8px;align-items:center;padding:4px 6px;border:1px solid #e4dcf3;border-radius:10px;text-decoration:none!important;color:#343a40!important;background:#faf8fd;min-height:40px;box-sizing:border-box}\
+.pd-chat-hit:hover{border-color:#7351c0;background:#f3f0f8}\
+.pd-chat-hit img{width:40px;height:54px;object-fit:cover;border-radius:7px;flex:none;background:#ece8f5}\
+.pd-chat-hit-t{display:flex;flex-direction:column;gap:1px;min-width:0}\
+.pd-chat-hit-t strong{font-size:13px;color:#212529;font-weight:700}\
+.pd-chat-hit-t em{font-style:normal;font-size:12px;color:#5d738d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
+.pd-chat-hit-meta{font-size:11.5px;color:#534a68}\
+.pd-chat-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}\
+.pd-chat-tag{display:inline-flex;align-items:center;font:700 10px/1 Poppins,sans-serif;padding:4px 7px;border-radius:999px;background:#efe9f8;color:#5b3ba3}\
+.pd-chat-chip{min-height:40px}\
 ';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -124,17 +137,236 @@ function pageNext(){
 }
 function pick(arr,n){ return arr[(n||0)%arr.length]; }
 
-var ctx={topic:null, turns:0};
+var ctx={topic:null, turns:0, city:'', now:false, video:false, type:''};
 
-function ans(texts, ctas, chips, topic){
+function listings(){
+  return (window.PD&&PD.L)||(window.PD_DATA&&PD_DATA.L)||[];
+}
+function cityIndex(){
+  var map={};
+  listings().forEach(function(x){ if(x&&x.c) map[x.c]=(map[x.c]||0)+1; });
+  var extra=(window.PD&&PD.D&&PD.D.CITIES)||(window.PD_DATA&&PD_DATA.CITIES)||[];
+  extra.forEach(function(c){ if(c&&c.n&&map[c.n]==null) map[c.n]=0; });
+  return map;
+}
+function popularCities(n){
+  var idx=cityIndex();
+  var preferred=['Amsterdam','Rotterdam','Den Haag','Utrecht','Eindhoven','Tilburg','Haarlem','Almere','Groningen','Amersfoort'];
+  var pref=preferred.filter(function(c){ return (idx[c]||0)>0; });
+  var rest=Object.keys(idx).filter(function(c){ return pref.indexOf(c)===-1 && idx[c]>0; })
+    .sort(function(a,b){ return idx[b]-idx[a]||a.localeCompare(b,'nl'); });
+  return pref.concat(rest).slice(0,n||6);
+}
+function cityChips(){
+  return popularCities(6).map(function(c){ return {q:c,l:c}; });
+}
+var CITY_ALIAS={
+  'den bosch':'s-Hertogenbosch',
+  's hertogenbosch':'s-Hertogenbosch',
+  'den haag':'Den Haag',
+  's gravenhage':'Den Haag',
+  'the hague':'Den Haag'
+};
+function findCity(t){
+  var raw=norm(t);
+  if(!raw) return '';
+  var idx=cityIndex();
+  var names=Object.keys(idx);
+  var alias=CITY_ALIAS[raw];
+  if(alias && names.indexOf(alias)!==-1) return alias;
+  var found='', len=0;
+  names.forEach(function(c){
+    var k=norm(c);
+    if(k.length<3) return;
+    var re=new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b');
+    if(re.test(raw) && k.length>len){ found=c; len=k.length; }
+  });
+  if(found) return found;
+  if(CITY_ALIAS[raw]){
+    var want=CITY_ALIAS[raw];
+    for(var i=0;i<names.length;i++){ if(norm(names[i])===norm(want)) return names[i]; }
+  }
+  return '';
+}
+function userCity(u){
+  u=u||sessionUser();
+  var c=u&&String(u.city||'').trim();
+  if(c && cityIndex()[c]!=null) return c;
+  if(c){ var m=findCity(c); if(m) return m; }
+  return ctx.city||'';
+}
+function favIds(u){
+  u=u||sessionUser();
+  if(!u||!u.id) return [];
+  try{
+    var a=JSON.parse(localStorage.getItem('pdFav:'+u.id)||'[]');
+    return Array.isArray(a)?a.map(Number):[];
+  }catch(e){ return []; }
+}
+function rememberPref(opts){
+  if(opts.city) ctx.city=opts.city;
+  if(opts.now) ctx.now=true;
+  if(opts.video) ctx.video=true;
+  if(opts.type) ctx.type=opts.type;
+  if(opts.clearType) ctx.type='';
+}
+function searchHref(opts){
+  opts=opts||{};
+  if(opts.city && !opts.now && !opts.video && !opts.type && window.PD&&PD.cityPage){
+    return PD.cityPage(opts.city);
+  }
+  var p=[];
+  if(opts.city) p.push('city='+encodeURIComponent(opts.city));
+  if(opts.type) p.push('type='+encodeURIComponent(opts.type));
+  var f=[];
+  if(opts.now) f.push('now');
+  if(opts.video) f.push('video');
+  if(f.length) p.push('f='+f.join(','));
+  return 'search.html'+(p.length?'?'+p.join('&'):'');
+}
+function sortList(r, mode){
+  r=r.slice();
+  if(mode==='new') r.sort(function(a,b){ return (b.id||0)-(a.id||0); });
+  else r.sort(function(a,b){
+    return ((b.vip||b.top?1:0)-(a.vip||a.top?1:0))||((b.v||0)-(a.v||0))||((b.f||0)-(a.f||0))||((b.id||0)-(a.id||0));
+  });
+  return r;
+}
+function filterList(opts){
+  opts=opts||{};
+  var r=listings().filter(function(x){
+    if(!x) return false;
+    if(opts.ids) return opts.ids.indexOf(x.id)!==-1;
+    if(opts.city && x.c!==opts.city) return false;
+    if(opts.prov){
+      var prov=(window.PD&&PD.D&&PD.D.CITYPROV)||(window.PD_DATA&&PD_DATA.CITYPROV)||{};
+      if(prov[x.c]!==opts.prov) return false;
+    }
+    if(opts.type && x.t!==opts.type) return false;
+    if(opts.now && !x.now) return false;
+    if(opts.video && !x.vid) return false;
+    return true;
+  });
+  return sortList(r, opts.sort);
+}
+function provOf(city){
+  var prov=(window.PD&&PD.D&&PD.D.CITYPROV)||(window.PD_DATA&&PD_DATA.CITYPROV)||{};
+  if(prov[city]) return prov[city];
+  var list=(window.PD&&PD.D&&PD.D.CITIES)||(window.PD_DATA&&PD_DATA.CITIES)||[];
+  for(var i=0;i<list.length;i++){ if(list[i].n===city) return list[i].prov||''; }
+  return '';
+}
+function imgSrc(x){
+  var src=x&&x.img||'';
+  if(!src) return '';
+  if(window.PD&&PD.mediaUrl) return PD.mediaUrl(src,400);
+  return src;
+}
+function hitsHtml(hits){
+  if(!hits||!hits.length) return '';
+  return '<div class="pd-chat-hits">'+hits.map(function(x){
+    var href='advertentie.html?id='+encodeURIComponent(x.id);
+    var img=imgSrc(x);
+    var meta=[x.c,x.t].filter(Boolean).join(' · ');
+    var tags='';
+    if(x.now) tags+='<span class="pd-chat-tag">Nu beschikbaar</span>';
+    if(x.vid) tags+='<span class="pd-chat-tag">Video</span>';
+    return '<a class="pd-chat-hit" href="'+esc(href)+'">'
+      +(img?'<img src="'+esc(img)+'" alt="" width="40" height="54" loading="lazy" decoding="async">':'')
+      +'<span class="pd-chat-hit-t"><strong>'+esc(x.n||'Advertentie')+'</strong>'
+      +(meta?'<span class="pd-chat-hit-meta">'+esc(meta)+'</span>':'')
+      +(tags?'<span class="pd-chat-tags">'+tags+'</span>':'')
+      +'</span></a>';
+  }).join('')+'</div>';
+}
+function afterBrowseChips(role, opts){
+  opts=opts||{};
+  var chips=[];
+  if(!opts.now) chips.push({q:'Nu beschikbaar',l:'Nu beschikbaar'});
+  if(!opts.video) chips.push({q:'Met video',l:'Met video'});
+  if(opts.type!=='Escort') chips.push({q:'Escort',l:'Escort'});
+  if(opts.type!=='Privé ontvangst') chips.push({q:'Privé ontvangst',l:'Privé ontvangst'});
+  if(opts.city) chips.push({q:'Andere stad',l:'Andere stad'});
+  else chips.push({q:'In mijn buurt',l:'In mijn buurt'});
+  if(role==='klant') chips.unshift({q:'Favorieten',l:'Favorieten'});
+  if(role==='guest') chips.push({q:'Ik wil adverteren',l:'Ik wil adverteren'});
+  return chips.slice(0,6);
+}
+function resultsAns(role, opts, emptyHint){
+  opts=opts||{};
+  rememberPref(opts);
+  var list=filterList(opts);
+  var usedCity=opts.city||'';
+  var fallback=false;
+  var fbProv='';
+  if(!list.length && opts.city && !opts.ids){
+    fbProv=provOf(opts.city);
+    if(fbProv){
+      var alt=filterList({prov:fbProv, type:opts.type, now:opts.now, video:opts.video, sort:opts.sort});
+      if(alt.length){ list=alt; fallback=true; }
+    }
+    if(!list.length){
+      var all=filterList({type:opts.type, now:opts.now, video:opts.video, sort:opts.sort});
+      if(all.length){ list=all; fallback=true; fbProv=''; }
+    }
+  }
+  var n=list.length;
+  var show=list.slice(0,3);
+  var text='';
+  if(opts.ids){
+    text=n?('Je hebt '+n+' favoriet'+(n===1?'':'en')+' bewaard. Dit zijn ze, of een paar ervan.'):'Je hebt nog geen favorieten opgeslagen. Tik op het hartje bij een advertentie om er een te bewaren.';
+  } else if(!n){
+    text=emptyHint||'Ik vind geen advertenties met deze filters. Op de zoekpagina kun je de filters aanpassen.';
+  } else if(fallback && usedCity && fbProv){
+    text='In '+usedCity+' staat nu geen advertentie met deze voorkeur. Wel in '+fbProv+':';
+  } else if(fallback && usedCity){
+    text='In '+usedCity+' staat nu geen advertentie met deze voorkeur. Wel elders op Paydates:';
+  } else {
+    var bits=[];
+    if(opts.sort==='new' && usedCity) bits.push('nieuw in '+usedCity);
+    else if(usedCity) bits.push('in '+usedCity);
+    if(opts.type) bits.push(opts.type.toLowerCase());
+    if(opts.now) bits.push('nu beschikbaar');
+    if(opts.video) bits.push('met video');
+    if(opts.sort==='new' && !usedCity) bits.push('nieuw op Paydates');
+    if(n<=3) text='Ik vond '+n+' advertentie'+(n===1?'':'s')+(bits.length?' '+bits.join(', '):'')+'.';
+    else text='Ik vond '+n+' advertenties'+(bits.length?' '+bits.join(', '):'')+'. Hier is een selectie:';
+  }
+  var href=opts.ids?'favorieten.html':searchHref(opts);
+  var label=opts.ids?'Naar je favorieten':(usedCity && !opts.now && !opts.video && !opts.type?('Meer in '+usedCity):'Meer resultaten');
+  var ctas=[];
+  if(n||opts.ids) ctas.push({href:href,label:label});
+  else ctas.push({href:searchHref({}),label:'Naar zoeken'});
+  return ans(text, ctas, afterBrowseChips(role, opts), 'zoeken', show);
+}
+function parsePrefs(t){
+  var o={city:findCity(t)};
+  if(/\bnu beschikbaar\b|\bbeschikbaar nu\b|\bnu online\b/.test(t)) o.now=true;
+  if(/\bmet video\b|\bvideos\b|\bfilmpjes?\b/.test(t) || /\bvideo\b/.test(t) && !/\bpornsterren?\b/.test(t)) o.video=true;
+  var hasE=/\bescort\b/.test(t);
+  var hasP=/\bprive ontvangst\b|\bprive\-ontvangst\b|\bpriveontvangst\b/.test(t);
+  if(hasE && !hasP) o.type='Escort';
+  else if(hasP && !hasE) o.type='Privé ontvangst';
+  if(/\bnieuw(e)?( ads| advertenties)?\b/.test(t)) o.sort='new';
+  return o;
+}
+
+function ans(texts, ctas, chips, topic, hits){
   if(topic) ctx.topic=topic;
-  return {texts:Array.isArray(texts)?texts:[texts], ctas:ctas||[], chips:chips||[]};
+  return {texts:Array.isArray(texts)?texts:[texts], ctas:ctas||[], chips:chips||[], hits:hits||[]};
 }
 function defChips(role){
   if(role==='adverteerder') return [{q:'Hoe plaats ik omhoog?',l:'Omhoog plaatsen'},{q:'Wat is VIP ads?',l:'VIP ads'},{q:'Hoe koop ik credits?',l:'Credits'},{q:'Waar staan mijn advertenties?',l:'Mijn advertenties'}];
   if(role==='bedrijf') return [{q:'Welke agency-pakketten zijn er?',l:'Agency-pakketten'},{q:'Welke clubpakketten zijn er?',l:'Clubpakketten'},{q:'Hoe werkt adverteren?',l:'Adverteren'},{q:'Hoe koop ik credits?',l:'Credits'}];
-  if(role==='klant') return [{q:'Hoe werkt de chat?',l:'Chatten'},{q:'Hoe koop ik credits?',l:'Credits'},{q:'Hoe zoek ik een advertentie?',l:'Zoeken'},{q:'Waar is mijn account?',l:'Account'}];
-  return [{q:'Hoe werkt adverteren?',l:'Adverteren'},{q:'Wat is VIP ads?',l:'VIP ads'},{q:'Hoe log ik in?',l:'Inloggen'},{q:'Hoe zoek ik een advertentie?',l:'Zoeken'}];
+  if(role==='klant'){
+    var city=userCity();
+    var chips=[{q:'Favorieten',l:'Favorieten'}];
+    chips.push(city?{q:'Nieuwe ads in '+city,l:'Nieuw in '+city}:{q:'Nieuw in mijn stad',l:'Nieuw in mijn stad'});
+    chips.push({q:'Nu beschikbaar',l:'Nu beschikbaar'});
+    chips.push({q:'Chat met leden',l:'Chat met leden'});
+    return chips;
+  }
+  return [{q:'Nu beschikbaar',l:'Nu beschikbaar'},{q:'In mijn buurt',l:'In mijn buurt'},{q:'Met video',l:'Met video'},{q:'Escort of privé ontvangst',l:'Escort of privé ontvangst'},{q:'Chat met leden',l:'Chat met leden'},{q:'Ik wil adverteren',l:'Ik wil adverteren'}];
 }
 
 function welcomeFor(role, name){
@@ -146,11 +378,15 @@ function welcomeFor(role, name){
     hi+', ik ben de Paydates-assistent, een AI. Voor agencies en clubs kan ik je wegwijs maken in de pakketten, je bedrijfsaccount of hoe je adverteert. Ik verzin geen prijzen of feiten. Waarmee kan ik je helpen?',
     [{href:'adverteren.html#bedrijf',label:'Agency-pakketten'},{href:'adverteren.html#bedrijf-clubs',label:'Clubpakketten',ghost:1}],
     defChips(role), 'welcome');
-  if(role==='klant') return ans(
-    hi+', leuk dat je bent ingelogd. Ik ben de Paydates-assistent, een AI. Ik kan je helpen met chatten, credits of je account. Wat wil je doen?',
-    [], defChips(role), 'welcome');
+  if(role==='klant'){
+    var city=userCity();
+    var nFav=favIds().length;
+    var extra=nFav?(' Je hebt '+nFav+' favoriet'+(nFav===1?'':'en')+' bewaard.'):'';
+    var ask=city?('Zal ik kijken wat er nieuw is in '+city+', of openen we je favorieten?'):'Zal ik je favorieten openen, of kijken wat er nieuw is in jouw stad?';
+    return ans(hi+', fijn dat je er weer bent. Ik ben de Paydates-assistent, een AI.'+extra+' '+ask, [], defChips(role), 'welcome');
+  }
   return ans(
-    'Hoi, ik ben de Paydates-assistent, een AI. Ik help je op weg op Paydates.nl, bijvoorbeeld met zoeken, adverteren of je account. Ik verzin geen prijzen of feiten. Waarmee kan ik je helpen?',
+    'Hoi, ik ben de Paydates-assistent, een AI. Waar heb je zin in?',
     [], defChips(role), 'welcome');
 }
 
@@ -250,10 +486,74 @@ function aiAnswer(q){
       defChips(role), 'chat');
   }
 
-  if(/zoek|vinden|escort in|in amsterdam|in rotterdam/.test(t)){
+  if(/favoriet/.test(t)){
+    if(role==='guest'){
+      return ans('Favorieten bewaren kan als je bent ingelogd. Daarna tik je op het hartje bij een advertentie.',
+        [{href:'login.html?next='+pageNext(),label:'Inloggen'},{href:'register.html?type=klant&next='+pageNext(),label:'Lid worden',ghost:1}],
+        defChips(role), 'favorieten');
+    }
+    return resultsAns(role, {ids:favIds(), sort:'new'});
+  }
+
+  if(/andere stad/.test(t) || (/^(in mijn buurt|in de buurt|bij mij|nieuw in mijn stad)$/.test(t) && !userCity() && !findCity(t))){
+    ctx.city='';
+    return ans('In welke stad zoek je? Typ een plaats, of kies er een. Ik toon dan echte advertenties die er al staan.',
+      [{href:'search.html',label:'Alle steden',ghost:1}],
+      cityChips().concat([{q:'Heel Nederland',l:'Heel Nederland'}]), 'buurt');
+  }
+
+  if(/^(in mijn buurt|in de buurt|bij mij|nieuw in mijn stad)$/.test(t) || (/\b(in mijn buurt|in de buurt|bij mij in de buurt|in mijn stad)\b/.test(t) && !findCity(t))){
+    var home=userCity();
+    if(!home){
+      return ans('In welke stad zoek je? Typ een plaats, of kies er een. Ik toon dan echte advertenties die er al staan.',
+        [{href:'search.html',label:'Alle steden',ghost:1}],
+        cityChips().concat([{q:'Heel Nederland',l:'Heel Nederland'}]), 'buurt');
+    }
+    var near=parsePrefs(t);
+    near.city=home;
+    if(/nieuw/.test(t)) near.sort='new';
+    return resultsAns(role, near);
+  }
+
+  if(/escort of prive|escort of privé|prive of escort/.test(t) || /^(escort of prive ontvangst)$/.test(t)){
+    return ans('Zoek je iemand die op locatie komt (escort), of een afspraak bij de adverteerder (privé ontvangst)?',
+      [{href:searchHref({type:'Escort',city:ctx.city||userCity()}),label:'Escort'},{href:searchHref({type:'Privé ontvangst',city:ctx.city||userCity()}),label:'Privé ontvangst',ghost:1}],
+      [{q:'Escort',l:'Escort'},{q:'Privé ontvangst',l:'Privé ontvangst'}].concat(ctx.city||userCity()?[]:[{q:'In mijn buurt',l:'In mijn buurt'}]),
+      'type');
+  }
+
+  if(t==='heel nederland'){
+    return resultsAns(role, {now:ctx.now, video:ctx.video, type:ctx.type, sort:'new'});
+  }
+
+  var prefs=parsePrefs(t);
+  var exactChip=/^(nu beschikbaar|met video|escort|prive ontvangst|prive-ontvangst)$/.test(t);
+  var onlyCity=!!prefs.city && (t===norm(prefs.city) || t==='in '+norm(prefs.city) || t==='uit '+norm(prefs.city));
+  var blocked=/\b(adverteren|vip|credit|omhoog|agency|clubpakket|inloggen|account|kyc|verifi|sugar|faq|contact|wachtwoord)\b/.test(t);
+  var genericZoek=/\b(hoe zoek|hoe werkt zoeken|zoek ik een advertentie)\b/.test(t) && !prefs.city && !prefs.now && !prefs.video && !prefs.type;
+  if(!blocked && !genericZoek){
+    if(exactChip){
+      if(!prefs.city) prefs.city=ctx.city||userCity();
+    } else if(onlyCity){
+      if(ctx.now) prefs.now=true;
+      if(ctx.video) prefs.video=true;
+      if(ctx.type) prefs.type=ctx.type;
+    } else if(prefs.city || prefs.now || prefs.video || prefs.type || prefs.sort==='new'){
+      if(!prefs.city) prefs.city=ctx.city||'';
+    }
+    if(/\bnieuw(e)? ads\b|\bnieuw in\b/.test(t)){
+      prefs.sort='new';
+      if(!prefs.city) prefs.city=userCity();
+    }
+    if(prefs.city || prefs.now || prefs.video || prefs.type || prefs.sort==='new'){
+      return resultsAns(role, prefs);
+    }
+  }
+
+  if(/zoek|vinden/.test(t)){
     return ans(
-      'Je zoekt op naam, stad of dienst via Zoeken, of je opent een stadspagina zoals Escort Amsterdam. Met de filters kies je bijvoorbeeld vrouw of man, en het type afspraak.',
-      [{href:'search.html',label:'Naar zoeken'},{href:'escort-amsterdam.html',label:'Escort Amsterdam',ghost:1}],
+      'Je zoekt op naam, stad of dienst via Zoeken, of je opent een stadspagina. Met de filters kies je bijvoorbeeld vrouw of man, en het type afspraak.',
+      [{href:'search.html',label:'Naar zoeken'}],
       defChips(role), 'zoeken');
   }
 
@@ -384,7 +684,7 @@ function reply(answ){
   var texts=answ.texts||[];
   texts.forEach(function(t,i){
     var last=i===texts.length-1;
-    addAi('ai', t, '<p>'+esc(t)+'</p>'+(last?ctasHtml(answ.ctas):''));
+    addAi('ai', t, '<p>'+esc(t)+'</p>'+(last?hitsHtml(answ.hits)+ctasHtml(answ.ctas):''));
   });
   setChips(answ.chips);
 }
