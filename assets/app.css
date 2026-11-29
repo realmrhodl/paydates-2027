@@ -603,3 +603,20 @@ h1[id], h2[id], h3[id], section[id],
 .tchips .tchip:hover{background:#f3f0f8;color:#7351c0;border-color:#7351c0}
 .tchips .tchip.on{background:#7351c0;color:#fff;border-color:#7351c0;box-shadow:0 1px 2px rgba(72,40,130,.28)}
 .tchips .tchip:focus-visible{outline:2px solid #7351c0;outline-offset:2px}
+
+/* Bedrijfspakketten: prijskaarten Agency / Clubs */
+.pd-pkg-seg{max-width:320px;margin:14px 0 16px}
+#bedrijf{container-type:inline-size}
+.pd-pkg-grid{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+@container (min-width:640px){.pd-pkg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.pd-pkg-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e4dcf3;border-radius:16px;padding:20px 18px;box-shadow:0 1px 3px rgba(214,221,237,.55)}
+.pd-pkg-name{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7351c0;white-space:nowrap}
+.pd-pkg-price{margin-top:8px;font-size:32px;font-weight:800;color:#212529;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.pd-pkg-price small{font-size:14px;font-weight:600;color:#5d738d;letter-spacing:0;margin-left:4px}
+.pd-pkg-card ul{margin:14px 0 16px;padding:0;list-style:none;flex:1}
+.pd-pkg-card li{display:flex;gap:8px;align-items:flex-start;padding:0 0 8px;font-size:13px;color:#343a40;line-height:1.4}
+.pd-pkg-card li i{color:#7351c0;margin-top:3px;width:14px;text-align:center;flex:none}
+.pd-pkg-card .btn{width:100%;justify-content:center;min-height:40px;margin-top:auto}
+.pd-pkg-more{display:block;text-align:center;margin-top:8px;font-size:12.5px;font-weight:600;color:#7351c0}
+.pd-pkg-more:hover{color:#5b3ba3}
+#bedrijf-clubs{scroll-margin-top:80px}

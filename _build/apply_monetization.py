@@ -19,16 +19,35 @@ TIERS='''<!-- PDX-MODEL -->
 <!-- /PDX-MODEL -->
 '''
 BEDRIJF='''<!-- PDX-BEDRIJF -->
-  <section class="block p-5" id="bedrijf"><h2 class="text-[16px] font-bold text-[#212529]"><i class="fa fa-building text-pd mr-1"></i>Voor agencies, clubs &amp; bedrijven</h2><p class="text-[13px] text-ink-muted mt-1">Eén bedrijfsaccount voor al je profielen of je locatie, met één factuur per maand. We controleren KvK &amp; vergunning.</p>
-   <table class="w-full text-[13px] mt-3"><thead><tr class="text-left text-ink-muted text-[12px]"><th class="py-1.5">Pakket</th><th>Inhoud</th><th class="text-right">Per maand</th></tr></thead><tbody class="divide-y divide-line">
-   <tr><td class="py-2 font-semibold">Agency S</td><td>tot 10 profielen · bedrijfslabel</td><td class="text-right font-semibold">€ 99</td></tr>
-   <tr><td class="py-2 font-semibold">Agency M</td><td>tot 30 profielen · 30× omhoog incl.</td><td class="text-right font-semibold">€ 249</td></tr>
-   <tr><td class="py-2 font-semibold">Agency L</td><td>onbeperkt · 1 VIP ad per dag incl.</td><td class="text-right font-semibold">€ 499</td></tr>
-   <tr><td class="py-2 font-semibold">Club Basic</td><td>clubprofiel, adres &amp; openingstijden</td><td class="text-right font-semibold">gratis</td></tr>
-   <tr><td class="py-2 font-semibold">Club Premium</td><td>foto’s, statistieken, hoger in je provincie</td><td class="text-right font-semibold">€ 49</td></tr>
-   <tr><td class="py-2 font-semibold">Club Spotlight</td><td>bovenaan de seksclubs-pagina &amp; je provincie</td><td class="text-right font-semibold">€ 99</td></tr>
-   </tbody></table><p class="text-[11px] text-ink-muted mt-2">Prijzen excl. 21% btw. Vermelding op de <a href="agency.html" class="text-pd">Agency</a>- of <a href="seksclubs.html" class="text-pd">Seksclubs</a>-pagina.</p>
-   <a href="register.html?type=bedrijf" class="btn btn-pd mt-4 !py-2 !text-[13px]">Bedrijfsaccount aanmaken</a></section>
+  <section class="block p-5 mt-3" id="bedrijf"><span id="bedrijf-clubs" class="sr-only">Clubs</span><h2 class="text-[16px] font-bold text-[#212529]"><i class="fa fa-building text-pd mr-1"></i>Voor agencies, clubs &amp; bedrijven</h2><p class="text-[13px] text-ink-muted mt-1">Eén bedrijfsaccount voor al je profielen of je locatie, met één factuur per maand. We controleren KvK &amp; vergunning.</p>
+   <div class="gseg gseg-2 pd-pkg-seg" role="tablist" aria-label="Soort pakket">
+    <button type="button" role="tab" id="pdPkgAgencyBtn" aria-controls="pdPkgAgency" aria-selected="true" data-pkg="agency">Agency</button>
+    <button type="button" role="tab" id="pdPkgClubsBtn" aria-controls="pdPkgClubs" aria-selected="false" data-pkg="clubs">Clubs</button>
+   </div>
+   <div id="pdPkgAgency" class="pd-pkg-grid" role="tabpanel" data-pkg-panel="agency" aria-labelledby="pdPkgAgencyBtn">
+    <article class="pd-pkg-card"><div class="pd-pkg-name">Agency S</div><div class="pd-pkg-price">€ 99 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>tot 10 profielen</li><li><i class="fa fa-check" aria-hidden="true"></i>bedrijfslabel</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Agency aanmelden</a><a href="agency.html" class="pd-pkg-more">Naar agencies</a></article>
+    <article class="pd-pkg-card"><div class="pd-pkg-name">Agency M</div><div class="pd-pkg-price">€ 249 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>tot 30 profielen</li><li><i class="fa fa-check" aria-hidden="true"></i>30× omhoog incl.</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Agency aanmelden</a><a href="agency.html" class="pd-pkg-more">Naar agencies</a></article>
+    <article class="pd-pkg-card"><div class="pd-pkg-name">Agency L</div><div class="pd-pkg-price">€ 499 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>onbeperkt</li><li><i class="fa fa-check" aria-hidden="true"></i>1 VIP ad per dag incl.</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Agency aanmelden</a><a href="agency.html" class="pd-pkg-more">Naar agencies</a></article>
+   </div>
+   <div id="pdPkgClubs" class="pd-pkg-grid" role="tabpanel" data-pkg-panel="clubs" aria-labelledby="pdPkgClubsBtn" hidden>
+    <article class="pd-pkg-card"><div class="pd-pkg-name">Club Basic</div><div class="pd-pkg-price">gratis</div><ul><li><i class="fa fa-check" aria-hidden="true"></i>clubprofiel</li><li><i class="fa fa-check" aria-hidden="true"></i>adres &amp; openingstijden</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Club aanmelden</a><a href="seksclubs.html" class="pd-pkg-more">Naar seksclubs</a></article>
+    <article class="pd-pkg-card"><div class="pd-pkg-name">Club Premium</div><div class="pd-pkg-price">€ 49 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>foto’s</li><li><i class="fa fa-check" aria-hidden="true"></i>statistieken</li><li><i class="fa fa-check" aria-hidden="true"></i>hoger in je provincie</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Club aanmelden</a><a href="seksclubs.html" class="pd-pkg-more">Naar seksclubs</a></article>
+    <article class="pd-pkg-card"><div class="pd-pkg-name">Club Spotlight</div><div class="pd-pkg-price">€ 99 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>bovenaan de seksclubs-pagina</li><li><i class="fa fa-check" aria-hidden="true"></i>bovenaan je provincie</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Club aanmelden</a><a href="seksclubs.html" class="pd-pkg-more">Naar seksclubs</a></article>
+   </div>
+   <p class="text-[11px] text-ink-muted mt-3">Prijzen excl. 21% btw. Vermelding op de <a href="agency.html" class="text-pd">Agency</a>- of <a href="seksclubs.html" class="text-pd">Seksclubs</a>-pagina.</p>
+   <script>
+   (function(){
+     var root=document.getElementById('bedrijf'); if(!root) return;
+     function show(k){
+       root.querySelectorAll('[data-pkg]').forEach(function(b){var on=b.getAttribute('data-pkg')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+       root.querySelectorAll('[data-pkg-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pkg-panel')!==k;});
+     }
+     root.querySelectorAll('[data-pkg]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-pkg'));});});
+     if(location.hash==='#bedrijf-clubs') show('clubs');
+     else show('agency');
+   })();
+   </script>
+  </section>
 <!-- /PDX-BEDRIJF -->'''
 
 C=os.path.join(R,'credits.html')

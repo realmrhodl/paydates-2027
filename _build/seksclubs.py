@@ -160,7 +160,7 @@ def hub():
         </div>
       </a>
     </section>
-    <div class="flex justify-end mb-4"><a href="adverteren.html#bedrijf" class="text-[12px] text-ink-muted hover:text-pd"><i class="fa fa-crown text-gold mr-1"></i>Jouw club bovenaan? <b class="text-pd">Bekijk het Spotlight-pakket</b> <i class="fa fa-angle-right text-[10px]"></i></a></div>
+    <div class="flex justify-end mb-4"><a href="adverteren.html#bedrijf-clubs" class="text-[12px] text-ink-muted hover:text-pd"><i class="fa fa-crown text-gold mr-1"></i>Jouw club bovenaan? <b class="text-pd">Bekijk het Spotlight-pakket</b> <i class="fa fa-angle-right text-[10px]"></i></a></div>
 
     <!-- FILTERS -->
     <div class="block p-3 mb-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
@@ -184,9 +184,9 @@ def hub():
         <div class="w-12 h-12 shrink-0 rounded-full bg-[#7351c017] text-pd flex items-center justify-center text-xl"><i class="fa fa-building"></i></div>
         <div><h2 class="text-[15px] font-bold text-[#212529]">Heb je een seksclub of privéhuis?</h2>
         <p class="text-ink-muted text-[13px] mt-1">Maak een bedrijfsaccount aan en zet je locatie op Paydates met foto's, faciliteiten, openingstijden en contactgegevens. We controleren elk bedrijfsaccount op KvK-inschrijving en (gemeentelijke) vergunning.</p>
-        <div class="flex flex-wrap gap-2 mt-3"><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]"><i class="fa fa-plus"></i> Club aanmelden</a><a href="adverteren.html#bedrijf" class="btn btn-ghost !py-2 !text-[13px]">Tarieven voor bedrijven</a></div></div>
+        <div class="flex flex-wrap gap-2 mt-3"><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]"><i class="fa fa-plus"></i> Club aanmelden</a><a href="adverteren.html#bedrijf-clubs" class="btn btn-ghost !py-2 !text-[13px]">Tarieven voor bedrijven</a></div></div>
       </div>
-      <a href="adverteren.html#bedrijf" class="adc adc-gold p-5 flex-col justify-between">
+      <a href="adverteren.html#bedrijf-clubs" class="adc adc-gold p-5 flex-col justify-between">
         <div><div class="text-[11px] font-bold tracking-[.18em] text-gold"><i class="fa fa-crown mr-1"></i>CLUB SPOTLIGHT</div>
         <div class="text-[17px] font-bold leading-tight mt-2">Bovenaan deze pagina en in je provincie</div>
         <p class="text-[12px] text-white/80 mt-1.5 leading-snug">Eén club tegelijk, met eigen beeld en directe link naar je profiel.</p></div>
@@ -248,7 +248,7 @@ def detail(c):
   demo_note='<div class="block p-3 mb-3 flex items-start gap-2.5 text-[12.5px] text-ink-muted"><i class="fa fa-circle-info text-pd mt-0.5"></i><span><b class="text-[#212529]">Voorbeeldprofiel.</b> Zo ziet een club- of privéhuisprofiel op Paydates eruit. <a href="register.html?type=bedrijf" class="text-pd font-semibold">Meld je eigen locatie aan</a>.</span></div>' if c['demo'] else ''
   logo=f'<img src="{c["logo"]}" alt="{E(c["name"])}" class="sc-logo">' if c.get('logo') else ''
   extra_p=f'<p class="mt-2"><i class="fa fa-car-side text-pd mr-1.5"></i>{E(c["extra"])}</p>' if c.get('extra') else ''
-  upsell='' if c['spot'] else f'''<a href="adverteren.html#bedrijf" class="adc adc-gold p-5 flex-col sm:flex-row sm:items-center gap-4 mt-4">
+  upsell='' if c['spot'] else f'''<a href="adverteren.html#bedrijf-clubs" class="adc adc-gold p-5 flex-col sm:flex-row sm:items-center gap-4 mt-4">
       <div class="flex-1"><div class="text-[11px] font-bold tracking-[.18em] text-gold"><i class="fa fa-crown mr-1"></i>CLUB SPOTLIGHT</div><div class="text-[16px] font-bold leading-tight mt-1">Wil je {E(c["name"])} bovenaan de seksclubs-pagina?</div><p class="text-[12px] text-white/80 mt-1">Eén club tegelijk in de Spotlight, met eigen beeld en een directe link naar dit profiel.</p></div>
       <span class="adbtn shine py-2 px-4 text-[12px] shrink-0">Bekijk Spotlight-pakket</span></a>'''
   s+=f'''<div class="max-w-[1920px] mx-auto px-3 lg:px-6 py-4">
