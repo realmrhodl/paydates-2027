@@ -23,7 +23,7 @@ BEDRIJF='''<!-- PDX-BEDRIJF -->
    <table class="w-full text-[13px] mt-3"><thead><tr class="text-left text-ink-muted text-[12px]"><th class="py-1.5">Pakket</th><th>Inhoud</th><th class="text-right">Per maand</th></tr></thead><tbody class="divide-y divide-line">
    <tr><td class="py-2 font-semibold">Agency S</td><td>tot 10 profielen · bedrijfslabel</td><td class="text-right font-semibold">€ 99</td></tr>
    <tr><td class="py-2 font-semibold">Agency M</td><td>tot 30 profielen · 30× omhoog incl.</td><td class="text-right font-semibold">€ 249</td></tr>
-   <tr><td class="py-2 font-semibold">Agency L</td><td>onbeperkt · 1 TOP-plek per dag incl.</td><td class="text-right font-semibold">€ 499</td></tr>
+   <tr><td class="py-2 font-semibold">Agency L</td><td>onbeperkt · 1 VIP ad per dag incl.</td><td class="text-right font-semibold">€ 499</td></tr>
    <tr><td class="py-2 font-semibold">Club Basic</td><td>clubprofiel, adres &amp; openingstijden</td><td class="text-right font-semibold">gratis</td></tr>
    <tr><td class="py-2 font-semibold">Club Premium</td><td>foto’s, statistieken, hoger in je provincie</td><td class="text-right font-semibold">€ 49</td></tr>
    <tr><td class="py-2 font-semibold">Club Spotlight</td><td>bovenaan de seksclubs-pagina &amp; je provincie</td><td class="text-right font-semibold">€ 99</td></tr>
