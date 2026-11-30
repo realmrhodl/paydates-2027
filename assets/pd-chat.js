@@ -7,77 +7,107 @@ var CSS='\
 .pd-chat-root{position:fixed;right:16px;z-index:46;display:flex;flex-direction:column;align-items:flex-end;gap:10px;bottom:16px}\
 @media(max-width:1023px){.pd-chat-root{right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}}\
 .pd-chat-root.pd-chat-hide{display:none}\
-.pd-chat-fab{width:56px;height:56px;border-radius:50%;border:0;background:#7351c0;color:#fff;box-shadow:0 8px 24px rgba(70,45,126,.4);cursor:pointer;display:grid;place-items:center;position:relative;transition:background .15s,transform .15s;box-sizing:border-box;padding:10px}\
-.pd-chat-fab:hover,.pd-chat-fab:focus-visible{background:#5b3ba3}\
-.pd-chat-fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #2b1d52,0 8px 24px rgba(70,45,126,.4)}\
+.pd-chat-fab{width:56px;height:56px;border-radius:50%;border:0;background:#7351c0;color:#fff;box-shadow:0 10px 28px rgba(70,45,126,.42);cursor:pointer;display:grid;place-items:center;position:relative;transition:background .15s,transform .15s,box-shadow .15s;box-sizing:border-box;padding:0}\
+.pd-chat-fab:hover{background:#5b3ba3;transform:scale(1.05);box-shadow:0 12px 32px rgba(70,45,126,.5)}\
+.pd-chat-fab:active{transform:scale(.96)}\
+.pd-chat-fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #2b1d52,0 10px 28px rgba(70,45,126,.42)}\
 .pd-chat-fab i{font-size:22px}\
 .pd-chat-fab-n{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#2fb344;color:#fff;font:700 10px/18px Poppins,sans-serif;text-align:center}\
-.pd-chat-panel{position:absolute;right:0;bottom:0;width:min(400px,calc(100vw - 24px));height:min(520px,calc(100vh - 140px));max-height:calc(100vh - 32px);background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(52,58,64,.22);display:none;flex-direction:column;overflow:hidden;border:1px solid #e4dcf3}\
-@media(max-width:1023px){.pd-chat-panel{height:min(520px,calc(100vh - 160px - env(safe-area-inset-bottom,0px)))}}\
-.pd-chat-root.open .pd-chat-panel{display:flex}\
+.pd-chat-panel{position:absolute;right:0;bottom:0;width:min(420px,calc(100vw - 24px));height:min(720px,calc(100vh - 48px));max-height:calc(100vh - 32px);background:#fff;border-radius:20px;box-shadow:0 20px 56px rgba(43,29,82,.28);display:none;flex-direction:column;overflow:hidden;border:1px solid #e4dcf3;transform-origin:100% 100%}\
+.pd-chat-root.open .pd-chat-panel{display:flex;animation:pdChatIn .28s ease}\
 .pd-chat-root.open .pd-chat-fab{display:none}\
-.pd-chat-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#7351c0;color:#fff;flex:none}\
-.pd-chat-hd b{font-size:14px;font-weight:700;line-height:1.2}\
-.pd-chat-hd span{display:block;font-size:11px;font-weight:500;opacity:.85}\
-.pd-chat-x{margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;display:grid;place-items:center}\
-.pd-chat-x:hover,.pd-chat-x:focus-visible{background:rgba(255,255,255,.28)}\
+@keyframes pdChatIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}\
+@media(max-width:1023px){\
+  .pd-chat-root.open{inset:0;right:0;left:0;bottom:0;top:0;z-index:80;align-items:stretch;justify-content:flex-end;background:rgba(26,18,40,.4);padding-top:env(safe-area-inset-top,0px)}\
+  .pd-chat-root.open .pd-chat-panel{position:relative;width:100%;height:calc(100dvh - 12px - env(safe-area-inset-top,0px));max-height:none;border-radius:18px 18px 0 0;border:0;box-shadow:0 -8px 40px rgba(43,29,82,.25);bottom:auto;right:auto;padding-bottom:env(safe-area-inset-bottom,0px);animation:pdChatSheet .32s ease}\
+  @keyframes pdChatSheet{from{opacity:.6;transform:translateY(32px)}to{opacity:1;transform:none}}\
+}\
+.pd-chat-handle{display:none;width:40px;height:4px;border-radius:999px;background:#cdc1e9;margin:8px auto 0}\
+@media(max-width:1023px){.pd-chat-handle{display:block}}\
+.pd-chat-hd{display:flex;flex-direction:column;background:#7351c0;color:#fff;flex:none}\
+.pd-chat-hd-row{display:flex;align-items:center;gap:10px;padding:8px 12px 12px}\
+.pd-chat-hd-av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}\
+.pd-chat-hd b{font-size:15px;font-weight:700;line-height:1.2}\
+.pd-chat-hd span.pd-chat-hd-sub{display:block;font-size:11.5px;font-weight:500;opacity:.9}\
+.pd-chat-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s}\
+.pd-chat-x:hover,.pd-chat-x:focus-visible{background:rgba(255,255,255,.3)}\
+.pd-chat-x:focus-visible{outline:2px solid #fff;outline-offset:2px}\
 .pd-chat-tabs{display:flex;gap:4px;padding:8px;background:#f6f3fc;border-bottom:1px solid #e4dcf3;flex:none}\
-.pd-chat-tab{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:#534a68;font:600 13px/1.2 Poppins,sans-serif;cursor:pointer}\
+.pd-chat-tab{flex:1;min-height:44px;border:0;border-radius:12px;background:transparent;color:#534a68;font:600 13.5px/1.2 Poppins,sans-serif;cursor:pointer;transition:background .15s,color .15s}\
 .pd-chat-tab[aria-selected="true"]{background:#7351c0;color:#fff}\
+.pd-chat-tab:hover:not([aria-selected="true"]){background:#efe9f8}\
 .pd-chat-tab:focus-visible{outline:2px solid #2b1d52;outline-offset:1px}\
-.pd-chat-body{flex:1;min-height:0;display:none;flex-direction:column;background:#f8f9fc}\
+.pd-chat-body{flex:1;min-height:0;display:none;flex-direction:column;background:#f7f5fb}\
 .pd-chat-body.on{display:flex}\
-.pd-chat-log{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}\
-.pd-chat-row{display:flex;gap:8px;align-items:flex-end;max-width:100%}\
+.pd-chat-log{flex:1;min-height:0;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px}\
+.pd-chat-row{display:flex;gap:8px;align-items:flex-end;max-width:100%;animation:pdChatBubble .22s ease}\
 .pd-chat-row.me{flex-direction:row-reverse}\
+@keyframes pdChatBubble{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\
 .pd-chat-av{width:28px;height:28px;border-radius:50%;background:#7351c0;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}\
 .pd-chat-av.ai{background:#2b1d52}\
-.pd-chat-b{background:#fff;border:1px solid #e4dcf3;border-radius:12px;padding:8px 10px;max-width:85%;font-size:13px;line-height:1.45;color:#343a40}\
-.pd-chat-row.me .pd-chat-b{background:#efe9f8;border-color:#d8ccef}\
+.pd-chat-b{background:#fff;border:1px solid #e4dcf3;border-radius:16px 16px 16px 6px;padding:10px 12px;max-width:85%;font-size:14px;line-height:1.45;color:#212529;box-shadow:0 1px 2px rgba(43,29,82,.04)}\
+.pd-chat-row.me .pd-chat-b{background:#7351c0;border-color:#7351c0;color:#fff;border-radius:16px 16px 6px 16px}\
+.pd-chat-row.me .pd-chat-nm{color:rgba(255,255,255,.85)}\
 .pd-chat-b a{color:#7351c0;font-weight:600;text-decoration:none}\
 .pd-chat-b p{margin:0}\
 .pd-chat-b p+p{margin-top:8px}\
-.pd-chat-nm{font-size:11px;font-weight:700;color:#7351c0;margin-bottom:2px}\
+.pd-chat-nm{font-size:11px;font-weight:700;color:#7351c0;margin-bottom:4px}\
 .pd-chat-ai-lab{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5d738d;margin-left:4px}\
-.pd-chat-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}\
-.pd-chat-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:999px;background:#7351c0;color:#fff!important;font:700 12.5px/1.2 Poppins,sans-serif;text-decoration:none!important}\
-.pd-chat-cta:hover{background:#5b3ba3}\
-.pd-chat-cta.ghost{background:#fff;color:#7351c0!important;border:1px solid #cdc1e9}\
-.pd-chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px;flex:none}\
-.pd-chat-chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #cdc1e9;background:#fff;color:#5b3ba3;font:600 12.5px/1.2 Poppins,sans-serif;cursor:pointer}\
-.pd-chat-chip:hover,.pd-chat-chip:focus-visible{background:#f3f0f8;border-color:#7351c0}\
-.pd-chat-typing{display:inline-flex;gap:4px;align-items:center;height:16px;padding:2px 2px}\
-.pd-chat-typing i{width:6px;height:6px;border-radius:50%;background:#a089d4;display:block;animation:pdChatDot .9s infinite ease-in-out}\
+.pd-chat-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}\
+.pd-chat-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:999px;background:#7351c0;color:#fff!important;font:700 13px/1.2 Poppins,sans-serif;text-decoration:none!important;border:0;cursor:pointer;transition:background .15s,transform .12s,box-shadow .15s}\
+.pd-chat-cta:hover{background:#5b3ba3;box-shadow:0 4px 12px rgba(115,81,192,.28)}\
+.pd-chat-cta:active{transform:scale(.98)}\
+.pd-chat-cta:focus-visible{outline:2px solid #2b1d52;outline-offset:2px}\
+.pd-chat-cta.ghost{background:#fff;color:#5b3ba3!important;border:1px solid #cdc1e9;box-shadow:none}\
+.pd-chat-cta.ghost:hover{background:#f3f0f8;border-color:#7351c0}\
+.pd-chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 12px 12px;flex:none}\
+@media(min-width:1024px){.pd-chat-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.pd-chat-chip{flex:none;white-space:nowrap}}\
+.pd-chat-chip{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid #cdc1e9;background:#fff;color:#5b3ba3;font:600 13px/1.2 Poppins,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}\
+.pd-chat-chip:hover{background:#f3f0f8;border-color:#7351c0}\
+.pd-chat-chip:active{transform:scale(.97)}\
+.pd-chat-chip:focus-visible{outline:2px solid #2b1d52;outline-offset:2px}\
+.pd-chat-chip.on{background:#7351c0;border-color:#7351c0;color:#fff}\
+.pd-chat-typing{display:inline-flex;gap:5px;align-items:center;height:18px;padding:4px 2px}\
+.pd-chat-typing i{width:7px;height:7px;border-radius:50%;background:#a089d4;display:block;animation:pdChatDot .9s infinite ease-in-out}\
 .pd-chat-typing i:nth-child(2){animation-delay:.15s}\
 .pd-chat-typing i:nth-child(3){animation-delay:.3s}\
-@keyframes pdChatDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}\
-.pd-chat-form{display:flex;gap:6px;padding:8px;border-top:1px solid #e4dcf3;background:#fff;flex:none}\
-.pd-chat-form input{flex:1;min-width:0;min-height:40px;border:1px solid #cdc1e9;border-radius:10px;padding:0 12px;font:14px Poppins,sans-serif;color:#212529;background:#fff}\
-.pd-chat-form button{min-height:40px;min-width:40px;padding:0 14px;border:0;border-radius:10px;background:#7351c0;color:#fff;font:700 13px Poppins,sans-serif;cursor:pointer}\
+@keyframes pdChatDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}\
+.pd-chat-form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e4dcf3;background:#fff;flex:none}\
+.pd-chat-form input{flex:1;min-width:0;min-height:44px;border:1px solid #cdc1e9;border-radius:22px;padding:0 16px;font:15px Poppins,sans-serif;color:#212529;background:#f7f5fb;transition:border-color .15s,background .15s,box-shadow .15s}\
+.pd-chat-form input:hover{border-color:#b7a4e0}\
+.pd-chat-form input:focus{outline:0;border-color:#7351c0;background:#fff;box-shadow:0 0 0 3px rgba(115,81,192,.18)}\
+.pd-chat-form button{min-height:44px;min-width:44px;width:44px;padding:0;border:0;border-radius:50%;background:#7351c0;color:#fff;font:700 14px Poppins,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .12s}\
 .pd-chat-form button:hover{background:#5b3ba3}\
+.pd-chat-form button:active{transform:scale(.96)}\
+.pd-chat-form button:focus-visible{outline:2px solid #2b1d52;outline-offset:2px}\
 .pd-chat-gate{flex:1;display:flex;flex-direction:column;min-height:0}\
 .pd-chat-blur{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;filter:blur(4px);opacity:.7;pointer-events:none}\
-.pd-chat-card{margin:12px;padding:16px;background:#fff;border:1px solid #e4dcf3;border-radius:14px;text-align:center}\
-.pd-chat-card p{margin:0 0 12px;font-size:13px;color:#343a40;line-height:1.45}\
-.pd-chat-card .go,.pd-chat-card .ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px Poppins,sans-serif;margin:0 4px 6px;text-decoration:none}\
+.pd-chat-card{margin:12px;padding:20px 16px;background:#fff;border:1px solid #e4dcf3;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(43,29,82,.06)}\
+.pd-chat-card p{margin:0 0 16px;font-size:14px;color:#343a40;line-height:1.45}\
+.pd-chat-card .go,.pd-chat-card .ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;font:700 13px Poppins,sans-serif;margin:0 4px 6px;text-decoration:none;transition:background .15s}\
 .pd-chat-card .go{background:#7351c0;color:#fff}\
-.pd-chat-card .ghost{background:#fff;color:#7351c0;border:1px solid #cdc1e9}\
-.pd-chat-note{font-size:11.5px;color:#5d738d;padding:0 12px 8px}\
+.pd-chat-card .go:hover{background:#5b3ba3}\
+.pd-chat-card .ghost{background:#fff;color:#5b3ba3;border:1px solid #cdc1e9}\
+.pd-chat-card .ghost:hover{background:#f3f0f8}\
+.pd-chat-note{font-size:12px;color:#5d738d;padding:10px 12px 0}\
 .pd-chat-ghost{height:38px;border-radius:10px;background:#ece8f5;width:70%}\
 .pd-chat-ghost.w2{width:54%;align-self:flex-end;background:#e4dcf3}\
 .pd-chat-row:has(.pd-chat-hits){max-width:100%;width:100%}\
-.pd-chat-row:has(.pd-chat-hits) .pd-chat-b{max-width:100%;width:100%}\
-.pd-chat-hits{display:flex;flex-direction:column;gap:6px;margin-top:8px}\
-.pd-chat-hit{display:flex;gap:8px;align-items:center;padding:4px 6px;border:1px solid #e4dcf3;border-radius:10px;text-decoration:none!important;color:#343a40!important;background:#faf8fd;min-height:40px;box-sizing:border-box}\
-.pd-chat-hit:hover{border-color:#7351c0;background:#f3f0f8}\
-.pd-chat-hit img{width:40px;height:54px;object-fit:cover;border-radius:7px;flex:none;background:#ece8f5}\
-.pd-chat-hit-t{display:flex;flex-direction:column;gap:1px;min-width:0}\
-.pd-chat-hit-t strong{font-size:13px;color:#212529;font-weight:700}\
-.pd-chat-hit-t em{font-style:normal;font-size:12px;color:#5d738d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
-.pd-chat-hit-meta{font-size:11.5px;color:#534a68}\
-.pd-chat-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}\
-.pd-chat-tag{display:inline-flex;align-items:center;font:700 10px/1 Poppins,sans-serif;padding:4px 7px;border-radius:999px;background:#efe9f8;color:#5b3ba3}\
-.pd-chat-chip{min-height:40px}\
+.pd-chat-row:has(.pd-chat-hits) .pd-chat-b{max-width:100%;width:100%;padding:12px}\
+.pd-chat-hits{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:12px -4px 0;padding:2px 4px 10px;scrollbar-width:thin}\
+.pd-chat-hits::-webkit-scrollbar{height:6px}\
+.pd-chat-hits::-webkit-scrollbar-thumb{background:#cdc1e9;border-radius:999px}\
+.pd-chat-hit{flex:0 0 140px;scroll-snap-align:start;display:flex;flex-direction:column;gap:0;padding:0 0 8px;border:1px solid #e4dcf3;border-radius:14px;text-decoration:none!important;color:#212529!important;background:#fff;min-height:44px;box-sizing:border-box;overflow:hidden;box-shadow:0 1px 3px rgba(43,29,82,.06);transition:border-color .15s,transform .15s,box-shadow .15s}\
+.pd-chat-hit:hover{border-color:#7351c0;box-shadow:0 8px 18px rgba(115,81,192,.16);transform:translateY(-2px)}\
+.pd-chat-hit:focus-visible{outline:2px solid #7351c0;outline-offset:2px}\
+.pd-chat-hit img{width:100%;height:168px;object-fit:cover;background:#ece8f5;display:block}\
+.pd-chat-hit-t{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 8px 0}\
+.pd-chat-hit-t strong{font-size:13px;color:#212529;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
+.pd-chat-hit-meta{font-size:11.5px;color:#534a68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
+.pd-chat-hit-price{font-size:12px;font-weight:700;color:#5b3ba3;padding:2px 8px 0}\
+.pd-chat-tags{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px 0}\
+.pd-chat-tag{display:inline-flex;align-items:center;font:700 10px/1 Poppins,sans-serif;padding:5px 7px;border-radius:999px;background:#efe9f8;color:#5b3ba3}\
+.pd-chat-tag.now{background:#e8f8ec;color:#1b7a32}\
 ';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -227,7 +257,10 @@ function searchHref(opts){
 function sortList(r, mode){
   r=r.slice();
   if(mode==='new') r.sort(function(a,b){ return (b.id||0)-(a.id||0); });
-  else r.sort(function(a,b){
+  else if(mode==='cheap'){
+    r=r.filter(function(x){ return !!x.p; });
+    r.sort(function(a,b){ return (a.p||0)-(b.p||0); });
+  } else r.sort(function(a,b){
     return ((b.vip||b.top?1:0)-(a.vip||a.top?1:0))||((b.v||0)-(a.v||0))||((b.f||0)-(a.f||0))||((b.id||0)-(a.id||0));
   });
   return r;
@@ -264,33 +297,44 @@ function imgSrc(x){
 }
 function hitsHtml(hits){
   if(!hits||!hits.length) return '';
-  return '<div class="pd-chat-hits">'+hits.map(function(x){
+  return '<div class="pd-chat-hits" role="list">'+hits.map(function(x){
     var href='advertentie.html?id='+encodeURIComponent(x.id);
     var img=imgSrc(x);
     var meta=[x.c,x.t].filter(Boolean).join(' · ');
     var tags='';
-    if(x.now) tags+='<span class="pd-chat-tag">Nu beschikbaar</span>';
+    if(x.now) tags+='<span class="pd-chat-tag now">Nu beschikbaar</span>';
     if(x.vid) tags+='<span class="pd-chat-tag">Video</span>';
-    return '<a class="pd-chat-hit" href="'+esc(href)+'">'
-      +(img?'<img src="'+esc(img)+'" alt="" width="40" height="54" loading="lazy" decoding="async">':'')
+    if(x.t==='Online') tags+='<span class="pd-chat-tag">Online</span>';
+    var price=x.p?('<span class="pd-chat-hit-price">vanaf € '+x.p+'</span>'):'';
+    return '<a class="pd-chat-hit" role="listitem" href="'+esc(href)+'">'
+      +(img?'<img src="'+esc(img)+'" alt="" width="140" height="168" loading="lazy" decoding="async">':'')
       +'<span class="pd-chat-hit-t"><strong>'+esc(x.n||'Advertentie')+'</strong>'
       +(meta?'<span class="pd-chat-hit-meta">'+esc(meta)+'</span>':'')
+      +'</span>'+price
       +(tags?'<span class="pd-chat-tags">'+tags+'</span>':'')
-      +'</span></a>';
+      +'</a>';
   }).join('')+'</div>';
+}
+function cityChipsFor(opts){
+  opts=opts||{};
+  var counts={};
+  filterList({now:opts.now, video:opts.video, type:opts.type, sort:opts.sort==='cheap'?'cheap':''}).forEach(function(x){
+    if(x&&x.c) counts[x.c]=(counts[x.c]||0)+1;
+  });
+  return popularCities(6).filter(function(c){ return counts[c] && c!==opts.city; }).slice(0,4).map(function(c){ return {q:c,l:c}; });
 }
 function afterBrowseChips(role, opts){
   opts=opts||{};
   var chips=[];
+  if(role==='klant') chips.push({q:'Favorieten',l:'Favorieten'});
+  cityChipsFor(opts).forEach(function(c){ chips.push(c); });
   if(!opts.now) chips.push({q:'Nu beschikbaar',l:'Nu beschikbaar'});
   if(!opts.video) chips.push({q:'Met video',l:'Met video'});
   if(opts.type!=='Escort') chips.push({q:'Escort',l:'Escort'});
   if(opts.type!=='Privé ontvangst') chips.push({q:'Privé ontvangst',l:'Privé ontvangst'});
   if(opts.city) chips.push({q:'Andere stad',l:'Andere stad'});
-  else chips.push({q:'In mijn buurt',l:'In mijn buurt'});
-  if(role==='klant') chips.unshift({q:'Favorieten',l:'Favorieten'});
-  if(role==='guest') chips.push({q:'Ik wil adverteren',l:'Ik wil adverteren'});
-  return chips.slice(0,6);
+  else if(!cityChipsFor(opts).length) chips.push({q:'In mijn buurt',l:'In mijn buurt'});
+  return chips.slice(0,7);
 }
 function resultsAns(role, opts, emptyHint){
   opts=opts||{};
@@ -311,29 +355,56 @@ function resultsAns(role, opts, emptyHint){
     }
   }
   var n=list.length;
-  var show=list.slice(0,3);
+  var show=list.slice(0,6);
   var text='';
   if(opts.ids){
-    text=n?('Je hebt '+n+' favoriet'+(n===1?'':'en')+' bewaard. Dit zijn ze, of een paar ervan.'):'Je hebt nog geen favorieten opgeslagen. Tik op het hartje bij een advertentie om er een te bewaren.';
+    text=n?('Je hebt '+n+' favoriet'+(n===1?'':'en')+' bewaard.'+(n>6?' Veeg opzij voor meer.':'')):'Je hebt nog geen favorieten opgeslagen. Tik op het hartje bij een advertentie om er een te bewaren.';
   } else if(!n){
-    text=emptyHint||'Ik vind geen advertenties met deze filters. Op de zoekpagina kun je de filters aanpassen.';
+    text=emptyHint||'Ik vind geen advertenties met deze filters. Je kunt op de zoekpagina verder kijken.';
   } else if(fallback && usedCity && fbProv){
-    text='In '+usedCity+' staat nu geen advertentie met deze voorkeur. Wel in '+fbProv+':';
+    text='In '+usedCity+' staat geen advertentie met deze voorkeur. Wel in '+fbProv+':';
   } else if(fallback && usedCity){
-    text='In '+usedCity+' staat nu geen advertentie met deze voorkeur. Wel elders op Paydates:';
+    text='In '+usedCity+' staat geen advertentie met deze voorkeur. Wel elders op Paydates:';
+  } else if(opts.evening){
+    text='Of iemand vanavond kan, staat niet als apart gegeven op Paydates. Wel zie je hier wie nu als beschikbaar staat'+(usedCity?' in '+usedCity:'')+':';
+  } else if(opts.sort==='cheap'){
+    text='Advertenties met een vermelde vanaf-prijs'+(usedCity?' in '+usedCity:'')+', de laagste eerst:';
+  } else if(opts.now && opts.video && usedCity){
+    text='Nu beschikbaar in '+usedCity+', met video:';
+  } else if(opts.now && usedCity){
+    text='Nu beschikbaar in '+usedCity+':';
+  } else if(opts.now && opts.video){
+    text='Deze advertenties staan nu als beschikbaar en hebben video:';
+  } else if(opts.now){
+    text='Deze advertenties staan op dit moment als beschikbaar:';
+  } else if(opts.video && usedCity){
+    text='Advertenties met video in '+usedCity+':';
+  } else if(opts.video){
+    text='Deze advertenties hebben video:';
+  } else if(opts.type && usedCity){
+    text=opts.type+' in '+usedCity+':';
+  } else if(opts.type){
+    text=opts.type+'-advertenties:';
+  } else if(opts.sort==='new' && usedCity){
+    text='Nieuw in '+usedCity+':';
+  } else if(usedCity){
+    text='Advertenties in '+usedCity+':';
+  } else if(opts.sort==='new'){
+    text='Nieuwe advertenties op Paydates:';
   } else {
-    var bits=[];
-    if(opts.sort==='new' && usedCity) bits.push('nieuw in '+usedCity);
-    else if(usedCity) bits.push('in '+usedCity);
-    if(opts.type) bits.push(opts.type.toLowerCase());
-    if(opts.now) bits.push('nu beschikbaar');
-    if(opts.video) bits.push('met video');
-    if(opts.sort==='new' && !usedCity) bits.push('nieuw op Paydates');
-    if(n<=3) text='Ik vond '+n+' advertentie'+(n===1?'':'s')+(bits.length?' '+bits.join(', '):'')+'.';
-    else text='Ik vond '+n+' advertenties'+(bits.length?' '+bits.join(', '):'')+'. Hier is een selectie:';
+    text='Hier zijn advertenties die daarbij passen:';
   }
+  if(text.endsWith(':')) text=text.slice(0,-1)+'.';
+  if(n>6 && !opts.ids && !fallback && !opts.evening) text+=' Veeg opzij voor meer.';
   var href=opts.ids?'favorieten.html':searchHref(opts);
-  var label=opts.ids?'Naar je favorieten':(usedCity && !opts.now && !opts.video && !opts.type?('Meer in '+usedCity):'Meer resultaten');
+  var label='Meer resultaten';
+  if(opts.ids) label='Naar je favorieten';
+  else if(opts.now && !opts.video && !opts.type && !usedCity) label='Meer beschikbaar';
+  else if(usedCity && !opts.now && !opts.video && !opts.type) label='Meer in '+usedCity;
+  else if(opts.video && !opts.type) label='Meer met video';
+  else if(opts.type==='Escort') label='Meer escort';
+  else if(opts.type==='Privé ontvangst') label='Meer privé ontvangst';
+  else if(usedCity) label='Meer in '+usedCity;
   var ctas=[];
   if(n||opts.ids) ctas.push({href:href,label:label});
   else ctas.push({href:searchHref({}),label:'Naar zoeken'});
@@ -341,19 +412,23 @@ function resultsAns(role, opts, emptyHint){
 }
 function parsePrefs(t){
   var o={city:findCity(t)};
-  if(/\bnu beschikbaar\b|\bbeschikbaar nu\b|\bnu online\b/.test(t)) o.now=true;
+  if(/\bvanavond\b|\bvandaag\b|\bvanmiddag\b|\bnu meteen\b/.test(t)){ o.now=true; o.evening=true; }
+  if(/\bnu beschikbaar\b|\bbeschikbaar nu\b|\bnu online\b|\bwie is er nu\b|\bnu te bezoeken\b/.test(t) || /(^|\s)nu(\s|$)/.test(t)) o.now=true;
   if(/\bmet video\b|\bvideos\b|\bfilmpjes?\b/.test(t) || /\bvideo\b/.test(t) && !/\bpornsterren?\b/.test(t)) o.video=true;
   var hasE=/\bescort\b/.test(t);
   var hasP=/\bprive ontvangst\b|\bprive\-ontvangst\b|\bpriveontvangst\b/.test(t);
   if(hasE && !hasP) o.type='Escort';
   else if(hasP && !hasE) o.type='Privé ontvangst';
   if(/\bnieuw(e)?( ads| advertenties)?\b/.test(t)) o.sort='new';
+  if(/\bgoedkoop|betaalbaar|goedkoopste|laagste prijs|niet te duur|voordelig/.test(t)) o.sort='cheap';
   return o;
 }
 
-function ans(texts, ctas, chips, topic, hits){
+function ans(texts, ctas, chips, topic, hits, extra){
   if(topic) ctx.topic=topic;
-  return {texts:Array.isArray(texts)?texts:[texts], ctas:ctas||[], chips:chips||[], hits:hits||[]};
+  var o={texts:Array.isArray(texts)?texts:[texts], ctas:ctas||[], chips:chips||[], hits:hits||[]};
+  if(extra){ for(var k in extra) o[k]=extra[k]; }
+  return o;
 }
 function defChips(role){
   if(role==='adverteerder') return [{q:'Hoe plaats ik omhoog?',l:'Omhoog plaatsen'},{q:'Wat is VIP ads?',l:'VIP ads'},{q:'Hoe koop ik credits?',l:'Credits'},{q:'Waar staan mijn advertenties?',l:'Mijn advertenties'}];
@@ -481,9 +556,9 @@ function aiAnswer(q){
 
   if(/chat|chatten|room|algemene chat/.test(t)){
     return ans(
-      'De algemene chat is voor ingelogde leden. Je opent die hier in het tabblad Algemene chat, of op de chatpagina. Gratis chatten kan zolang er minder dan 10 mensen in een room zijn.',
-      [{href:'chatten.html',label:'Naar de chat'}],
-      defChips(role), 'chat');
+      'In de algemene chat praat je met andere leden, in de room Heel Nederland. Als gast zie je een voorvertoning; om mee te praten log je in.',
+      [{href:'chatten.html',label:'Alle chatrooms',ghost:1}],
+      defChips(role), 'chat', [], {openLive:true});
   }
 
   if(/favoriet/.test(t)){
@@ -545,7 +620,7 @@ function aiAnswer(q){
       prefs.sort='new';
       if(!prefs.city) prefs.city=userCity();
     }
-    if(prefs.city || prefs.now || prefs.video || prefs.type || prefs.sort==='new'){
+    if(prefs.city || prefs.now || prefs.video || prefs.type || prefs.sort==='new' || prefs.sort==='cheap' || prefs.evening){
       return resultsAns(role, prefs);
     }
   }
@@ -601,8 +676,12 @@ root.innerHTML='\
 </button>\
 <div class="pd-chat-panel" id="pdChatPanel" role="dialog" aria-modal="true" aria-labelledby="pdChatTitle" hidden>\
   <div class="pd-chat-hd">\
-    <div><b id="pdChatTitle">Paydates chat</b><span>AI-assistent en algemene chat</span></div>\
-    <button type="button" class="pd-chat-x" aria-label="Chat sluiten"><i class="fa fa-xmark"></i></button>\
+    <span class="pd-chat-handle" aria-hidden="true"></span>\
+    <div class="pd-chat-hd-row">\
+      <span class="pd-chat-hd-av" aria-hidden="true"><i class="fa fa-robot"></i></span>\
+      <div><b id="pdChatTitle">Paydates chat</b><span class="pd-chat-hd-sub">Paydates-assistent · AI</span></div>\
+      <button type="button" class="pd-chat-x" aria-label="Chat sluiten"><i class="fa fa-xmark"></i></button>\
+    </div>\
   </div>\
   <div class="pd-chat-tabs" role="tablist">\
     <button type="button" class="pd-chat-tab" role="tab" id="pdTabAi" aria-controls="pdPaneAi" aria-selected="true">AI-chat</button>\
@@ -611,7 +690,7 @@ root.innerHTML='\
   <div class="pd-chat-body on" id="pdPaneAi" role="tabpanel" aria-labelledby="pdTabAi">\
     <div class="pd-chat-log" id="pdAiLog"></div>\
     <div class="pd-chat-chips" id="pdAiChips" hidden></div>\
-    <form class="pd-chat-form" id="pdAiForm"><input type="text" id="pdAiIn" maxlength="400" autocomplete="off" placeholder="Stel een vraag…"><button type="submit" aria-label="Verstuur">Verstuur</button></form>\
+    <form class="pd-chat-form" id="pdAiForm"><input type="text" id="pdAiIn" maxlength="400" autocomplete="off" placeholder="Typ een stad of wat je zoekt…"><button type="submit" aria-label="Verstuur"><i class="fa fa-paper-plane" aria-hidden="true"></i></button></form>\
   </div>\
   <div class="pd-chat-body" id="pdPaneLive" role="tabpanel" aria-labelledby="pdTabLive"></div>\
 </div>';
@@ -687,6 +766,11 @@ function reply(answ){
     addAi('ai', t, '<p>'+esc(t)+'</p>'+(last?hitsHtml(answ.hits)+ctasHtml(answ.ctas):''));
   });
   setChips(answ.chips);
+  if(answ.hits&&answ.hits.length){
+    var last=aiLog.querySelector('.pd-chat-row:last-child');
+    if(last) last.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});
+  }
+  if(answ.openLive) setTimeout(function(){ setTab('live'); }, 500);
 }
 function ask(text){
   var v=String(text||'').trim();
@@ -724,7 +808,7 @@ function renderLive(){
   paneLive.innerHTML='\
     <p class="pd-chat-note"><span style="width:6px;height:6px;border-radius:50%;background:#2fb344;display:inline-block;margin-right:4px;vertical-align:middle"></span>'+esc(countTxt)+' · room Heel Nederland · <a href="chatten.html" style="color:#7351c0;font-weight:700;text-decoration:none">Alle rooms</a></p>\
     <div class="pd-chat-log" id="pdLiveLog"></div>\
-    <form class="pd-chat-form" id="pdLiveForm"><input type="text" id="pdLiveIn" maxlength="400" autocomplete="off" placeholder="Schrijf een bericht…"><button type="submit">Verstuur</button></form>';
+    <form class="pd-chat-form" id="pdLiveForm"><input type="text" id="pdLiveIn" maxlength="400" autocomplete="off" placeholder="Schrijf een bericht…"><button type="submit" aria-label="Verstuur"><i class="fa fa-paper-plane" aria-hidden="true"></i></button></form>';
   var log=paneLive.querySelector('#pdLiveLog');
   log.appendChild(bubble({ai:false,name:'Huisbot',html:'<p>Welkom in <b>Heel Nederland</b>. De grote chatroom voor heel Nederland. Houd het respectvol; geen telefoonnummers in de room.</p>'}));
   paneLive.querySelector('#pdLiveForm').addEventListener('submit',function(e){
@@ -750,11 +834,17 @@ function setTab(which){
 tabAi.addEventListener('click',function(){setTab('ai');});
 tabLive.addEventListener('click',function(){setTab('live');});
 
+function lockPage(on){
+  if(on && window.matchMedia('(max-width:1023px)').matches) document.body.style.overflow='hidden';
+  else document.body.style.overflow='';
+}
 function openChat(){
   root.classList.add('open');
   panel.hidden=false;
   fab.setAttribute('aria-expanded','true');
   fab.setAttribute('aria-label','Chat sluiten');
+  lockPage(true);
+  place();
   (aiIn||btnX).focus();
 }
 function closeChat(){
@@ -762,11 +852,14 @@ function closeChat(){
   panel.hidden=true;
   fab.setAttribute('aria-expanded','false');
   fab.setAttribute('aria-label','Chat openen');
+  lockPage(false);
+  place();
   fab.focus();
 }
 function toggle(){ root.classList.contains('open')?closeChat():openChat(); }
 fab.addEventListener('click',toggle);
 btnX.addEventListener('click',closeChat);
+root.addEventListener('click',function(e){ if(e.target===root && root.classList.contains('open')) closeChat(); });
 addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('open')) closeChat(); });
 
 aiForm.addEventListener('submit',function(e){
@@ -779,6 +872,12 @@ aiForm.addEventListener('submit',function(e){
 
 function place(){
   var mq=window.matchMedia('(max-width:1023px)');
+  if(mq.matches && root.classList.contains('open')){
+    root.style.top='0px';
+    root.style.bottom='0px';
+    return;
+  }
+  root.style.top='';
   var bottom=16;
   if(mq.matches){
     bottom=70;
