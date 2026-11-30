@@ -8,6 +8,7 @@ var CSS='\
 @media(max-width:1023px){.pd-chat-root{right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}}\
 .pd-chat-root.pd-chat-hide{display:none}\
 .pd-chat-fab{width:56px;height:56px;border-radius:50%;border:0;background:#7351c0;color:#fff;box-shadow:0 10px 28px rgba(70,45,126,.42);cursor:pointer;display:grid;place-items:center;position:relative;transition:background .15s,transform .15s,box-shadow .15s;box-sizing:border-box;padding:0}\
+@media(max-width:1023px){.pd-chat-fab{width:48px;height:48px}.pd-chat-fab i{font-size:20px}}\
 .pd-chat-fab:hover{background:#5b3ba3;transform:scale(1.05);box-shadow:0 12px 32px rgba(70,45,126,.5)}\
 .pd-chat-fab:active{transform:scale(.96)}\
 .pd-chat-fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #2b1d52,0 10px 28px rgba(70,45,126,.42)}\
@@ -891,6 +892,12 @@ function place(){
     }
   }
   root.style.bottom=mq.matches?('calc('+bottom+'px + env(safe-area-inset-bottom,0px))'):(bottom+'px');
+  var hidden=root.classList.contains('pd-chat-hide');
+  var fabH=mq.matches?48:56;
+  var clear;
+  if(hidden) clear=mq.matches?76:0;
+  else clear=mq.matches?(bottom+fabH+16):(bottom+fabH+16);
+  document.documentElement.style.setProperty('--pd-chat-clear', clear+'px');
 }
 function lfOpen(){
   var lf=document.getElementById('lf');

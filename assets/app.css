@@ -49,6 +49,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 .story{width:64px;height:64px;border-radius:9999px;border:2px solid #7351c0;padding:2px;flex-shrink:0}
 input[type=range],input[type=checkbox],input[type=radio]{accent-color:#7351c0}
 .navlink{padding:.8rem .6rem;color:#343a40;font-weight:500;border-bottom:2px solid transparent}
+@media(max-width:1023px){.navlink{padding-left:.5rem;padding-right:.5rem}}
 .navlink:hover,.navlink.active{color:#7351c0;border-bottom-color:#7351c0}
 @media(min-width:1024px){.navlink{padding:.9rem .75rem}}
 .inp{width:100%;border:1px solid #dfe4f1;border-radius:.4rem;background:#fff;padding:.6rem .75rem;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;min-height:44px;box-sizing:border-box}
@@ -286,7 +287,7 @@ a.onl-card:hover{background:#f8f6fd;border-color:#d9cff0}
 .pd-bs-note{font-size:11px;color:#5d738d;margin-top:6px}
 @media(max-width:359px){.pd-bnav-i{font-size:9.5px}}
 @media(min-width:1024px){.pd-bnav{display:none}}
-@media(max-width:1023px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.pd-above-bnav{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:1023px){body{padding-bottom:calc(70px + 48px + 16px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(70px + 48px + 16px + env(safe-area-inset-bottom,0px))}.pd-above-bnav{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}}
 /* contactgegevens advertentie — direct zichtbaar */
 .pdc{border:1px solid #e6e0f5;border-radius:.75rem;padding:.85rem;background:#fbfaff}
 .pdc-h{font-weight:700;color:#212529;font-size:13px;margin-bottom:.6rem}
@@ -389,7 +390,7 @@ html{scrollbar-gutter:stable}
 .pd-hs.is-over:not(.is-start){--fl:28px}
 .pd-hs.is-over:not(.is-end){--fr:28px}
 /* oude vaste witte fade rechts op de navbalk (stond er ook als je al aan het eind was) */
-.pd-navwrap::after{display:none!important}
+/* pd-navwrap fades: see assets/qa.css (loaded after Tailwind) */
 /* Meer-paneel: los in <body>, scrolt mee met de pagina, eigen scroll als het scherm te laag is */
 .pd-more-panel.pd-more-float{position:absolute;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:13px;color:#343a40;line-height:1.5}
 /* drawer en modals: alleen de inhoud scrolt, achtergrond niet */

@@ -200,12 +200,72 @@ document.addEventListener('DOMContentLoaded',()=>{
   hs.forEach(el=>{el.classList.add('pd-hs');edge(el);el.addEventListener('scroll',()=>edge(el),{passive:true});});
   if(window.ResizeObserver){const ro=new ResizeObserver(es=>es.forEach(e=>edge(e.target)));hs.forEach(el=>ro.observe(el));}
   else addEventListener('resize',()=>hs.forEach(edge),{passive:true});
-  // hoofdmenu: oude vaste rechter-fade uit (vervangen door de dynamische fade) en actieve tab in beeld schuiven
+  // hoofdmenu: fade, snap, actieve tab volledig in beeld, geen afgekapte labels bij start
   const mainNav=document.querySelector('nav[aria-label="Hoofdmenu"]');
-  if(mainNav){mainNav.parentElement.classList.add('pd-navwrap');
-    requestAnimationFrame(()=>{const a=mainNav.querySelector('a.active,.navlink.active');if(!a)return;
-      const l=a.offsetLeft-mainNav.offsetLeft,rr=l+a.offsetWidth;
-      if(l<mainNav.scrollLeft||rr>mainNav.scrollLeft+mainNav.clientWidth)mainNav.scrollLeft=Math.max(0,l-(mainNav.clientWidth-a.offsetWidth)/2);edge(mainNav);});}
+  if(mainNav){
+    mainNav.parentElement.classList.add('pd-navwrap');
+    const wrap=mainNav.parentElement;
+    if(!wrap.querySelector('.pd-nav-fade-l')){
+      const mk=side=>{const d=document.createElement('div');d.className='pd-nav-fade-'+side;d.setAttribute('aria-hidden','true');return d;};
+      wrap.append(mk('l'),mk('r'));
+    }
+    const navItems=()=>[...mainNav.querySelectorAll(':scope > a, :scope > .pd-more')];
+    const PEEK=12;
+    const avoidMidCut=()=>{
+      navItems().forEach(el=>{if(el.dataset.navGap){el.style.marginInlineStart='';delete el.dataset.navGap;}});
+      if(mainNav.scrollLeft>2) return;
+      const nr=mainNav.getBoundingClientRect();
+      for(const el of navItems()){
+        const r=el.getBoundingClientRect();
+        if(r.left<nr.right-4 && r.right>nr.right+1){
+          const visible=nr.right-r.left;
+          if(visible>PEEK+2 && r.left>nr.left+24){
+            el.style.marginInlineStart=(visible-PEEK)+'px';
+            el.dataset.navGap='1';
+          }
+          break;
+        }
+      }
+    };
+    const updateFades=()=>{
+      const wrap=mainNav.parentElement;
+      const nr=mainNav.getBoundingClientRect();
+      let lastFull=null;
+      for(const el of navItems()){
+        const r=el.getBoundingClientRect();
+        if(r.left>=nr.left-1 && r.right<=nr.right+1) lastFull=r;
+      }
+      const endRoom=lastFull?Math.max(16,Math.min(40,nr.right-lastFull.right)):20;
+      wrap.style.setProperty('--nav-fade-end',endRoom+'px');
+    };
+    const revealActive=()=>{
+      const a=mainNav.querySelector('a.active, .navlink.active, [data-more-btn].active');
+      if(a){
+        const target=a.closest('.pd-more')||a;
+        const nr=mainNav.getBoundingClientRect();
+        const r=target.getBoundingClientRect();
+        const padL=12, padR=20;
+        let delta=0;
+        if(r.left<nr.left+padL) delta=r.left-(nr.left+padL);
+        if(r.right>nr.right-padR) delta=r.right-(nr.right-padR);
+        if(delta) mainNav.scrollLeft+=delta;
+      }
+      edge(mainNav);
+      avoidMidCut();
+      edge(mainNav);
+      updateFades();
+    };
+    mainNav.addEventListener('scroll',()=>{
+      if(mainNav.scrollLeft>2){
+        navItems().forEach(el=>{if(el.dataset.navGap){el.style.marginInlineStart='';delete el.dataset.navGap;}});
+      }else{
+        avoidMidCut();
+      }
+      updateFades();
+    },{passive:true});
+    requestAnimationFrame(()=>requestAnimationFrame(revealActive));
+    addEventListener('load',revealActive,{once:true});
+  }
   // header-zoekveld -> zoekpagina (index filtert live, zie index-script)
   $$('form[data-search]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const v=f.querySelector('input').value.trim();location.href='search.html'+(v?'?q='+encodeURIComponent(v):'');}));
   // favorieten

@@ -54,3 +54,60 @@
 .cr-use{min-width:0}
 .cr-cost{flex:0 1 auto;max-width:100%;box-sizing:border-box}
 @media(max-width:400px){.cr-cost{font-size:11px;padding:3px 6px}}
+
+
+/* Category nav: snap, soft edge fade, no mid-cut labels at rest */
+.pd-navwrap{position:relative;background:#fff}
+/* Tailwind after: and earlier pseudos must not fight the fade divs */
+.pd-navwrap::before{content:none!important;display:none!important}
+.pd-navwrap::after{content:none!important;display:none!important}
+.pd-nav-fade-l,.pd-nav-fade-r{
+  position:absolute;top:0;bottom:0;z-index:5;pointer-events:none;
+  opacity:0;transition:opacity .18s ease,width .18s ease;
+}
+.pd-nav-fade-l{
+  left:0;width:var(--nav-fade-start,1.75rem);
+  background:linear-gradient(to right,#fff 0%,#fff 28%,rgba(255,255,255,.8) 62%,rgba(255,255,255,0));
+}
+.pd-nav-fade-r{
+  right:0;width:var(--nav-fade-end,1.25rem);
+  background:linear-gradient(to left,#fff 0%,#fff 28%,rgba(255,255,255,.8) 62%,rgba(255,255,255,0));
+}
+.pd-navwrap:has(> nav.is-over:not(.is-start)) .pd-nav-fade-l{opacity:1}
+.pd-navwrap:has(> nav.is-over:not(.is-end)) .pd-nav-fade-r{opacity:1}
+@media(min-width:1024px){
+  .pd-nav-fade-l,.pd-nav-fade-r{opacity:0!important}
+}
+nav[aria-label="Hoofdmenu"]{
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:12px 20px;
+  -webkit-overflow-scrolling:touch;
+}
+nav[aria-label="Hoofdmenu"]::after{
+  content:"";
+  flex:0 0 20px;
+  width:20px;
+  height:1px;
+  scroll-snap-align:end;
+}
+nav[aria-label="Hoofdmenu"] > a,
+nav[aria-label="Hoofdmenu"] > .pd-more{
+  flex:0 0 auto;
+  scroll-snap-align:start;
+  scroll-margin-inline:12px;
+}
+.pd-navwrap > nav.pd-hs{mask-image:none;-webkit-mask-image:none}
+
+/* Chat launcher: room above the bottom nav so the last content stays clear */
+@media(max-width:1023px){
+  .pd-chat-fab{width:48px;height:48px}
+  .pd-chat-fab i{font-size:20px}
+}
+
+@media(max-width:1023px){
+  body{padding-bottom:calc(var(--pd-chat-clear,134px) + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(var(--pd-chat-clear,134px) + env(safe-area-inset-bottom,0px))}
+}
+@media(min-width:1024px){
+  body{padding-bottom:var(--pd-chat-clear,88px)}
+}
