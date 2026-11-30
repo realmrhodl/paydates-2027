@@ -1,0 +1,53 @@
+/* Paydates visual QA — loaded after Tailwind so these overrides win */
+
+/* Ghost buttons on purple/dark heroes: outline, never white-on-white */
+.hero-bg .btn-ghost,
+.bk-hero .btn-ghost,
+.adc-purple .btn-ghost,
+.adc-gold .btn-ghost{
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.6);
+}
+.hero-bg .btn-ghost:hover,
+.bk-hero .btn-ghost:hover,
+.adc-purple .btn-ghost:hover,
+.adc-gold .btn-ghost:hover{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border-color:#fff;
+}
+
+/* Search/city toolbars: type chips on their own scroll row on small screens */
+@media(max-width:1023px){
+  .flex.items-center.justify-between:has(#fSort),
+  .flex.items-center.justify-between:has(#openFilters){
+    flex-wrap:wrap;
+    align-items:center;
+    row-gap:8px;
+  }
+  .flex.items-center.justify-between:has(#fSort) > .overflow-x-auto,
+  .flex.items-center.justify-between:has(#openFilters) > .overflow-x-auto{
+    flex:1 1 100%;
+    min-width:100%;
+    order:-1;
+  }
+}
+.tchip,button.tchip,button.vt{
+  flex:0 0 auto;
+  max-width:none;
+}
+
+/* Segmented type chips: never shrink "Privé ontvangst" */
+.gseg-inline{flex-wrap:wrap}
+.gseg-inline button,.gseg .vt{flex:0 0 auto;min-width:min-content;padding:0 12px}
+
+/* Muted UI text: at least 4.5:1 on white */
+.text-ink-soft,.text-ink-muted{color:#5d738d}
+.cr-bonus-0{color:#5d738d}
+.av-kpi em,.av-row .s,.pv-slot{color:#5d738d}
+
+/* Credit cost pills on narrow cards */
+.cr-use{min-width:0}
+.cr-cost{flex:0 1 auto;max-width:100%;box-sizing:border-box}
+@media(max-width:400px){.cr-cost{font-size:11px;padding:3px 6px}}
