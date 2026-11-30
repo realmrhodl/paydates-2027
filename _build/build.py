@@ -67,7 +67,7 @@ script=script.replace("const c=e.target.closest('.cityLink');if(c){e.preventDefa
 script=script.replace('<a href="#" class="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5','<a href="chatten.html#room-${encodeURIComponent(n)}" class="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5')
 # cityLink: klik filtert op homepage (zoals live), href is SEO-stadspagina
 assert 'const L=PD.D.L' in script and 'const card=PD.card' in script
-built.append(page('index.html','Escorts & privé ontvangst in Nederland | Paydates.nl',"Vind escorts, privé ontvangst en erotische massage in heel Nederland. Filter op stad, bekijk foto's en video's en neem direct contact op.",body,'index',script))
+built.append(page('index.html','Escorts & privé ontvangst in Nederland | Paydates.nl',"Vind escorts, privé ontvangst, erotische massage en online sekswerkers in Nederland: webcam, video en OnlyFans. Bekijk foto's en neem direct contact op.",body,'index',script))
 apply_sugardating.apply_file()  # houdt SugarDates-sectie in de homepage
 leftover=re.findall(r'href="#"',body+script)
 print('index # links over:',len(leftover))
