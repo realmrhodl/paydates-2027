@@ -687,3 +687,39 @@ a.inline-block.rounded-pill,a.rounded-pill.border,a.inline-flex.items-center.gap
 .flex.gap-1\.5:has(> .pill),.flex.gap-1\.5:has(> a.pill),.flex.gap-1\.5:has(> button.pill),.flex.gap-1\.5:has(> .tchip){
   gap:8px;
 }
+
+/* ===== Register account-type cards ===== */
+.role-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:1rem}
+@media(min-width:640px){.role-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+button.role{
+  display:flex;align-items:center;gap:12px;width:100%;
+  min-height:64px;padding:12px 14px;box-sizing:border-box;
+  text-align:left;border:2px solid #e4dcf3;border-radius:14px;
+  background:#fff;color:#343a40;cursor:pointer;position:relative;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+  font:inherit;
+}
+button.role.pill{display:flex;flex-direction:row;align-items:center;padding:12px 14px}
+@media(min-width:640px){
+  button.role,button.role.pill{flex-direction:column;align-items:center;text-align:center;height:100%;min-height:148px;padding:18px 14px 16px;gap:8px}
+  button.role .role-chk{position:absolute;top:10px;right:10px}
+}
+.role-ic{width:40px;height:40px;min-width:40px;border-radius:12px;background:#7351c017;color:#7351c0;display:grid;place-items:center;font-size:18px;flex:none}
+.role-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.role-txt strong{display:block;font:700 14px/1.25 Poppins,sans-serif;color:#212529}
+.role-txt span{display:block;font:500 12.5px/1.35 Poppins,sans-serif;color:#5d738d}
+.role-chk{width:22px;height:22px;border-radius:50%;border:2px solid #cdc1e9;color:transparent;display:grid;place-items:center;font-size:11px;flex:none;background:#fff;box-sizing:border-box}
+button.role:hover{border-color:#7351c0}
+button.role.on{border-color:#7351c0;background:#f6f3fc;box-shadow:0 0 0 3px rgba(115,81,192,.16)}
+button.role.on .role-chk{background:#7351c0;border-color:#7351c0;color:#fff}
+button.role.on .role-ic{background:#7351c0;color:#fff}
+button.role:focus-visible{outline:2px solid #2b1d52;outline-offset:2px}
+#pd-reg .inp,form[data-pd-form] .inp{min-height:44px;box-sizing:border-box}
+#pd-reg label.flex.items-start:has(>input[type=checkbox]),
+form[data-pd-form] label.flex.items-start:has(>input[type=checkbox]){
+  display:flex;align-items:flex-start;width:100%;min-height:44px;gap:10px
+}
+#pd-reg label.flex.items-start input[type=checkbox],
+form[data-pd-form] label.flex.items-start input[type=checkbox]{
+  width:20px;height:20px;min-width:20px;margin-top:2px;flex:none;accent-color:#7351c0
+}

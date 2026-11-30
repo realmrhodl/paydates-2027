@@ -29,10 +29,22 @@ inner=f'''<h1 class="text-[22px] font-bold text-[#212529]">Wachtwoord vergeten</
 built.append(page('wachtwoord-vergeten.html','Wachtwoord vergeten | Paydates.nl','Stel een nieuw wachtwoord in voor je Paydates.nl account.',authwrap(inner,SIDE),'login'))
 # register
 inner=f'''<h1 class="text-[22px] font-bold text-[#212529]">Account aanmaken</h1><p class="text-ink-muted">Kies wat voor account je wilt.</p>
-<div class="grid grid-cols-3 gap-2 mt-4" id="roles">
- <button type="button" data-role="klant" class="role pill !rounded-lg p-3 text-center"><i class="fa fa-user text-xl text-pd"></i><div class="font-bold text-[13px] text-[#212529] mt-1">Klant</div><div class="text-[11px]">Zoeken, chatten, favorieten</div></button>
- <button type="button" data-role="sekswerker" class="role pill !rounded-lg p-3 text-center"><i class="fa fa-star text-xl text-pd"></i><div class="font-bold text-[13px] text-[#212529] mt-1">Sekswerker</div><div class="text-[11px]">Zelfstandig adverteren</div></button>
- <button type="button" data-role="bedrijf" class="role pill !rounded-lg p-3 text-center"><i class="fa fa-building text-xl text-pd"></i><div class="font-bold text-[13px] text-[#212529] mt-1">Bedrijf</div><div class="text-[11px]">Agency, club, salon</div></button>
+<div class="role-grid" id="roles" role="radiogroup" aria-label="Accounttype">
+ <button type="button" class="role" role="radio" aria-checked="false" data-role="klant">
+  <span class="role-ic" aria-hidden="true"><i class="fa fa-user"></i></span>
+  <span class="role-txt"><strong>Klant</strong><span>Zoeken, chatten, favorieten</span></span>
+  <span class="role-chk" aria-hidden="true"><i class="fa fa-check"></i></span>
+ </button>
+ <button type="button" class="role" role="radio" aria-checked="false" data-role="sekswerker">
+  <span class="role-ic" aria-hidden="true"><i class="fa fa-star"></i></span>
+  <span class="role-txt"><strong>Sekswerker</strong><span>Zelfstandig adverteren</span></span>
+  <span class="role-chk" aria-hidden="true"><i class="fa fa-check"></i></span>
+ </button>
+ <button type="button" class="role" role="radio" aria-checked="false" data-role="bedrijf">
+  <span class="role-ic" aria-hidden="true"><i class="fa fa-building"></i></span>
+  <span class="role-txt"><strong>Bedrijf</strong><span>Agency, club of bedrijf</span></span>
+  <span class="role-chk" aria-hidden="true"><i class="fa fa-check"></i></span>
+ </button>
 </div>
 <form data-pd-form class="mt-5"><div data-hide-on-ok class="space-y-3.5">
  <div class="grid sm:grid-cols-2 gap-3"><div><label class="lbl">Gebruikersnaam</label><input required class="inp" autocomplete="username"></div><div><label class="lbl">E-mailadres</label><input type="email" required class="inp" autocomplete="email"></div></div>
@@ -51,8 +63,12 @@ inner=f'''<h1 class="text-[22px] font-bold text-[#212529]">Account aanmaken</h1>
  <input type="hidden" name="type" id="rtype"><button class="btn btn-pd w-full"><i class="fa fa-user-plus"></i> Account aanmaken</button>
  <p class="text-center text-[13px] text-ink-muted">Al een account? <a href="login.html" class="text-pd font-semibold">Inloggen</a></p>{NOTE}</div>
  {okbox('Bijna klaar!','We hebben je een bevestigingsmail gestuurd. Klik op de link om je account te activeren.')}</form>'''
-sc=r'''<script>(function(){const {$$,qs}=PD;function set(r){$$('.role').forEach(b=>b.classList.toggle('on',b.dataset.role===r));$$('[data-for]').forEach(d=>d.classList.toggle('hidden',!d.dataset.for.split(' ').includes(r)));document.getElementById('rtype').value=r;}
-$$('.role').forEach(b=>b.onclick=()=>set(b.dataset.role));const t=qs('type');set(['klant','sekswerker','bedrijf'].includes(t)?t:'klant');})();</script>'''
+sc=r'''<script>(function(){const {$$,qs}=PD;const roles=$$('.role');
+function set(r){roles.forEach(b=>{const on=b.dataset.role===r;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});$$('[data-for]').forEach(d=>d.classList.toggle('hidden',!d.dataset.for.split(' ').includes(r)));const h=document.getElementById('rtype');if(h)h.value=r;}
+roles.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.role);document.dispatchEvent(new Event('pd-age'));}));
+const box=document.getElementById('roles');
+if(box) box.addEventListener('keydown',e=>{const dir={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!dir)return;const i=roles.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=roles[(i+dir+roles.length)%roles.length];set(n.dataset.role);n.focus();document.dispatchEvent(new Event('pd-age'));});
+const t=qs('type');set(['klant','sekswerker','bedrijf'].includes(t)?t:'klant');})();</script>'''
 # register: leeftijdstekst schakelt mee met rol (18+ klant, 21+ adverteerder)
 sc+=r"""
 <script>
