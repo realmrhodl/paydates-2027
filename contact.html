@@ -111,7 +111,7 @@
 <section class="block p-5 sm:p-7"><h1 class="text-[22px] font-bold text-[#212529]">Contact</h1><p class="text-ink-muted mt-1">Vragen over je account, credits, adverteren of partnerships? Stuur ons een bericht.</p>
 <form data-pd-form class="mt-4"><div data-hide-on-ok class="space-y-3.5">
  <div class="grid sm:grid-cols-2 gap-3"><div><label class="lbl">Naam</label><input required name="naam" class="inp"></div><div><label class="lbl">E-mailadres</label><input type="email" required name="email" class="inp"></div></div>
- <div><label class="lbl">Onderwerp</label><select id="onderwerp" name="onderwerp" class="inp"><option value="account">Mijn account</option><option value="credits">Credits &amp; betalingen</option><option value="adverteren">Adverteren</option><option value="banners">Banners &amp; partnerships</option><option value="account-verwijderen">Account verwijderen</option><option value="pers">Pers</option><option value="anders">Anders</option></select></div>
+ <div><label class="lbl">Onderwerp</label><select id="onderwerp" name="onderwerp" class="inp"><option value="account">Mijn account</option><option value="credits">Credits &amp; betalingen</option><option value="adverteren">Adverteren</option><option value="banners">Banners &amp; partnerships</option><option value="linkruil">Linkruil</option><option value="account-verwijderen">Account verwijderen</option><option value="pers">Pers</option><option value="anders">Anders</option></select></div>
  <div><label class="lbl">Bericht</label><textarea required rows="6" name="bericht" class="inp"></textarea></div>
  <button class="btn btn-pd"><i class="fa fa-paper-plane"></i> Versturen</button>
 </div>
@@ -167,6 +167,6 @@
 </footer>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
-<script>const o=PD.qs('onderwerp');if(o)document.getElementById('onderwerp').value=o;if(PD.qs('ref')==='webshop'){const t=document.querySelector('form textarea');if(t&&!t.value)t.value='Hoi Paydates,\n\nWij willen graag als erotische webshop partner worden.\n\nWebshop + URL: \nContactpersoon: \nGewenste plek (footer / partnerspagina / banner): \n\nGroet,';}</script>
+<script>const o=PD.qs('onderwerp');if(o)document.getElementById('onderwerp').value=o;const t=document.querySelector('form textarea');if(t&&!t.value){const r=PD.qs('ref');if(r==='webshop')t.value='Hoi Paydates,\n\nWij willen graag als erotische webshop partner worden.\n\nWebshop + URL: \nContactpersoon: \nGewenste plek (footer / partnerspagina / banner): \n\nGroet,';if(o==='linkruil'||r==='linkpartner')t.value='Hoi Paydates,\n\nIk wil graag een gratis linkruil.\n\nMijn site (URL): \nPagina waarop Paydates.nl komt: \n\nGroet,';}</script>
 </body>
 </html>

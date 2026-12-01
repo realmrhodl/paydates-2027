@@ -24,7 +24,7 @@ def patch(s):
   s=re.sub(r'<!-- PARTNERS -->.*?<!-- /PARTNERS -->\n  ','',s,flags=re.S)
   if ANCHOR in s: s=s.replace(ANCHOR,STRIP+ANCHOR,1)
   if MEER_N not in s: s=s.replace(MEER_A,MEER_A+MEER_N)
-  if 'href="partners.html" data-nav="partners"' not in s:
+  if not re.search(r'href="partners\.html"[^>]*class="px-3 py-2\.5', s):
     s=DRW_RE.sub(lambda m:m.group(1)+f'<a href="partners.html" data-nav="partners" class="{m.group(2)}"><i class="fa fa-bag-shopping w-4 mr-2 text-pd text-center"></i>Erotische webshops</a>',s,count=1)
   return s
 
@@ -54,7 +54,7 @@ def build_page():
    '<p class="text-ink-muted mt-1">Partnerlinks · toys, lingerie en condooms voor je volgende date. Alle shops leveren in neutrale verpakking.</p>'
    '<div class="grid md:grid-cols-2 gap-3 mt-5">'+''.join(big(*p,t) for p,t in zip(PARTNERS,TXT))+
    f'<a href="{APPLY}" class="pd-pt pd-pt-lg pd-pt-cta"><span class="pd-pt-ic"><i class="fa fa-plus"></i></span><span class="pd-pt-b"><b>Adverteren als webshop?</b><small>Word partner van Paydates</small><em>Bereik dagelijks duizenden bezoekers in heel Nederland. Vertel ons over je shop — we nemen binnen 1 werkdag contact op.</em></span><span class="btn btn-pd !py-1.5 !text-[12px] shrink-0">Aanmelden <i class="fa fa-angle-right"></i></span></a>'
-   '</div><p class="text-[11px] text-ink-soft mt-4"><i class="fa fa-circle-info mr-1"></i>Dit zijn partner-/affiliatelinks (rel="sponsored"). Paydates.nl kan een vergoeding ontvangen bij een aankoop; de prijs voor jou blijft gelijk.</p></section><section id="linkpartners" class="block p-5 sm:p-8 mt-3 scroll-mt-24"><span class="mini !bg-pd">Linkpartners</span><h2 class="text-[20px] font-bold text-[#212529] mt-2">Linkpartners</h2><p class="text-ink-muted mt-1">Heb je een erotiek-, dating- of adultsite en wil je linkpartner van Paydates.nl worden? Stuur ons je site en een voorstel voor een wederzijdse vermelding; we reageren binnen 1 werkdag.</p><a href="contact.html?onderwerp=banners&amp;ref=linkpartner" class="btn btn-pd mt-4 inline-flex"><i class="fa fa-link"></i> Linkpartner worden</a></section>\n'
+   '</div><p class="text-[11px] text-ink-soft mt-4"><i class="fa fa-circle-info mr-1"></i>Dit zijn partner-/affiliatelinks (rel="sponsored"). Paydates.nl kan een vergoeding ontvangen bij een aankoop; de prijs voor jou blijft gelijk.</p></section><section id="linkpartners" class="block p-5 sm:p-8 mt-3 scroll-mt-24"><h2 class="text-[20px] font-bold text-[#212529]">Linkpartners</h2><ul class="pd-lp-list mt-4"><li><a href="https://highclass.nl/" target="_blank" rel="noopener">highclass.nl</a></li><li><a href="https://seksforum.nl/" target="_blank" rel="noopener">seksforum.nl</a></li><li><a href="https://thepornbro.com" target="_blank" rel="noopener">thepornbro.com</a></li></ul><h3 class="text-[16px] font-bold text-[#212529] mt-8">Linkruil aanvragen</h3><p class="text-ink-muted mt-1 max-w-2xl">Heb je een relevante, legale 18+ erotiek-, dating- of adultsite? We plaatsen graag een wederzijdse link, gratis. Stuur je URL en de pagina waarop Paydates.nl komt te staan via het contactformulier of mail naar <a href="mailto:support@paydates.nl?subject=Linkruil" class="text-pd font-semibold hover:text-pd-darker">support@paydates.nl</a>.</p><a href="contact.html?onderwerp=linkruil&amp;ref=linkpartner" class="btn btn-pd mt-4 inline-flex"><i class="fa fa-envelope"></i> Linkruil aanvragen</a></section>\n'
    '</div>\n')
   open(os.path.join(R,'partners.html'),'w',encoding='utf-8').write(patch(head+body+foot))
 

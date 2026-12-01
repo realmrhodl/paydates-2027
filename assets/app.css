@@ -425,6 +425,9 @@ html:has(body[style*="overflow: hidden"]){overflow:hidden;overscroll-behavior:no
 @media (max-width:640px){.bx-band-inner{padding-top:14px;padding-bottom:14px}.bx-logo{width:118px}.bx-lead{font-size:13px}.bx-band-film{display:none}.bx-cta,.bx-cta2{flex:1 1 auto;justify-content:center}.bx-badge{font-size:9.5px;padding:3px 8px}}
 
 /* Linkpartners (partners.html) */
+.pd-lp-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.75rem}
+.pd-lp-list a{color:#7351c0;font-size:15px;line-height:1.7;text-decoration:underline;text-underline-offset:3px}
+.pd-lp-list a:hover{color:#5c419a}
 .pd-lp-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:.75rem}
 @media(min-width:640px){.pd-lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.pd-lp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
