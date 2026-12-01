@@ -14,17 +14,40 @@ var CSS='\
 .pd-chat-fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #2b1d52,0 10px 28px rgba(70,45,126,.42)}\
 .pd-chat-fab i{font-size:22px}\
 .pd-chat-fab-n{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#2fb344;color:#fff;font:700 10px/18px Poppins,sans-serif;text-align:center}\
-.pd-chat-panel{position:absolute;right:0;bottom:0;width:min(420px,calc(100vw - 24px));height:min(720px,calc(100vh - 48px));max-height:calc(100vh - 32px);background:#fff;border-radius:20px;box-shadow:0 20px 56px rgba(43,29,82,.28);display:none;flex-direction:column;overflow:hidden;border:1px solid #e4dcf3;transform-origin:100% 100%}\
-.pd-chat-root.open .pd-chat-panel{display:flex;animation:pdChatIn .28s ease}\
-.pd-chat-root.open .pd-chat-fab{display:none}\
-@keyframes pdChatIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}\
+.pd-chat-panel{position:absolute;right:0;bottom:0;width:min(420px,calc(100vw - 24px));height:min(720px,calc(100vh - 48px));max-height:calc(100vh - 32px);background:#fff;border-radius:20px;box-shadow:0 20px 56px rgba(43,29,82,.28);display:flex;flex-direction:column;overflow:hidden;border:1px solid #e4dcf3;transform-origin:100% 100%;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(14px) scale(.98);transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear .25s}\
+.pd-chat-root.open .pd-chat-panel,.pd-chat-root.pd-chat-closing .pd-chat-panel{visibility:visible;pointer-events:auto;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear 0s}\
+.pd-chat-root.open .pd-chat-panel{opacity:1;transform:none}\
+.pd-chat-root.open .pd-chat-fab,.pd-chat-root.pd-chat-closing .pd-chat-fab{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s ease-out,transform .2s ease-out,visibility 0s linear .2s}\
 @media(max-width:1023px){\
-  .pd-chat-root.open{inset:0;right:0;left:0;bottom:0;top:0;z-index:80;align-items:stretch;justify-content:flex-end;background:rgba(26,18,40,.4);padding-top:env(safe-area-inset-top,0px)}\
-  .pd-chat-root.open .pd-chat-panel{position:relative;width:100%;height:calc(100dvh - 12px - env(safe-area-inset-top,0px));max-height:none;border-radius:18px 18px 0 0;border:0;box-shadow:0 -8px 40px rgba(43,29,82,.25);bottom:auto;right:auto;padding-bottom:env(safe-area-inset-bottom,0px);animation:pdChatSheet .32s ease}\
-  @keyframes pdChatSheet{from{opacity:.6;transform:translateY(32px)}to{opacity:1;transform:none}}\
+  .pd-chat-root.open,.pd-chat-root.pd-chat-closing{inset:0;right:0;left:0;bottom:0;top:0;height:auto;z-index:80;align-items:stretch;justify-content:flex-end;background:rgba(26,18,40,0);transition:background .25s ease-out;overflow:hidden}\
+  .pd-chat-root.open{background:rgba(26,18,40,.4)}\
+  .pd-chat-panel{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(75dvh,var(--pd-vvh,100dvh));max-height:min(75dvh,var(--pd-vvh,100dvh));border-radius:20px 20px 0 0;border:0;box-shadow:0 -8px 40px rgba(43,29,82,.25);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(105%);opacity:1;transform-origin:50% 100%}\
+  .pd-chat-root.open .pd-chat-panel{transform:translateY(0);opacity:1}\
+  .pd-chat-root.pd-chat-closing .pd-chat-panel{transform:translateY(105%);opacity:1}\
+  .pd-chat-grab{display:flex;align-items:center;justify-content:center;height:22px;flex:none;touch-action:none;cursor:grab}\
+  .pd-chat-handle{display:block;width:40px;height:5px;border-radius:999px;background:#d7ccef;margin:0}\
+  .pd-chat-hd-row{padding:0 10px 8px;gap:8px}\
+  .pd-chat-hd-av{width:32px;height:32px}\
+  .pd-chat-hd b{font-size:14px}\
+  .pd-chat-hd span.pd-chat-hd-sub{font-size:11px}\
+  .pd-chat-tabs{padding:6px;gap:4px}\
+  .pd-chat-tab{font-size:13px}\
+  .pd-chat-log{padding:10px;gap:10px;overscroll-behavior:contain}\
+  .pd-chat-body{overscroll-behavior:contain}\
+  .pd-chat-b{font-size:13px;line-height:1.4;padding:8px 11px;border-radius:14px 14px 14px 5px}\
+  .pd-chat-row.me .pd-chat-b{border-radius:14px 14px 5px 14px}\
+  .pd-chat-av{width:24px;height:24px;font-size:10px}\
+  .pd-chat-chip,.pd-chat-cta{font-size:12.5px;padding:8px 12px}\
+  .pd-chat-form{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}\
+  .pd-chat-form input{font-size:16px}\
 }\
+.pd-chat-grab{display:none}\
+@media(max-width:1023px){.pd-chat-grab{display:flex}}\
 .pd-chat-handle{display:none;width:40px;height:4px;border-radius:999px;background:#cdc1e9;margin:8px auto 0}\
 @media(max-width:1023px){.pd-chat-handle{display:block}}\
+@media (prefers-reduced-motion:reduce){\
+  .pd-chat-panel,.pd-chat-root,.pd-chat-fab,.pd-chat-root.open .pd-chat-panel,.pd-chat-root.pd-chat-closing .pd-chat-panel{animation:none!important;transition:opacity .15s ease!important;transform:none!important}\
+}\
 .pd-chat-hd{display:flex;flex-direction:column;background:#7351c0;color:#fff;flex:none}\
 .pd-chat-hd-row{display:flex;align-items:center;gap:10px;padding:8px 12px 12px}\
 .pd-chat-hd-av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}\
@@ -77,6 +100,7 @@ var CSS='\
 .pd-chat-form input{flex:1;min-width:0;min-height:44px;border:1px solid #cdc1e9;border-radius:22px;padding:0 16px;font:15px Poppins,sans-serif;color:#212529;background:#f7f5fb;transition:border-color .15s,background .15s,box-shadow .15s}\
 .pd-chat-form input:hover{border-color:#b7a4e0}\
 .pd-chat-form input:focus{outline:0;border-color:#7351c0;background:#fff;box-shadow:0 0 0 3px rgba(115,81,192,.18)}\
+@media(max-width:1023px){.pd-chat-form input{font-size:16px}}\
 .pd-chat-form button{min-height:44px;min-width:44px;width:44px;padding:0;border:0;border-radius:50%;background:#7351c0;color:#fff;font:700 14px Poppins,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .12s}\
 .pd-chat-form button:hover{background:#5b3ba3}\
 .pd-chat-form button:active{transform:scale(.96)}\
@@ -677,7 +701,7 @@ root.innerHTML='\
 </button>\
 <div class="pd-chat-panel" id="pdChatPanel" role="dialog" aria-modal="true" aria-labelledby="pdChatTitle" hidden>\
   <div class="pd-chat-hd">\
-    <span class="pd-chat-handle" aria-hidden="true"></span>\
+    <div class="pd-chat-grab" aria-hidden="true"><span class="pd-chat-handle"></span></div>\
     <div class="pd-chat-hd-row">\
       <span class="pd-chat-hd-av" aria-hidden="true"><i class="fa fa-robot"></i></span>\
       <div><b id="pdChatTitle">Paydates chat</b><span class="pd-chat-hd-sub">Paydates-assistent · AI</span></div>\
@@ -835,33 +859,122 @@ function setTab(which){
 tabAi.addEventListener('click',function(){setTab('ai');});
 tabLive.addEventListener('click',function(){setTab('live');});
 
+var lockY=0, closeTimer=0;
+function isMobileChat(){ return window.matchMedia('(max-width:1023px)').matches; }
+function reduceMotion(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 function lockPage(on){
-  if(on && window.matchMedia('(max-width:1023px)').matches) document.body.style.overflow='hidden';
-  else document.body.style.overflow='';
+  if(!isMobileChat()){
+    document.body.style.overflow='';
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.left='';
+    document.body.style.right='';
+    document.body.style.width='';
+    return;
+  }
+  if(on){
+    lockY=window.scrollY||document.documentElement.scrollTop||0;
+    document.body.style.position='fixed';
+    document.body.style.top=(-lockY)+'px';
+    document.body.style.left='0';
+    document.body.style.right='0';
+    document.body.style.width='100%';
+    document.body.style.overflow='hidden';
+  }else{
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.left='';
+    document.body.style.right='';
+    document.body.style.width='';
+    document.body.style.overflow='';
+    window.scrollTo(0, lockY);
+  }
+}
+function syncVV(){
+  var vv=window.visualViewport;
+  var h=(vv && vv.height)?vv.height:window.innerHeight;
+  document.documentElement.style.setProperty('--pd-vvh', Math.round(h)+'px');
+  if(isMobileChat() && (root.classList.contains('open')||root.classList.contains('pd-chat-closing'))){
+    root.style.left='0px';
+    root.style.right='0px';
+    if(vv){
+      root.style.top=Math.round(vv.offsetTop)+'px';
+      root.style.height=Math.round(vv.height)+'px';
+      root.style.bottom='auto';
+    }else{
+      root.style.top='0px';
+      root.style.bottom='0px';
+      root.style.height='';
+    }
+  }
 }
 function openChat(){
-  root.classList.add('open');
+  if(root.classList.contains('open')) return;
+  if(closeTimer){ clearTimeout(closeTimer); closeTimer=0; }
+  root.classList.remove('pd-chat-closing');
   panel.hidden=false;
+  panel.style.transform='';
   fab.setAttribute('aria-expanded','true');
   fab.setAttribute('aria-label','Chat sluiten');
   lockPage(true);
-  place();
-  (aiIn||btnX).focus();
+  syncVV();
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      root.classList.add('open');
+      place();
+      (aiIn||btnX).focus();
+    });
+  });
 }
 function closeChat(){
+  if(!root.classList.contains('open') && !root.classList.contains('pd-chat-closing')) return;
   root.classList.remove('open');
-  panel.hidden=true;
+  root.classList.add('pd-chat-closing');
+  panel.style.transform='';
   fab.setAttribute('aria-expanded','false');
   fab.setAttribute('aria-label','Chat openen');
-  lockPage(false);
-  place();
-  fab.focus();
+  function done(){
+    closeTimer=0;
+    root.classList.remove('pd-chat-closing');
+    panel.hidden=true;
+    root.style.height='';
+    lockPage(false);
+    place();
+    fab.focus();
+  }
+  if(reduceMotion()) done();
+  else closeTimer=setTimeout(done, 250);
 }
 function toggle(){ root.classList.contains('open')?closeChat():openChat(); }
 fab.addEventListener('click',toggle);
 btnX.addEventListener('click',closeChat);
 root.addEventListener('click',function(e){ if(e.target===root && root.classList.contains('open')) closeChat(); });
 addEventListener('keydown',function(e){ if(e.key==='Escape'&&root.classList.contains('open')) closeChat(); });
+
+(function(){
+  var grab=root.querySelector('.pd-chat-grab');
+  if(!grab) return;
+  var startY=0, dy=0, active=false;
+  grab.addEventListener('touchstart', function(e){
+    if(!isMobileChat()||!root.classList.contains('open')) return;
+    active=true; dy=0; startY=e.touches[0].clientY;
+    panel.style.transition='none';
+  }, {passive:true});
+  grab.addEventListener('touchmove', function(e){
+    if(!active) return;
+    dy=Math.max(0, e.touches[0].clientY-startY);
+    panel.style.transform='translateY('+dy+'px)';
+  }, {passive:true});
+  function endDrag(){
+    if(!active) return;
+    active=false;
+    panel.style.transition='';
+    if(dy>80) closeChat();
+    else panel.style.transform='';
+  }
+  grab.addEventListener('touchend', endDrag);
+  grab.addEventListener('touchcancel', endDrag);
+})();
 
 aiForm.addEventListener('submit',function(e){
   e.preventDefault();
@@ -873,12 +986,12 @@ aiForm.addEventListener('submit',function(e){
 
 function place(){
   var mq=window.matchMedia('(max-width:1023px)');
-  if(mq.matches && root.classList.contains('open')){
-    root.style.top='0px';
-    root.style.bottom='0px';
+  if(mq.matches && (root.classList.contains('open')||root.classList.contains('pd-chat-closing'))){
+    syncVV();
     return;
   }
   root.style.top='';
+  root.style.height='';
   var bottom=16;
   if(mq.matches){
     bottom=70;
@@ -911,6 +1024,10 @@ function syncVis(){
 }
 place();
 addEventListener('resize',syncVis);
+if(window.visualViewport){
+  visualViewport.addEventListener('resize', function(){ if(root.classList.contains('open')) syncVV(); });
+  visualViewport.addEventListener('scroll', function(){ if(root.classList.contains('open')) syncVV(); });
+}
 if(document.getElementById('lf')){
   new MutationObserver(syncVis).observe(document.getElementById('lf'),{attributes:true,attributeFilter:['class','style']});
 }

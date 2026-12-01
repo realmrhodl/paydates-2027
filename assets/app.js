@@ -213,9 +213,32 @@ document.addEventListener('DOMContentLoaded',()=>{
     const PEEK=12;
     const avoidMidCut=()=>{
       navItems().forEach(el=>{if(el.dataset.navGap){el.style.marginInlineStart='';delete el.dataset.navGap;}});
-      if(mainNav.scrollLeft>2) return;
       const nr=mainNav.getBoundingClientRect();
-      for(const el of navItems()){
+      const items=navItems();
+      // Linker rand: geen halve woorden (bijv. "o's" van Video's) als de actieve tab rechts zit
+      for(const el of items){
+        const r=el.getBoundingClientRect();
+        if(r.right<=nr.left+2) continue;
+        if(r.left<nr.left-2 && r.right>nr.left+4){
+          const need=r.right-nr.left;
+          const max=mainNav.scrollWidth-mainNav.clientWidth;
+          const room=max-mainNav.scrollLeft;
+          if(room<need){
+            const extra=Math.ceil(need-room+2);
+            mainNav.style.setProperty('--nav-end-space', (20+extra)+'px');
+          }
+          // Snap/scroll-padding kan scrollLeft corrigeren; even uit om de stub weg te scrollen
+          mainNav.style.scrollSnapType='none';
+          mainNav.scrollLeft += need;
+          mainNav.getBoundingClientRect();
+          requestAnimationFrame(()=>{ mainNav.style.scrollSnapType=''; });
+        }else if(mainNav.scrollLeft<=2){
+          mainNav.style.removeProperty('--nav-end-space');
+        }
+        break;
+      }
+      if(mainNav.scrollLeft>2) return;
+      for(const el of items){
         const r=el.getBoundingClientRect();
         if(r.left<nr.right-4 && r.right>nr.right+1){
           const visible=nr.right-r.left;
@@ -258,13 +281,22 @@ document.addEventListener('DOMContentLoaded',()=>{
     mainNav.addEventListener('scroll',()=>{
       if(mainNav.scrollLeft>2){
         navItems().forEach(el=>{if(el.dataset.navGap){el.style.marginInlineStart='';delete el.dataset.navGap;}});
-      }else{
-        avoidMidCut();
       }
+      avoidMidCut();
       updateFades();
     },{passive:true});
     requestAnimationFrame(()=>requestAnimationFrame(revealActive));
     addEventListener('load',revealActive,{once:true});
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(revealActive);
+    let navTO=0;
+    const navRelayout=()=>{
+      clearTimeout(navTO);
+      navTO=setTimeout(revealActive,60);
+    };
+    if(window.ResizeObserver) new ResizeObserver(navRelayout).observe(mainNav);
+    new MutationObserver(navRelayout).observe(mainNav,{subtree:true,childList:true,characterData:true});
+    setTimeout(revealActive,300);
+    setTimeout(revealActive,800);
   }
   // header-zoekveld -> zoekpagina (index filtert live, zie index-script)
   $$('form[data-search]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const v=f.querySelector('input').value.trim();location.href='search.html'+(v?'?q='+encodeURIComponent(v):'');}));

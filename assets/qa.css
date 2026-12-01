@@ -80,10 +80,18 @@ nav[aria-label="Hoofdmenu"]{
   scroll-padding-inline:12px 20px;
   -webkit-overflow-scrolling:touch;
 }
+/* Als je voorbij het begin bent: geen 12px scroll-padding links, anders blijft een letter van het vorige item zichtbaar */
+nav[aria-label="Hoofdmenu"].is-over:not(.is-start){
+  scroll-padding-left:0;
+}
+nav[aria-label="Hoofdmenu"].is-over:not(.is-start) > a,
+nav[aria-label="Hoofdmenu"].is-over:not(.is-start) > .pd-more{
+  scroll-margin-left:0;
+}
 nav[aria-label="Hoofdmenu"]::after{
   content:"";
-  flex:0 0 20px;
-  width:20px;
+  flex:0 0 var(--nav-end-space,20px);
+  width:var(--nav-end-space,20px);
   height:1px;
   scroll-snap-align:end;
 }
@@ -107,4 +115,27 @@ nav[aria-label="Hoofdmenu"] > .pd-more{
 }
 @media(min-width:1024px){
   body{padding-bottom:var(--pd-chat-clear,88px)}
+}
+
+/* ===== final-qa tap + filters (2026-12) ===== */
+/* Header-logo en merklink: minstens 44px hoog, blijft in de 56px-balk */
+@media(max-width:1023px){
+  header a[aria-label*="homepage"],
+  header a[href="index.html"].flex.items-center{
+    min-height:44px;
+  }
+  /* Filters/selects die geen .inp-klasse hebben */
+  select:not([size]){
+    min-height:44px;
+  }
+  /* Woordenboek A-Z (was 32px) */
+  a.w-8.h-8.rounded.shadow-block,
+  a.w-8.h-8.rounded.bg-white.shadow-block{
+    width:44px;
+    height:44px;
+  }
+}
+/* Admin filters */
+@media(max-width:1023px){
+  .pdx-in, select.pdx-in, input.pdx-in{min-height:44px;}
 }
