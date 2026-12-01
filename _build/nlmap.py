@@ -63,7 +63,7 @@ open(P('assets/nl-provincies.svg'),'w',encoding='utf-8').write(SVG.replace(' id=
 # ---------- 1) stadspagina's ----------
 CR=re.compile(r'<nav class="crumbs flex flex-wrap items-center gap-1\.5">.*?</nav>',re.S)
 BADGE=re.compile(r'\s*<div class="mt-1 flex flex-wrap items-center gap-1\.5" data-provbadge>.*?</div>',re.S)
-H1=re.compile(r'(<h1 class="text-\[20px\] sm:text-\[22px\][^>]*>Escort [^<]*<span id="count"[^>]*></span></h1>)')
+H1=re.compile(r'(<h1 class="text-\[20px\] sm:text-\[22px\][^>]*>Escort [^<]*<span id="count"[^>]*>[^<]*</span></h1>)')
 n=0
 for c in CITIES:
   fn=P(f'escort-{c["slug"]}.html'); s=open(fn,encoding='utf-8').read(); o=s

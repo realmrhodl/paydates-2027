@@ -25,17 +25,39 @@ function sortL(r){
   else r.sort((a,b)=>((b.vip||b.top?1:0)-(a.vip||a.top?1:0))||(b.v-a.v)||(b.f-a.f));
   return r;
 }
-function render(){
-  let r=sortL(D.L.filter(x=>match(x)));let note='',fb=false;
-  if(!r.length&&st.city){
-    const prov=PROV[st.city];let alt=sortL(D.L.filter(x=>match(x,true)&&prov&&PROV[x.c]===prov));
-    let inProv=!!alt.length;if(!inProv)alt=sortL(D.L.filter(x=>match(x,true)));fb=true;
-    note=`<div class="col-span-full block p-4 flex items-start gap-3"><i class="fa fa-circle-info text-pd mt-0.5"></i><div><b class="text-[#212529]">Nog geen advertenties in ${esc(st.city)}.</b> <span class="text-ink-muted">Hieronder advertenties ${prov&&inProv?'in '+esc(prov):'in heel Nederland'}. Woon of werk je in ${esc(st.city)}? <a href="adverteren.html" class="text-pd font-semibold">Plaats als eerste je advertentie</a>.</span></div></div>`;
-    r=alt;
+function cityHasAds(city){
+  return D.L.some(x=>x.c===city&&(!P.lockG||x.g===P.g));
+}
+function nearbyPills(city){
+  const cities=D.CITIES||[];
+  const prov=PROV[city]||(cities.find(x=>x.n===city)||{}).prov;
+  const has=new Set(D.L.filter(x=>!P.lockG||x.g===P.g).map(x=>x.c));
+  let near=cities.filter(x=>x.n!==city&&x.prov===prov&&has.has(x.n)).slice(0,8);
+  const label=near.length?'Bekijk advertenties in de buurt':'Bekijk advertenties in andere steden';
+  if(!near.length) near=cities.filter(x=>has.has(x.n)).slice(0,8);
+  const pills=near.map(x=>`<a href="escort-${esc(x.slug)}.html" class="pill px-3 py-1 text-[12px]">Escort ${esc(x.n)}</a>`).join('');
+  return `<div class="mt-4"><div class="text-[12px] font-semibold text-[#212529] mb-2">${label}</div><div class="flex flex-wrap gap-1.5 justify-center">${pills}<a href="search.html" class="pill px-3 py-1 text-[12px] !text-pd">Alle advertenties</a><a href="locaties.html" class="pill px-3 py-1 text-[12px] !text-pd">Alle locaties</a></div></div>`;
+}
+function emptyCity(city){
+  return `<div class="col-span-full block p-5 sm:p-6 text-center"><i class="fa fa-location-dot text-pd text-2xl mb-2 block"></i><p class="text-[#212529] font-semibold">Nog geen advertenties in ${esc(city)}.</p><p class="text-ink-muted text-[13px] mt-2">Woon of werk je in ${esc(city)}? <a href="adverteren.html" class="text-pd font-semibold">Plaats als eerste je advertentie</a>.</p>${nearbyPills(city)}</div>`;
+}
+function setIntro(cityEmpty){
+  const box=document.querySelector('h1')&&document.querySelector('h1').parentElement;
+  const p=box&&box.querySelector('p.max-w-3xl, p.text-ink-muted');
+  if(!p||!st.city||!P.lockCity)return;
+  let t=p.textContent.replace(/\s+/g,' ').trim();
+  if(cityEmpty){
+    t=t.replace(/\s*Hieronder de advertenties in [^.]*\.\s*/g,' ').replace(/\s*Echte advertenties van adverteerders van 21 jaar en ouder\.\s*/g,' ').replace(/\s+/g,' ').trim();
+    if(p.textContent.replace(/\s+/g,' ').trim()!==t) p.textContent=t;
   }
+}
+function render(){
+  let r=sortL(D.L.filter(x=>match(x)));let note='',cityEmpty=!!(st.city&&!cityHasAds(st.city));
+  if(cityEmpty){r=[];note=emptyCity(st.city);}
+  setIntro(cityEmpty);
   if(ADV)note=`<div class="col-span-full block p-3 flex flex-wrap items-center gap-2 text-[13px]"><i class="fa fa-sliders text-pd"></i><span class="text-ink-muted">Uitgebreide filters actief (${ADV.active(u)}).</span><button type="button" data-open-search class="text-pd font-semibold">Aanpassen</button><span class="text-ink-soft">·</span><a href="${location.pathname.split('/').pop()}" class="text-pd font-semibold">Wissen</a></div>`+note;
-  $('#grid').innerHTML=note+(r.length?grid(r):'<div class="col-span-full block text-center text-ink-muted py-16"><i class="fa fa-magnifying-glass text-2xl text-pd-lighter mb-2 block"></i>Geen advertenties gevonden met deze filters.<br><button id="emptyReset" class="btn btn-ghost mt-4">Filters wissen</button></div>');
-  $('#count')&&($('#count').textContent=fb?'(nog geen advertenties)':`(${r.length} advertentie${r.length===1?'':'s'})`);
+  $('#grid').innerHTML=note+(r.length?grid(r):(cityEmpty?'':'<div class="col-span-full block text-center text-ink-muted py-16"><i class="fa fa-magnifying-glass text-2xl text-pd-lighter mb-2 block"></i>Geen advertenties gevonden met deze filters.<br><button id="emptyReset" class="btn btn-ghost mt-4">Filters wissen</button></div>'));
+  $('#count')&&($('#count').textContent=cityEmpty?'(nog geen advertenties)':`(${r.length} advertentie${r.length===1?'':'s'})`);
   $$('.tchip').forEach(b=>b.classList.toggle('on',b.dataset.type===st.type));
   $$('.gchip').forEach(b=>b.classList.toggle('on',b.dataset.g===st.g));
   $$('[data-flag]').forEach(c=>c.checked=st.flags.has(c.dataset.flag));

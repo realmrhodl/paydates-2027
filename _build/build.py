@@ -105,14 +105,14 @@ def filters(lockG=None,svc=False,lang=True):
     {SIDE_AD}
   </aside>'''
 
-def listing_page(fn,active,title,desc,h1,intro,preset,crumb,seo_html='',svc=False,lockG=False,extra_top=''):
+def listing_page(fn,active,title,desc,h1,intro,preset,crumb,seo_html='',svc=False,lockG=False,extra_top='',count_txt='',grid_html=''):
   body=f'''{LEADER}
 <div class="max-w-[1920px] mx-auto px-3 lg:px-6 py-4 flex gap-4">
   {filters(lockG,svc)}
   <main class="flex-1 min-w-0">
     {crumbs(crumb)}
     <div class="mt-2 mb-3">
-      <h1 class="text-[20px] sm:text-[22px] font-bold text-[#212529] leading-tight">{h1} <span id="count" class="text-[12px] font-normal text-ink-muted"></span></h1>
+      <h1 class="text-[20px] sm:text-[22px] font-bold text-[#212529] leading-tight">{h1} <span id="count" class="text-[12px] font-normal text-ink-muted">{count_txt}</span></h1>
       <p class="text-ink-muted text-[13px] mt-1 max-w-3xl">{intro}</p>
     </div>
     {extra_top}
@@ -123,7 +123,7 @@ def listing_page(fn,active,title,desc,h1,intro,preset,crumb,seo_html='',svc=Fals
         <select id="fSort" class="rounded border border-line bg-white px-2 py-1.5 text-[12px]"><option value="rec">Aanbevolen</option><option value="new">Nieuwste</option><option value="plo">Prijs laag–hoog</option><option value="phi">Prijs hoog–laag</option></select>
       </div>
     </div>
-    <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-3"></div>
+    <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-3">{grid_html}</div>
     {seo_html}
   </main>
   {RAIL}
@@ -165,14 +165,43 @@ listing_page('agency.html','agency','Agency – escortbureaus, clubs & salons | 
 # uitgebreid zoeken
 listing_page('search.html','search','Uitgebreid zoeken | Paydates.nl','Zoek op Paydates.nl op stad, geslacht, type, leeftijd, tarief, taal en mogelijkheden.','Uitgebreid zoeken','Combineer filters om precies te vinden wat je zoekt. Je zoekopdracht staat in de URL, dus je kunt hem bewaren of delen.',{},[('Uitgebreid zoeken',None)],svc=True)
 
+
+def empty_city_block(c):
+  n=c['n']; prov=c['prov']
+  with_ads={k for k,v in cnt.items() if v}
+  near=[x for x in CITIES if x['n']!=n and x['prov']==prov and x['n'] in with_ads][:8]
+  if near:
+    label='Bekijk advertenties in de buurt'
+  else:
+    near=[x for x in CITIES if x['n'] in with_ads][:8]
+    label='Bekijk advertenties in andere steden'
+  pills=''.join(f'<a href="escort-{x["slug"]}.html" class="pill px-3 py-1 text-[12px]">Escort {E(x["n"])}</a>' for x in near)
+  return (
+    f'<div class="col-span-full block p-5 sm:p-6 text-center">'
+    f'<i class="fa fa-location-dot text-pd text-2xl mb-2 block"></i>'
+    f'<p class="text-[#212529] font-semibold">Nog geen advertenties in {E(n)}.</p>'
+    f'<p class="text-ink-muted text-[13px] mt-2">Woon of werk je in {E(n)}? <a href="adverteren.html" class="text-pd font-semibold">Plaats als eerste je advertentie</a>.</p>'
+    f'<div class="mt-4"><div class="text-[12px] font-semibold text-[#212529] mb-2">{label}</div>'
+    f'<div class="flex flex-wrap gap-1.5 justify-center">{pills}'
+    f'<a href="search.html" class="pill px-3 py-1 text-[12px] !text-pd">Alle advertenties</a>'
+    f'<a href="locaties.html" class="pill px-3 py-1 text-[12px] !text-pd">Alle locaties</a></div></div></div>'
+  )
+
 # stadspagina's
 for c in CITIES:
   n=c['n']; k=cnt.get(n,0)
-  intro=f'Escorts, privé ontvangst en erotische massage in {E(n)} en omgeving ({E(c["prov"])}). Echte advertenties van adverteerders van 21 jaar en ouder.'
+  if k:
+    intro=f'Escorts, privé ontvangst en erotische massage in {E(n)} en omgeving ({E(c["prov"])}). Hieronder de advertenties in {E(n)}. Alle adverteerders zijn 21 jaar of ouder.'
+    count_txt=f'({k} advertentie{"s" if k!=1 else ""})'
+    grid_html=''
+  else:
+    intro=f'Escorts, privé ontvangst en erotische massage in {E(n)} en omgeving ({E(c["prov"])}).'
+    count_txt='(nog geen advertenties)'
+    grid_html=empty_city_block(c)
   near=[x for x in CITIES if x['prov']==c['prov'] and x['n']!=n][:12]
   links='<div class="mt-4"><div class="text-[12px] font-semibold text-[#212529] mb-2">Ook in '+E(c['prov'])+'</div><div class="flex flex-wrap gap-1.5">'+''.join(f'<a href="escort-{x["slug"]}.html" class="pill px-3 py-1 text-[12px]">Escort {E(x["n"])}</a>' for x in near)+'<a href="locaties.html" class="pill px-3 py-1 text-[12px] !text-pd">Alle locaties</a></div></div>'
   seo=seo_box(f'Escort {E(n)}: discreet afspreken',[f'Op zoek naar een escort in {E(n)}? Op Paydates.nl vind je zelfstandige escorts, dames en heren met privé ontvangst en erotische masseuses in {E(n)} en de rest van {E(c["prov"])}. Je neemt rechtstreeks contact op met de adverteerder – Paydates rekent geen bemiddelingskosten.',f'Kies voor geverifieerde profielen en spreek altijd vooraf tarief, duur en grenzen af. Werk je zelf als sekswerker in {E(n)}? <a href="adverteren.html">Plaats je advertentie</a> en kies VIP om bovenaan de stadspagina te staan.'],links)
-  listing_page(f'escort-{c["slug"]}.html','locaties',f'Escort {n} – escorts & privé ontvangst in {n} | Paydates.nl',f'Escort {n}: echte escorts, privé ontvangst en erotische massage in {n} en omgeving. Alle adverteerders 21+.',f'Escort {E(n)}',intro,{'city':n,'lockCity':True},[('Locaties','locaties.html'),(f'Escort {n}',None)],seo)
+  listing_page(f'escort-{c["slug"]}.html','locaties',f'Escort {n} – escorts & privé ontvangst in {n} | Paydates.nl',f'Escort {n}: echte escorts, privé ontvangst en erotische massage in {n} en omgeving. Alle adverteerders 21+.',f'Escort {E(n)}',intro,{'city':n,'lockCity':True},[('Locaties','locaties.html'),(f'Escort {n}',None)],seo,count_txt=count_txt,grid_html=grid_html)
 
 # locaties
 blocks=''
