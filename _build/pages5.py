@@ -45,8 +45,8 @@ T=[ # (afkorting/term, slug, betekenis, uitleg, categorie, gerelateerd, gezondhe
 ('SOA','soa','Seksueel overdraagbare aandoening','Een soa is een infectie die je via seks kunt oplopen, zoals chlamydia, gonorroe, syfilis of hiv. Condooms verkleinen het risico sterk. Laat je regelmatig testen, bijvoorbeeld bij de GGD.','Gezondheid',['nzc','prep','pmc'],True),
 ('PrEP','prep','Pre-expositieprofylaxe','PrEP is een pil die het risico op hiv sterk verkleint. Het beschermt niet tegen andere soa’s. Meer informatie krijg je bij de GGD.','Gezondheid',['soa','nzc','bareback'],False),
 ('Verificatie','verificatie','Gecontroleerd profiel op Paydates','Een geverifieerd profiel heeft het paarse vinkje: Paydates heeft de leeftijd en identiteit van de adverteerder gecontroleerd.','Paydates',['escort','paydate'],False),
-('VIP ads','vip','Bovenaan en opvallend op Paydates','Een VIP ad staat bovenaan en valt op: gouden kader, VIP-rij op de homepage, stories en een dagelijkse gratis bump. 300 credits per 7 dagen (€ 30).','Paydates',['top','omhoog-plaatsen'],False),
-('TOP','top','heet nu VIP ads','TOP-plaatsing en VIP zijn samengevoegd tot VIP ads. De prijs is de bestaande VIP-prijs: 300 credits per 7 dagen (€ 30).','Paydates',['vip','omhoog-plaatsen'],False),
+('VIP ads','vip','Bovenaan en opvallend op Paydates','Een VIP-plaatsing koop je eenmalig voor 300 credits (€ 30). Je staat dan 7 dagen bovenaan en opvallend: gouden kader, VIP-rij op de homepage, stories en een dagelijkse gratis bump.','Paydates',['top','omhoog-plaatsen'],False),
+('TOP','top','heet nu VIP ads','TOP-plaatsing en VIP zijn samengevoegd tot VIP ads. Een VIP-plaatsing koop je eenmalig voor 300 credits (€ 30) en is 7 dagen zichtbaar.','Paydates',['vip','omhoog-plaatsen'],False),
 ('Omhoog plaatsen','omhoog-plaatsen','Advertentie weer bovenaan zetten','Met omhoog plaatsen (bump) zet je je advertentie direct weer bovenaan je categorie en stad. In Nederland betaal je met bellen, sms of credits. Buiten Nederland plaats je omhoog met credits of Bitcoin.','Paydates',['vip','top'],False),
 ]
 BY={t[1]:t for t in T}

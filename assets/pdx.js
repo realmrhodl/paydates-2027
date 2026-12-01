@@ -126,7 +126,7 @@ function migrate(d){
     {k:'agency_m',t:'Agency M',eur:249,profiles:30,features:['Tot 30 profielen','Inclusief 30 omhoog-acties per maand','Statistieken per profiel']},
     {k:'agency_l',t:'Agency L',eur:499,profiles:999,features:['Onbeperkt profielen','Inclusief 1 VIP ad','Vaste accountmanager']}];
   d.pay.model=d.pay.model||{target:50000,rows:[
-    ['sms','Omhoog via bellen/SMS (1×, €2)',3000,2],['bump10','Bundel 10× omhoog (150 cr = €15)',200,15],['vip','VIP ads 7 dagen (€30)',150,30],
+    ['sms','Omhoog via bellen/SMS (1×, €2)',3000,2],['bump10','Bundel 10× omhoog (150 cr = €15)',200,15],['vip','VIP-plaatsing 7 dagen (300 cr = €30)',150,30],
     ['credits','Overige creditbundels (gem. €50)',100,50],['agency_s','Agency S (€99/mnd)',40,99],['agency_m','Agency M (€249/mnd)',25,249],['agency_l','Agency L (€499/mnd)',12,499],
     ['club_p','Club Premium (€49/mnd)',80,49],['club_s','Club Spotlight (€99/mnd)',25,99],['banner','Banners (gem. €99/mnd)',40,99],['sponsor','Homepage-sponsorweek (€1.000)',4,1000]]};
   d.cats=d.cats||[['Vrouw','Vrouwen','vrouwen'],['Man','Mannen','mannen'],['Shemale','Shemales','shemales'],['Stel','Stellen','stellen'],['Trans','Trans','trans']].map((c,i)=>({id:'cat_'+c[2],k:c[0],t:c[1],slug:c[2],active:true,order:i+1}));

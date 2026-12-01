@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 """V2-verdienmodel op adverteren.html (idempotent, tussen markers). Draait in all.sh na pages3/pages4.
-Model: laagdrempelig instappen (1x omhoog via bellen/SMS, EUR 2), schalen via bundels/auto-omhoog/TOP/VIP,
-grootste omzet uit agencies, clubs, banners en sponsorweken. Tarieven zijn concept; beheer in Admin -> Betalingen & tarieven."""
+Model: plaatsen is gratis; extra zichtbaarheid is prepaid (credits vooraf, 10 cr = EUR 1, of 1x omhoog via bellen/SMS EUR 2).
+VIP is een eenmalige aankoop (300 cr, 7 dagen zichtbaar). Auto-omhoog gaat van saldo. Beheer in Admin -> Betalingen & tarieven."""
 import os,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P=os.path.join(R,'adverteren.html')
 TIERS='''<!-- PDX-MODEL -->
- <section class="mt-8" id="prijzen"><h2 class="text-[18px] font-bold text-[#212529]">Klein beginnen, groot groeien</h2><p class="text-[13px] text-ink-muted mt-1">Plaatsen is gratis. Je betaalt alleen voor extra zichtbaarheid: vanaf één telefoontje of sms, zonder abonnement.</p>
+ <section class="mt-8" id="prijzen"><h2 class="text-[18px] font-bold text-[#212529]">Alles prepaid: credits kopen, telkens zelf omhoog</h2><p class="text-[13px] text-ink-muted mt-1">Plaatsen is gratis. Je koopt credits vooraf (10 credits = € 1) en betaalt per keer voor extra zichtbaarheid. Geen abonnement.</p>
  <div class="grid md:grid-cols-3 gap-3 mt-3">
-  <div class="block p-5"><div class="text-[11px] font-bold tracking-[.16em] text-pd">INSTAP · ZELFSTANDIG</div><div class="text-[22px] font-bold text-[#212529] mt-1">vanaf € 2</div>
-   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-phone text-pd mr-2"></i><b>1× omhoog via bellen of sms</b> · € 2, geen saldo of account-opwaardering nodig</li><li><i class="fa fa-layer-group text-pd mr-2"></i><b>Bundel 10× omhoog</b> · 150 credits (€ 15)</li><li><i class="fa fa-rotate text-pd mr-2"></i><b>Elke dag automatisch omhoog</b> · 15 credits per dag (€ 1,50), stopt wanneer je wilt</li></ul></div>
-  <div class="block p-5 ring-2 ring-pd"><div class="text-[11px] font-bold tracking-[.16em] text-pd">GROEIEN · MEER AANVRAGEN</div><div class="text-[22px] font-bold text-[#212529] mt-1">€ 5 – € 30</div>
-   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-crown text-gold mr-2"></i><b>VIP ads</b> · 300 credits per 7 dagen (€ 30). Bovenaan en opvallend, inclusief dagelijkse gratis bump</li><li><i class="fa fa-coins text-gold mr-2"></i><b>Creditbundels</b> vanaf € 50, met bonus bij grotere bundels</li></ul></div>
-  <div class="adc adc-gold p-5 flex-col"><div class="text-[11px] font-bold tracking-[.16em] text-gold">BEDRIJVEN · AGENCIES &amp; CLUBS</div><div class="text-[22px] font-bold mt-1">vanaf € 49 / mnd</div>
-   <ul class="text-[13px] space-y-2 mt-3 text-white/90"><li><i class="fa fa-users text-gold mr-2"></i><b>Agency-accounts</b> S / M / L · € 99 / € 249 / € 499 per maand</li><li><i class="fa fa-building text-gold mr-2"></i><b>Club Premium of Spotlight</b> · € 49 / € 99 per maand</li><li><i class="fa fa-rectangle-ad text-gold mr-2"></i><b>Banners</b> vanaf € 49 per week · homepage-sponsorweek op aanvraag</li></ul>
-   <a href="#bedrijf" class="adbtn shine py-2 mt-4 text-[12px]">Bekijk bedrijfspakketten</a></div>
- </div></section>
+  <div class="block p-5 flex flex-col"><div class="text-[11px] font-bold tracking-[.16em] text-pd">CREDITS · VOORAF</div><div class="text-[22px] font-bold text-[#212529] mt-1">10 credits = € 1</div>
+   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-coins text-gold mr-2"></i><b>Creditbundels</b> vanaf € 50, met bonus bij grotere bundels</li><li><i class="fa fa-clock text-pd mr-2"></i>Credits blijven op je saldo staan tot je ze uitgeeft; ze verlopen niet</li></ul>
+   <a href="credits.html" class="btn btn-pd !py-2 !text-[13px] mt-4">Credits kopen</a></div>
+  <div class="block p-5 flex flex-col ring-2 ring-pd"><div class="text-[11px] font-bold tracking-[.16em] text-pd">TELKENS OMHOOG</div><div class="text-[22px] font-bold text-[#212529] mt-1">vanaf 20 credits</div>
+   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-circle-arrow-up text-pd mr-2"></i><b>1× omhoog met credits</b> · 20 credits (€ 2)</li><li><i class="fa fa-phone text-pd mr-2"></i><b>1× omhoog via bellen of sms</b> · € 2, prepaid, geen saldo nodig (alleen NL)</li><li><i class="fa fa-layer-group text-pd mr-2"></i><b>Bundel 10× omhoog</b> · 150 credits (€ 15), inzetten wanneer jij wilt</li><li><i class="fa fa-rotate text-pd mr-2"></i><b>Elke dag automatisch omhoog</b> · 15 credits per dag (€ 1,50) van je saldo; stopt als je saldo op is of als je het uitzet</li></ul></div>
+  <div class="adc adc-gold p-5 flex flex-col"><div class="text-[11px] font-bold tracking-[.16em] text-gold">VIP-PLAATSING · EENMALIG</div><div class="text-[22px] font-bold mt-1">300 credits</div>
+   <div class="text-[13px] text-white/80 font-semibold mt-0.5">≈ € 30 · 7 dagen zichtbaar</div>
+   <ul class="text-[13px] space-y-2 mt-3 text-white/90"><li><i class="fa fa-crown text-gold mr-2"></i>Bovenaan en opvallend: gouden kader, VIP-rij, stories en dagelijkse gratis bump</li><li><i class="fa fa-cart-shopping text-gold mr-2"></i>Koop je per keer met credits, geen abonnement</li></ul>
+   <a href="credits.html" class="adbtn shine py-2 mt-4 text-[12px]">VIP kopen</a></div>
+ </div>
+ <p class="text-[13px] text-ink-muted mt-3">Agencies en clubs hebben aparte pakketten. <a href="#bedrijf" class="text-pd">Bekijk bedrijfspakketten</a>.</p>
+ </section>
 <!-- /PDX-MODEL -->
 '''
 BEDRIJF='''<!-- PDX-BEDRIJF -->
@@ -51,7 +55,7 @@ BEDRIJF='''<!-- PDX-BEDRIJF -->
 <!-- /PDX-BEDRIJF -->'''
 
 C=os.path.join(R,'credits.html')
-CARDS='<!-- PDX-CR-MODEL --><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-layer-group"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 150</span></div><div class="font-semibold text-[#212529] mt-3">10× omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Bundel van tien bumps, zelf in te zetten wanneer je wilt.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 15 (25% voordeel)</div></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-rotate"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 15 / dag</span></div><div class="font-semibold text-[#212529] mt-3">Automatisch omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Elke dag op jouw tijdstip bovenaan. Stopt vanzelf als je saldo op is.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 1,50 per dag</div></div><!-- /PDX-CR-MODEL -->'
+CARDS='<!-- PDX-CR-MODEL --><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-layer-group"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 150</span></div><div class="font-semibold text-[#212529] mt-3">10× omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Bundel van tien bumps, zelf in te zetten wanneer je wilt.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 15 (25% voordeel)</div></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-rotate"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 15 / dag</span></div><div class="font-semibold text-[#212529] mt-3">Automatisch omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Elke dag op jouw tijdstip bovenaan, van je prepaid saldo. Stopt als je saldo op is of als je het uitzet.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 1,50 per dag</div></div><!-- /PDX-CR-MODEL -->'
 def credits():
     s=open(C,encoding='utf-8').read()
     s=re.sub(r'<!-- PDX-CR-MODEL -->.*?<!-- /PDX-CR-MODEL -->','',s,flags=re.S)

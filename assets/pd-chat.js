@@ -502,7 +502,7 @@ function aiAnswer(q){
 
   if(/\bvip\b/.test(t) || (ctx.topic==='vip' && /hoe lang|wat krijg|badge|gouden/.test(t))){
     return ans(
-      'VIP ads kost 300 credits, dat is € 30, voor 7 dagen. Je staat dan bovenaan en opvallend, met een gouden kader, een VIP-badge, een plek in de VIP-rij en in de stories op de homepage, en elke dag een gratis bump.',
+      'Een VIP-plaatsing koop je eenmalig voor 300 credits, dat is € 30. Je krijgt dan 7 dagen bovenaan en opvallend: een gouden kader, een VIP-badge, een plek in de VIP-rij en in de stories op de homepage, en elke dag een gratis bump. Het is geen abonnement.',
       [{href:'adverteren.html#vip',label:'Bekijk VIP ads'},{href:'credits.html',label:'Credits kopen',ghost:1}],
       defChips(role), 'vip');
   }
@@ -542,7 +542,7 @@ function aiAnswer(q){
 
   if(/prijs|tarief|kosten|wat kost|hoe duur/.test(t)){
     return ans(
-      'Een advertentie plaatsen is gratis. Je betaalt alleen voor extra zichtbaarheid, zoals omhoog plaatsen (20 credits, of € 2 via bellen of sms in Nederland) en VIP ads (300 credits, € 30 voor 7 dagen).',
+      'Een advertentie plaatsen is gratis. Extra zichtbaarheid is prepaid: je koopt credits vooraf (10 credits = € 1) en betaalt per keer, bijvoorbeeld omhoog plaatsen (20 credits, of € 2 via bellen of sms in Nederland) of een VIP-plaatsing (eenmalig 300 credits, € 30, 7 dagen zichtbaar).',
       [{href:'adverteren.html',label:'Bekijk de prijzen'},{href:'credits.html',label:'Credits kopen',ghost:1}],
       defChips(role), 'prijzen');
   }
