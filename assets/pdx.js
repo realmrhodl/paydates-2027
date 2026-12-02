@@ -117,7 +117,7 @@ function seed(){
 
 /* migratie: velden die de live Paydates-admin/-account ook heeft (zonder reset van bestaande demo-data) */
 function migrate(d){
-  if(d.m>=9)return false;
+  if(d.m>=10)return false;
   if(!(d.m>=5)){
   const r=d.pay.rates; if(r.bump===8)r.bump=20; if(r.adPrice==null)r.adPrice=0; if(r.bump10==null)r.bump10=150; if(r.autoBumpDay==null)r.autoBumpDay=15;
   /* V2-verdienmodel (concept): laagdrempelig instappen via 1× bellen/SMS, schalen via bundels, groot geld bij bedrijven */
@@ -160,7 +160,7 @@ function migrate(d){
     (d.support||[]).forEach(t=>{if(t.text)t.text=t.text.replace(' (demo-ticket).','.');});
     d.m=8;
   }
-  /* m9: TOP-plaatsing en VIP samengevoegd tot VIP ads (bestaande VIP-prijs: 300 cr / 7 dagen) */
+  /* m9: TOP-plaatsing en VIP samengevoegd tot VIP-plaatsing (eenmalig 300 cr, 7 dagen zichtbaar) */
   if(!(d.m>=9)){
     (d.ads||[]).forEach(a=>{
       if(a.top && !a.vip){
@@ -171,14 +171,21 @@ function migrate(d){
     });
     if(d.pay && d.pay.model && Array.isArray(d.pay.model.rows)){
       d.pay.model.rows=d.pay.model.rows.filter(r=>r[0]!=='top');
-      d.pay.model.rows.forEach(r=>{ if(r[0]==='vip') r[1]='VIP ads 7 dagen (€30)'; });
+      d.pay.model.rows.forEach(r=>{ if(r[0]==='vip') r[1]='VIP-plaatsing 7 dagen (300 cr = €30)'; });
     }
     if(d.pay && d.pay.agencyPlans){
       d.pay.agencyPlans.forEach(pl=>{
         if(Array.isArray(pl.features)) pl.features=pl.features.map(f=>String(f).replace('1 TOP-plek per dag','1 VIP ad'));
       });
     }
-    d.m=9; return true;
+    d.m=9;
+  }
+  /* m10: prepaid-formulering voor bestaande localStorage (geen abonnement) */
+  if(!(d.m>=10)){
+    if(d.pay && d.pay.model && Array.isArray(d.pay.model.rows)){
+      d.pay.model.rows.forEach(r=>{ if(r[0]==='vip') r[1]='VIP-plaatsing 7 dagen (300 cr = €30)'; });
+    }
+    d.m=10; return true;
   }
   return false;
 }

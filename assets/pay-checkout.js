@@ -55,8 +55,11 @@ async function start(id,o){
   try{
     const r=await fetch(P.CHECKOUT_URL,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':await token()},body:JSON.stringify({product:id})});
     const txt=await r.text();let j;
-    try{j=JSON.parse(txt)}catch(_){console.error('Server response:',txt);throw new Error(r.status===404?'Betalen is tijdelijk niet beschikbaar (checkout niet gevonden). Probeer het later opnieuw.':'Er ging iets mis bij het starten van de betaling (HTTP '+r.status+'). Probeer het later opnieuw.');}
-    if(!r.ok||!j.url)throw new Error(j.error||j.message||(r.status===501?'Online betalen is nog niet geactiveerd. Probeer het later opnieuw.':r.status===403||r.status===419?'Je sessie is verlopen. Ververs de pagina en probeer opnieuw.':'Betaling kon niet worden gestart. Probeer het later opnieuw.'));
+    try{j=JSON.parse(txt)}catch(_){console.error('Server response:',txt);
+      throw new Error((r.status===404||r.status===501||/<\?php/.test(txt))
+        ?'Online betalen is nog niet gekoppeld. Probeer het later opnieuw.'
+        :'Er ging iets mis bij het starten van de betaling. Probeer het later opnieuw.');}
+    if(!r.ok||!j.url)throw new Error(j.error||j.message||(r.status===501?'Online betalen is nog niet gekoppeld. Probeer het later opnieuw.':r.status===403||r.status===419?'Je sessie is verlopen. Ververs de pagina en probeer opnieuw.':'Betaling kon niet worden gestart. Probeer het later opnieuw.'));
     location.assign(j.url);
   }catch(err){
     if(err instanceof TypeError)err=new Error('Geen verbinding met de betaalserver. Controleer je internet en probeer opnieuw.');

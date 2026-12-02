@@ -1,4 +1,5 @@
 import json
+import os
 from layout import *
 built=[]
 NOTE=''
@@ -93,7 +94,7 @@ USE=[('fa-circle-arrow-up','Advertentie omhoog (bump)','20','Direct terug bovena
 use=''.join(f'<div class="flex items-start gap-3 py-3 border-b border-line last:border-0"><span class="w-9 h-9 shrink-0 rounded-full bg-[#7351c017] text-pd flex items-center justify-center"><i class="fa {i}"></i></span><div class="flex-1 min-w-0"><div class="font-semibold text-[#212529]">{t}</div><div class="text-[12px] text-ink-muted">{d}</div></div><div class="font-bold text-pd whitespace-nowrap"><i class="fa fa-coins text-gold text-[11px]"></i> {c}</div></div>' for i,t,c,d in USE)
 body=f'''<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5">
  {crumbs([('Credits',None)])}
- <div class="hero-bg rounded-lg text-white p-6 sm:p-8 mt-3"><div class="text-[11px] font-bold uppercase tracking-wider text-gold"><i class="fa fa-coins mr-1"></i>Credits</div><h1 class="text-[24px] sm:text-[28px] font-bold leading-tight mt-1">Meer zichtbaarheid, meer klanten</h1><p class="text-white/85 mt-2 max-w-2xl">Met credits zet je je advertentie bovenaan, kies je voor TOP of VIP en krijg je toegang tot de drukke chatrooms. Credits verlopen niet.</p></div>
+ <div class="hero-bg rounded-lg text-white p-6 sm:p-8 mt-3"><div class="text-[11px] font-bold uppercase tracking-wider text-gold"><i class="fa fa-coins mr-1"></i>Credits</div><h1 class="text-[24px] sm:text-[28px] font-bold leading-tight mt-1">Meer zichtbaarheid, meer klanten</h1><p class="text-white/85 mt-2 max-w-2xl">Met credits koop je vooraf extra zichtbaarheid: je advertentie omhoog zetten of een VIP-plaatsing (eenmalig, 7 dagen). Credits verlopen niet.</p></div>
  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">{cards}</div>
  <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-[12px] text-ink-muted"><span class="font-semibold text-ink">Betalen met:</span><span><i class="fa fa-building-columns mr-1 text-pd"></i>iDEAL</span><span><i class="fa fa-credit-card mr-1 text-pd"></i>Bancontact</span><span><i class="fa-brands fa-cc-visa mr-1 text-pd"></i>Creditcard</span><span><i class="fa-brands fa-bitcoin mr-1 text-pd"></i>Crypto</span><span><i class="fa fa-user-secret mr-1 text-pd"></i>Op je afschrift: “Forest Road B.V.”</span></div>
  <div class="grid lg:grid-cols-2 gap-4 mt-6">
@@ -107,7 +108,10 @@ body=f'''<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5">
   </div></section>
  </div>
 </div>'''
-built.append(page('credits.html','Credits kopen – boost, TOP & VIP | Paydates.nl','Koop credits op Paydates.nl om je advertentie te boosten, TOP of VIP te worden en toegang te krijgen tot de drukke chatrooms.',body,'credits'))
+_credits_path='../credits.html'
+# credits.html is the redesigned prepaid packs page (cr-pack); don't overwrite it.
+if not (os.path.exists(_credits_path) and 'cr-pack' in open(_credits_path,encoding='utf-8').read()):
+    built.append(page('credits.html','Credits kopen – prepaid omhoog en VIP | Paydates.nl','Koop credits vooraf op Paydates.nl. Zet je advertentie omhoog of koop een VIP-plaatsing per keer. Credits verlopen niet.',body,'credits'))
 
 # adverteren
 body=f'''<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5" id="top">

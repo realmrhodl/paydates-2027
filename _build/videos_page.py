@@ -104,7 +104,7 @@ def build_videos():
    <div id="vads" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3"></div></section>
 
   <section class="adc adc-gold mt-6 p-5 sm:p-6 flex-col sm:flex-row sm:items-center gap-4">
-   <div class="flex-1"><div class="text-[11px] font-bold tracking-[.2em] text-gold">VOOR ADVERTEERDERS</div><div class="text-[20px] font-bold leading-tight mt-1">Laat je video's bekijken door duizenden bezoekers</div><p class="text-[13px] text-white/80 mt-1">Advertenties met video vallen meer op in de overzichten. Combineer met TOP of VIP voor maximale zichtbaarheid.</p></div>
+   <div class="flex-1"><div class="text-[11px] font-bold tracking-[.2em] text-gold">VOOR ADVERTEERDERS</div><div class="text-[20px] font-bold leading-tight mt-1">Laat je video's zien bij je advertentie</div><p class="text-[13px] text-white/80 mt-1">Advertenties met video vallen meer op in de overzichten. Zet je advertentie omhoog of koop een VIP-plaatsing voor extra zichtbaarheid.</p></div>
    <div class="flex gap-2 shrink-0"><a href="register.html?type=sekswerker" class="adbtn shine px-4 py-2.5 text-[13px]">Gratis adverteren</a><a href="credits.html" class="adbtn bg-white/10 border border-white/30 px-4 py-2.5 text-[13px]">Credits</a></div>
   </section>
 

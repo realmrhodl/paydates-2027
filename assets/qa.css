@@ -111,7 +111,7 @@ nav[aria-label="Hoofdmenu"] > .pd-more{
 
 @media(max-width:1023px){
   body{padding-bottom:calc(var(--pd-chat-clear,134px) + env(safe-area-inset-bottom,0px))}
-  .toast{bottom:calc(var(--pd-chat-clear,134px) + env(safe-area-inset-bottom,0px))}
+  .toast,.pdx-toast{bottom:calc(var(--pd-chat-clear,134px) + env(safe-area-inset-bottom,0px))}
 }
 @media(min-width:1024px){
   body{padding-bottom:var(--pd-chat-clear,88px)}
