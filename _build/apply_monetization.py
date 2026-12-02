@@ -90,5 +90,7 @@ def run():
     if '<!-- PDX-BEDRIJF -->' in s: s=re.sub(r'<!-- PDX-BEDRIJF -->.*?<!-- /PDX-BEDRIJF -->',lambda m:BEDRIJF,s,flags=re.S)
     else: s=re.sub(r'  <section class="block p-5" id="bedrijf">.*?</section>',lambda m:BEDRIJF,s,count=1,flags=re.S)
     s=s.replace('<li><i class="fa fa-check text-pd mr-2"></i>Omhoog plaatsen voor 20 credits (€ 2), of direct via sms/bellen</li>','<li><i class="fa fa-check text-pd mr-2"></i>1× omhoog via bellen of sms voor € 2, of 20 credits</li>')
+    # Banners + feest zijn 2 kaarten; bedrijf staat eronder full-width (niet als 3e kolom).
+    s=s.replace('class="grid md:grid-cols-2 xl:grid-cols-3 gap-3 mt-8"','class="grid md:grid-cols-2 gap-3 mt-8"')
     open(P,'w',encoding='utf-8').write(s)
 if __name__=='__main__': run(); print('adverteren.html: verdienmodel')
