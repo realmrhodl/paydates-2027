@@ -114,39 +114,111 @@ if not (os.path.exists(_credits_path) and 'cr-pack' in open(_credits_path,encodi
     built.append(page('credits.html','Credits kopen – prepaid omhoog en VIP | Paydates.nl','Koop credits vooraf op Paydates.nl. Zet je advertentie omhoog of koop een VIP-plaatsing per keer. Credits verlopen niet.',body,'credits'))
 
 # adverteren
-body=f'''<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5" id="top">
+body=f'''<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5 adv-page" id="top">
  {crumbs([('Adverteren',None)])}
- <div class="hero-bg rounded-lg text-white p-6 sm:p-10 mt-3 grid md:grid-cols-2 gap-6 items-center">
-  <div><div class="text-[11px] font-bold uppercase tracking-wider text-gold">Adverteren op Paydates.nl</div><h1 class="text-[26px] sm:text-[32px] font-bold leading-tight mt-1">Bereik dagelijks duizenden klanten in heel Nederland</h1><p class="text-white/85 mt-3">Plaats gratis je advertentie in 2 minuten. Wil je meer opvallen? Boost met credits of kies een VIP ad.</p>
-  <div class="flex flex-wrap gap-2 mt-5"><a href="register.html?type=sekswerker" class="btn bg-white text-pd hover:bg-pd-lighter"><i class="fa fa-plus"></i> Gratis advertentie plaatsen</a><a href="#vip" class="btn shine">Bekijk VIP</a></div></div>
-  <div class="grid grid-cols-3 gap-2 text-center">{''.join(f'<div class="rounded-lg bg-white/10 p-3"><div class="text-[22px] font-bold">{a}</div><div class="text-[11px] text-white/80">{b}</div></div>' for a,b in [('Gratis','basisadvertentie'),('2 min','online'),('21+','adverteerders')])}</div>
- </div>
- <h2 class="text-[18px] font-bold text-[#212529] mt-8 mb-3">Zo werkt het</h2>
- <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">{''.join(f'<div class="block p-4"><span class="w-8 h-8 rounded-full bg-pd text-white font-bold flex items-center justify-center">{i}</span><div class="font-semibold text-[#212529] mt-3">{t}</div><p class="text-[12px] text-ink-muted mt-1">{d}</p></div>' for i,(t,d) in enumerate([('Account aanmaken','Registreer gratis als sekswerker of bedrijf.'),('Verifiëren','Bevestig je leeftijd en identiteit. Je krijgt het paarse vinkje.'),('Advertentie maken','Foto\'s, tarieven, mogelijkheden en beschikbaarheid.'),('Boosten','Kies omhoog plaatsen of een VIP ad met credits voor meer bereik.')],1))}</div>
- <section id="vip" class="mt-8">
- <h2 class="text-[18px] font-bold text-[#212529] mb-3">Kies je zichtbaarheid</h2>
- <div class="grid md:grid-cols-2 gap-3">
-  <div class="block p-5 flex flex-col"><div class="font-bold text-[16px] text-[#212529]">Basis</div><div class="text-[24px] font-bold text-pd mt-1">Gratis</div><ul class="text-[13px] space-y-2 mt-4"><li><i class="fa fa-check text-pd mr-2"></i>Advertentie met foto's &amp; video</li><li><i class="fa fa-check text-pd mr-2"></i>Vindbaar op stad en categorie</li><li><i class="fa fa-check text-pd mr-2"></i>1× omhoog via bellen of sms voor € 2, of 20 credits</li></ul><a href="register.html?type=sekswerker" class="btn btn-ghost mt-auto pt-2.5 !mt-6">Start gratis</a></div>
-  <div class="adc adc-gold p-5 flex-col" id="top-plaatsing"><div class="font-bold text-[16px] flex items-center gap-2"><span class="text-[10px] font-bold bg-gold text-[#212529] px-2 py-0.5 rounded">VIP</span>VIP ads</div><div class="text-[24px] font-bold text-gold mt-1"><i class="fa fa-coins text-[18px]"></i> 300 credits</div><div class="text-[13px] text-white/80 font-semibold">eenmalig · 7 dagen zichtbaar · ≈ € 30</div><ul class="text-[13px] space-y-2 mt-4 text-white/90"><li><i class="fa fa-check text-gold mr-2"></i>Bovenaan en opvallend</li><li><i class="fa fa-check text-gold mr-2"></i>Gouden kader en VIP-badge</li><li><i class="fa fa-check text-gold mr-2"></i>Plek in de VIP-rij op de homepage</li><li><i class="fa fa-check text-gold mr-2"></i>In de stories op de homepage</li><li><i class="fa fa-check text-gold mr-2"></i>Dagelijkse gratis bump</li></ul><a href="credits.html" class="adbtn shine py-2.5 mt-6">VIP kopen</a></div>
- </div>
+ <header class="adv-hero">
+  <div class="kicker">Adverteren</div>
+  <h1>Plaats je advertentie op Paydates.nl</h1>
+  <p class="lead">Plaatsen is gratis. Extra zichtbaarheid koop je prepaid, per keer.</p>
+  <div class="btns"><a href="register.html?type=sekswerker" class="btn btn-pd">Advertentie plaatsen</a><a href="credits.html" class="btn btn-ghost">Credits kopen</a></div>
+ </header>
+ <ol class="adv-steps">
+  <li><strong>Account aanmaken</strong><span>Maak een gratis account als sekswerker of bedrijf.</span></li>
+  <li><strong>Verifiëren</strong><span>Bevestig je leeftijd en identiteit. Adverteerders zijn 21 jaar of ouder.</span></li>
+  <li><strong>Advertentie plaatsen</strong><span>Voeg foto’s, tarieven en je beschikbaarheid toe.</span></li>
+ </ol>
+<!-- PDX-MODEL -->
+ <section class="adv-sec" id="prijzen"><h2>Prijzen</h2>
+  <p class="lead">10 credits = € 1. Credits verlopen niet. Geen abonnement.</p>
+  <table class="adv-price"><thead><tr><th>Wat</th><th>Prijs</th></tr></thead><tbody>
+   <tr><td>Plaatsen</td><td>Gratis</td></tr>
+   <tr><td>1× omhoog<span class="muted">In Nederland ook via bellen of sms, zonder saldo</span></td><td>20 credits · € 2</td></tr>
+   <tr><td>Bundel 10× omhoog<span class="muted">Inzetten wanneer je wilt</span></td><td>150 credits · € 15</td></tr>
+   <tr><td>Automatisch omhoog<span class="muted">Van je saldo; stopt als het saldo op is of als je het uitzet</span></td><td>15 credits / dag · € 1,50</td></tr>
+   <tr id="vip"><td id="top-plaatsing">VIP-plaatsing<span class="muted">Eenmalig, 7 dagen: gouden kader, VIP-rij, stories en dagelijkse gratis bump</span></td><td>300 credits · € 30</td></tr>
+   <tr><td>Creditbundels<span class="muted">Bonus bij grotere bundels</span></td><td>vanaf € 50</td></tr>
+  </tbody></table>
+  <p class="more"><a href="credits.html" class="text-pd font-semibold">Credits kopen</a> · <a href="#bedrijf" class="text-pd">Bedrijfspakketten</a></p>
  </section>
- <div class="grid md:grid-cols-2 gap-3 mt-8">
-  <section class="block p-5 flex flex-col" id="banners"><h2 class="text-[16px] font-bold text-[#212529]"><i class="fa fa-rectangle-ad text-pd mr-1"></i>Banners &amp; partners</h2><p class="text-[13px] text-ink-muted mt-1">Adverteer als merk, webshop, cam- of datingplatform op vaste posities.</p>
-   <table class="w-full text-[13px] mt-3"><thead><tr class="text-left text-ink-muted text-[12px]"><th class="py-1.5">Positie</th><th>Formaat</th><th class="text-right">Per week</th></tr></thead><tbody class="divide-y divide-line">
-   <tr><td class="py-2">Leaderboard (alle pagina's)</td><td>970×90 / 320×100</td><td class="text-right font-semibold">€ 149</td></tr><tr><td class="py-2">Sidebar sticky</td><td>200×520</td><td class="text-right font-semibold">€ 99</td></tr><tr><td class="py-2">Native in de grid</td><td>kaartformaat</td><td class="text-right font-semibold">€ 79</td></tr><tr><td class="py-2">Stadspagina (exclusief)</td><td>per stad</td><td class="text-right font-semibold">€ 49</td></tr>
-   </tbody></table>
-   <p class="text-[11px] text-ink-muted mt-2">Prijzen excl. 21% btw. Direct online te boeken, je banner staat live na controle.</p>
-   <a href="banners.html" class="btn btn-pd mt-auto pt-2.5 !mt-6 !py-2 !text-[13px]"><i class="fa fa-cart-shopping"></i> Bannerplek boeken</a></section>
-  <section class="block p-5 flex flex-col" id="feest"><h2 class="text-[16px] font-bold text-[#212529]"><i class="fa fa-champagne-glasses text-pd mr-1"></i>Gangbang of seksfeest promoten</h2><p class="text-[13px] text-ink-muted mt-1">Organiseer je een gangbang, bukkake, swingers- of kinkfeest? Zet het op <a href="gangbangs.html" class="text-pd">Gangbangs &amp; feesten</a> met datum, stad, plekken en entreeprijs.</p>
-   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-check text-pd mr-2"></i>Feestpagina met direct contact (WhatsApp, telefoon, website)</li><li><i class="fa fa-check text-pd mr-2"></i>Filterbaar op stad en datum</li><li><i class="fa fa-check text-pd mr-2"></i>Uitlichten bovenaan met een gouden kader via credits</li></ul>
-   <a href="register.html?type=feest" class="btn btn-pd mt-auto pt-2.5 !mt-6 !py-2 !text-[13px]"><i class="fa fa-plus"></i> Feest plaatsen</a></section>
- </div>
-  <section class="block p-5" id="bedrijf"><h2 class="text-[16px] font-bold text-[#212529]"><i class="fa fa-building text-pd mr-1"></i>Voor agencies, clubs &amp; salons</h2><p class="text-[13px] text-ink-muted mt-1">Eén bedrijfsaccount voor al je profielen, met eigen agency-pagina en gedeelde credits.</p>
-   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-check text-pd mr-2"></i>Onbeperkt profielen beheren</li><li><i class="fa fa-check text-pd mr-2"></i>Vermelding op de <a href="agency.html" class="text-pd">Agency</a>-pagina</li><li><i class="fa fa-check text-pd mr-2"></i>Volumekorting op credits</li><li><i class="fa fa-check text-pd mr-2"></i>Controle op KvK &amp; vergunning</li></ul>
-   <a href="register.html?type=bedrijf" class="btn btn-pd mt-4 !py-2 !text-[13px]">Bedrijfsaccount aanmaken</a></section>
- <section class="block p-5 mt-3 text-[13px] text-ink-muted"><b class="text-[#212529]">Voorwaarden in het kort:</b> adverteerders zijn minimaal 21 jaar, werken zelfstandig en vrijwillig, en plaatsen alleen eigen, recente foto's. Advertenties worden gecontroleerd voordat ze online komen. Zie de <a href="algemene-voorwaarden.html" class="text-pd">algemene voorwaarden</a> en <a href="verificatie.html" class="text-pd">verificatie</a>.</section>
+<!-- /PDX-MODEL -->
+ <section class="adv-sec" id="betalen"><h2>Betalen</h2>
+  <p class="lead">Je betaalt met iDEAL / Wero, Bancontact, creditcard of Bitcoin. In Nederland kun je 1× omhoog ook betalen via bellen of sms voor € 2. Op je afschrift staat Forest Road B.V.</p>
+ </section>
+ <div class="adv-more">
+  <details class="faq" id="banners"><summary>Banners en partners</summary>
+   <div class="faq-body">
+    <p>Vaste posities per week, excl. 21% btw: leaderboard € 149, sidebar sticky € 99, native in de grid € 79, exclusief op een stadspagina € 49. Je banner staat live na controle.</p>
+    <p><a href="banners.html" class="text-pd font-semibold">Bannerplek boeken</a></p>
+   </div>
+  </details>
+  <details class="faq" id="feest"><summary>Gangbang of seksfeest promoten</summary>
+   <div class="faq-body">
+    <p>Organiseer je een gangbang, bukkake, swingers- of kinkfeest? Zet het op <a href="gangbangs.html" class="text-pd">Gangbangs &amp; feesten</a> met datum, stad, plekken en entreeprijs. Bezoekers zien contact via WhatsApp, telefoon of website, kunnen filteren op stad en datum, en je kunt het feest bovenaan uitlichten met een gouden kader via credits.</p>
+    <p><a href="register.html?type=feest" class="text-pd font-semibold">Feest plaatsen</a></p>
+   </div>
+  </details>
+<!-- PDX-BEDRIJF -->
+  <details class="faq" id="bedrijf"><summary>Agencies, clubs en bedrijven</summary>
+   <div class="faq-body">
+    <span id="bedrijf-clubs" class="sr-only">Clubs</span>
+    <p>Eén bedrijfsaccount voor al je profielen of je locatie, met één factuur per maand. We controleren KvK en vergunning.</p>
+    <div class="gseg gseg-2 pd-pkg-seg adv-seg" role="tablist" aria-label="Soort pakket">
+     <button type="button" role="tab" class="on" id="pdPkgAgencyBtn" aria-controls="pdPkgAgency" aria-selected="true" data-pkg="agency">Agency</button>
+     <button type="button" role="tab" id="pdPkgClubsBtn" aria-controls="pdPkgClubs" aria-selected="false" data-pkg="clubs">Clubs</button>
+    </div>
+    <div id="pdPkgAgency" role="tabpanel" data-pkg-panel="agency" aria-labelledby="pdPkgAgencyBtn">
+     <table class="adv-pkg"><tbody>
+      <tr><td>Agency S<span class="muted">tot 10 profielen, bedrijfslabel</span></td><td>€ 99 / mnd</td></tr>
+      <tr><td>Agency M<span class="muted">tot 30 profielen, 30× omhoog incl.</span></td><td>€ 249 / mnd</td></tr>
+      <tr><td>Agency L<span class="muted">onbeperkt, 1 VIP ad per dag incl.</span></td><td>€ 499 / mnd</td></tr>
+     </tbody></table>
+     <p><a href="register.html?type=bedrijf" class="text-pd font-semibold">Agency aanmelden</a> · <a href="agency.html" class="text-pd">Naar agencies</a></p>
+    </div>
+    <div id="pdPkgClubs" role="tabpanel" data-pkg-panel="clubs" aria-labelledby="pdPkgClubsBtn" hidden>
+     <table class="adv-pkg"><tbody>
+      <tr><td>Club Basic<span class="muted">clubprofiel, adres en openingstijden</span></td><td>gratis</td></tr>
+      <tr><td>Club Premium<span class="muted">foto’s, statistieken, hoger in je provincie</span></td><td>€ 49 / mnd</td></tr>
+      <tr><td>Club Spotlight<span class="muted">bovenaan de seksclubs-pagina en je provincie</span></td><td>€ 99 / mnd</td></tr>
+     </tbody></table>
+     <p><a href="register.html?type=bedrijf" class="text-pd font-semibold">Club aanmelden</a> · <a href="seksclubs.html" class="text-pd">Naar seksclubs</a></p>
+    </div>
+    <p>Prijzen excl. 21% btw.</p>
+   </div>
+  </details>
+  <script>
+  (function(){{
+    var root=document.getElementById('bedrijf');
+    function show(k){{
+      if(!root) return;
+      root.querySelectorAll('[data-pkg]').forEach(function(b){{var on=b.getAttribute('data-pkg')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');}});
+      root.querySelectorAll('[data-pkg-panel]').forEach(function(p){{p.hidden=p.getAttribute('data-pkg-panel')!==k;}});
+    }}
+    if(root){{root.querySelectorAll('[data-pkg]').forEach(function(b){{b.addEventListener('click',function(){{show(b.getAttribute('data-pkg'));}});}});}}
+    function openHash(){{
+      var h=(location.hash||'').replace('#','');
+      if(!h) return;
+      var el=document.getElementById(h);
+      if(!el) return;
+      var d=el.closest('details');
+      if(el.tagName==='DETAILS') d=el;
+      if(d) d.open=true;
+      var target=el;
+      if(h==='bedrijf-clubs' || h==='bedrijf'){{
+        if(h==='bedrijf-clubs') show('clubs');
+        else show('agency');
+        if(root) target=root;
+      }}
+      requestAnimationFrame(function(){{ target.scrollIntoView({{block:'start'}}); }});
+    }}
+    openHash();
+    window.addEventListener('hashchange',openHash);
+    window.addEventListener('load',function(){{ openHash(); setTimeout(openHash,120); }});
+  }})();
+  </script>
+<!-- /PDX-BEDRIJF --> </div>
+ <p class="adv-note"><b class="text-[#212529]">Voorwaarden in het kort:</b> adverteerders zijn minimaal 21 jaar, werken zelfstandig en vrijwillig, en plaatsen alleen eigen, recente foto’s. Advertenties worden gecontroleerd voordat ze online komen. Zie de <a href="algemene-voorwaarden.html" class="text-pd">algemene voorwaarden</a> en <a href="verificatie.html" class="text-pd">verificatie</a>.</p>
 </div>'''
-built.append(page('adverteren.html','Adverteren op Paydates.nl – gratis advertentie en VIP ads','Plaats gratis je erotische advertentie op Paydates.nl en val extra op met VIP ads. Ook voor agencies, clubs en bannerpartners.',body,'adverteren'))
+built.append(page('adverteren.html','Adverteren op Paydates.nl – gratis plaatsen, prepaid zichtbaarheid','Plaats gratis je advertentie op Paydates.nl. Extra zichtbaarheid is prepaid: omhoog plaatsen of een VIP-plaatsing, per keer, zonder abonnement.',body,'adverteren'))
 
 # verificatie
 body=f'''<div class="max-w-[1000px] mx-auto px-3 lg:px-6 py-5">

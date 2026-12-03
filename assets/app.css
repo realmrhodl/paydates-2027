@@ -593,7 +593,7 @@ details.pd-foot-acc[open] summary .pd-foot-acc-closed{display:none}
 /* In-page anchors: clear the sticky header (h-14 = 56px) */
 h1[id], h2[id], h3[id], section[id],
 #vip, #top-plaatsing, #prijzen, #betalen, #banners, #feest, #bedrijf{
-  scroll-margin-top:80px;
+  scroll-margin-top:120px;
 }
 
 /* Type filters: compact wrapping chips (no enclosing box) */
@@ -626,7 +626,7 @@ h1[id], h2[id], h3[id], section[id],
 .pd-pkg-card .btn{width:100%;justify-content:center;min-height:44px;margin-top:auto}
 .pd-pkg-more{display:block;text-align:center;margin-top:8px;font-size:12.5px;font-weight:600;color:#7351c0}
 .pd-pkg-more:hover{color:#5b3ba3}
-#bedrijf-clubs{scroll-margin-top:80px}
+#bedrijf-clubs{scroll-margin-top:120px}
 
 /* ===== Button spacing (sitewide) ===== */
 .btn,a.btn,button.btn{
@@ -774,3 +774,49 @@ form[data-pd-form] label.flex.items-start input[type=checkbox]{
 
 /* Muted UI text: 4.88:1 on white */
 .text-ink-soft{color:#5d738d}
+/* adverteren.html — rustige, smalle layout */
+#top.adv-page{max-width:42rem;padding-bottom:3.5rem}
+@media(min-width:640px){#top.adv-page{padding-top:2.25rem;padding-bottom:4.5rem}}
+.adv-page #prijzen,.adv-page #vip,.adv-page #betalen,.adv-page #bedrijf,.adv-page #banners,.adv-page #feest,.adv-page #top-plaatsing,.adv-page #bedrijf-clubs{scroll-margin-top:120px}
+.adv-hero{margin-top:1.25rem}
+.adv-hero .kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7351c0}
+.adv-hero h1{font-size:1.75rem;font-weight:700;letter-spacing:-.025em;line-height:1.2;color:#212529;margin:.4rem 0 0}
+@media(min-width:640px){.adv-hero h1{font-size:2.125rem}}
+.adv-hero .lead{margin:.75rem 0 0;font-size:1.05rem;line-height:1.55;color:#5d738d;max-width:34rem}
+.adv-hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.5rem}
+.adv-hero .btns .btn{min-height:44px;padding:.7rem 1.25rem}
+.adv-steps{list-style:none;padding:0;margin:2.75rem 0 0;display:grid;gap:1.35rem;counter-reset:advstep}
+@media(min-width:720px){.adv-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}}
+.adv-steps li{counter-increment:advstep}
+.adv-steps li:before{content:counter(advstep);display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#7351c0;margin-bottom:.4rem}
+.adv-steps strong{display:block;font-size:15px;color:#212529;margin-bottom:.2rem;font-weight:650}
+.adv-steps span{display:block;font-size:13px;line-height:1.5;color:#5d738d}
+.adv-sec{margin-top:3rem}
+.adv-sec h2{font-size:1.15rem;font-weight:700;color:#212529;margin:0 0 .4rem}
+.adv-sec>.lead{font-size:14px;color:#5d738d;margin:0 0 1.1rem;line-height:1.55}
+.adv-price{width:100%;border-collapse:collapse;font-size:14px}
+.adv-price th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5d738d;padding:0 0 .55rem;border-bottom:1px solid #dfe4f1}
+.adv-price th:last-child,.adv-price td:last-child{text-align:right;padding-left:1rem}
+.adv-price td{padding:1rem 0;border-bottom:1px solid #eef1f7;vertical-align:top;color:#212529}
+.adv-price td:last-child{font-weight:600;white-space:nowrap}
+.adv-price .muted{display:block;font-weight:400;font-size:13px;color:#5d738d;margin-top:.2rem;line-height:1.45;white-space:normal}
+.adv-price tr:last-child td{border-bottom:0}
+.adv-sec .more{margin-top:1rem;font-size:14px}
+.adv-more{margin-top:2.75rem;border-top:1px solid #dfe4f1}
+.adv-more details.faq summary{font-size:15px;min-height:44px;align-items:center}
+.adv-more .faq-body{padding:0 0 1.15rem;font-size:13px;line-height:1.6;color:#5d738d}
+.adv-more .faq-body p{margin:.4rem 0}
+.adv-pkg{width:100%;border-collapse:collapse;font-size:13px;margin:.35rem 0 .75rem}
+.adv-pkg td{padding:.6rem 0;border-bottom:1px solid #eef1f7;vertical-align:top;color:#212529}
+.adv-pkg td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:1rem}
+.adv-pkg .muted{display:block;font-weight:400;color:#5d738d;font-size:12.5px;white-space:normal;margin-top:.15rem}
+.adv-pkg tr:last-child td{border-bottom:0}
+.adv-note{margin-top:2.5rem;font-size:13px;line-height:1.6;color:#5d738d}
+.adv-seg{margin:12px 0 8px;max-width:240px}
+@media(max-width:480px){
+  .adv-price thead{display:none}
+  .adv-price,.adv-price tbody,.adv-price tr,.adv-price td{display:block;width:100%}
+  .adv-price td{padding:.85rem 0 .25rem;border-bottom:0}
+  .adv-price td:last-child{text-align:left;padding:0 0 .85rem;font-weight:600;white-space:normal;border-bottom:1px solid #eef1f7}
+  .adv-price tr:last-child td:last-child{border-bottom:0}
+}

@@ -6,52 +6,78 @@ import os,re
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P=os.path.join(R,'adverteren.html')
 TIERS='''<!-- PDX-MODEL -->
- <section class="mt-8" id="prijzen"><h2 class="text-[18px] font-bold text-[#212529]">Alles prepaid: credits kopen, telkens zelf omhoog</h2><p class="text-[13px] text-ink-muted mt-1">Plaatsen is gratis. Je koopt credits vooraf (10 credits = € 1) en betaalt per keer voor extra zichtbaarheid. Geen abonnement.</p>
- <div class="grid md:grid-cols-3 gap-3 mt-3">
-  <div class="block p-5 flex flex-col"><div class="text-[11px] font-bold tracking-[.16em] text-pd">CREDITS · VOORAF</div><div class="text-[22px] font-bold text-[#212529] mt-1">10 credits = € 1</div>
-   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-coins text-gold mr-2"></i><b>Creditbundels</b> vanaf € 50, met bonus bij grotere bundels</li><li><i class="fa fa-clock text-pd mr-2"></i>Credits blijven op je saldo staan tot je ze uitgeeft; ze verlopen niet</li></ul>
-   <a href="credits.html" class="btn btn-pd !py-2 !text-[13px] mt-4">Credits kopen</a></div>
-  <div class="block p-5 flex flex-col ring-2 ring-pd"><div class="text-[11px] font-bold tracking-[.16em] text-pd">TELKENS OMHOOG</div><div class="text-[22px] font-bold text-[#212529] mt-1">vanaf 20 credits</div>
-   <ul class="text-[13px] space-y-2 mt-3"><li><i class="fa fa-circle-arrow-up text-pd mr-2"></i><b>1× omhoog met credits</b> · 20 credits (€ 2)</li><li><i class="fa fa-phone text-pd mr-2"></i><b>1× omhoog via bellen of sms</b> · € 2, prepaid, geen saldo nodig (alleen NL)</li><li><i class="fa fa-layer-group text-pd mr-2"></i><b>Bundel 10× omhoog</b> · 150 credits (€ 15), inzetten wanneer jij wilt</li><li><i class="fa fa-rotate text-pd mr-2"></i><b>Elke dag automatisch omhoog</b> · 15 credits per dag (€ 1,50) van je saldo; stopt als je saldo op is of als je het uitzet</li></ul></div>
-  <div class="adc adc-gold p-5 flex flex-col"><div class="text-[11px] font-bold tracking-[.16em] text-gold">VIP-PLAATSING · EENMALIG</div><div class="text-[22px] font-bold mt-1">300 credits</div>
-   <div class="text-[13px] text-white/80 font-semibold mt-0.5">≈ € 30 · 7 dagen zichtbaar</div>
-   <ul class="text-[13px] space-y-2 mt-3 text-white/90"><li><i class="fa fa-crown text-gold mr-2"></i>Bovenaan en opvallend: gouden kader, VIP-rij, stories en dagelijkse gratis bump</li><li><i class="fa fa-cart-shopping text-gold mr-2"></i>Koop je per keer met credits, geen abonnement</li></ul>
-   <a href="credits.html" class="adbtn shine py-2 mt-4 text-[12px]">VIP kopen</a></div>
- </div>
- <p class="text-[13px] text-ink-muted mt-3">Agencies en clubs hebben aparte pakketten. <a href="#bedrijf" class="text-pd">Bekijk bedrijfspakketten</a>.</p>
+ <section class="adv-sec" id="prijzen"><h2>Prijzen</h2>
+  <p class="lead">10 credits = € 1. Credits verlopen niet. Geen abonnement.</p>
+  <table class="adv-price"><thead><tr><th>Wat</th><th>Prijs</th></tr></thead><tbody>
+   <tr><td>Plaatsen</td><td>Gratis</td></tr>
+   <tr><td>1× omhoog<span class="muted">In Nederland ook via bellen of sms, zonder saldo</span></td><td>20 credits · € 2</td></tr>
+   <tr><td>Bundel 10× omhoog<span class="muted">Inzetten wanneer je wilt</span></td><td>150 credits · € 15</td></tr>
+   <tr><td>Automatisch omhoog<span class="muted">Van je saldo; stopt als het saldo op is of als je het uitzet</span></td><td>15 credits / dag · € 1,50</td></tr>
+   <tr id="vip"><td id="top-plaatsing">VIP-plaatsing<span class="muted">Eenmalig, 7 dagen: gouden kader, VIP-rij, stories en dagelijkse gratis bump</span></td><td>300 credits · € 30</td></tr>
+   <tr><td>Creditbundels<span class="muted">Bonus bij grotere bundels</span></td><td>vanaf € 50</td></tr>
+  </tbody></table>
+  <p class="more"><a href="credits.html" class="text-pd font-semibold">Credits kopen</a> · <a href="#bedrijf" class="text-pd">Bedrijfspakketten</a></p>
  </section>
 <!-- /PDX-MODEL -->
 '''
 BEDRIJF='''<!-- PDX-BEDRIJF -->
-  <section class="block p-5 mt-3" id="bedrijf"><span id="bedrijf-clubs" class="sr-only">Clubs</span><h2 class="text-[16px] font-bold text-[#212529]"><i class="fa fa-building text-pd mr-1"></i>Voor agencies, clubs &amp; bedrijven</h2><p class="text-[13px] text-ink-muted mt-1">Eén bedrijfsaccount voor al je profielen of je locatie, met één factuur per maand. We controleren KvK &amp; vergunning.</p>
-   <div class="gseg gseg-2 pd-pkg-seg" role="tablist" aria-label="Soort pakket">
-    <button type="button" role="tab" id="pdPkgAgencyBtn" aria-controls="pdPkgAgency" aria-selected="true" data-pkg="agency">Agency</button>
-    <button type="button" role="tab" id="pdPkgClubsBtn" aria-controls="pdPkgClubs" aria-selected="false" data-pkg="clubs">Clubs</button>
+  <details class="faq" id="bedrijf"><summary>Agencies, clubs en bedrijven</summary>
+   <div class="faq-body">
+    <span id="bedrijf-clubs" class="sr-only">Clubs</span>
+    <p>Eén bedrijfsaccount voor al je profielen of je locatie, met één factuur per maand. We controleren KvK en vergunning.</p>
+    <div class="gseg gseg-2 pd-pkg-seg adv-seg" role="tablist" aria-label="Soort pakket">
+     <button type="button" role="tab" class="on" id="pdPkgAgencyBtn" aria-controls="pdPkgAgency" aria-selected="true" data-pkg="agency">Agency</button>
+     <button type="button" role="tab" id="pdPkgClubsBtn" aria-controls="pdPkgClubs" aria-selected="false" data-pkg="clubs">Clubs</button>
+    </div>
+    <div id="pdPkgAgency" role="tabpanel" data-pkg-panel="agency" aria-labelledby="pdPkgAgencyBtn">
+     <table class="adv-pkg"><tbody>
+      <tr><td>Agency S<span class="muted">tot 10 profielen, bedrijfslabel</span></td><td>€ 99 / mnd</td></tr>
+      <tr><td>Agency M<span class="muted">tot 30 profielen, 30× omhoog incl.</span></td><td>€ 249 / mnd</td></tr>
+      <tr><td>Agency L<span class="muted">onbeperkt, 1 VIP ad per dag incl.</span></td><td>€ 499 / mnd</td></tr>
+     </tbody></table>
+     <p><a href="register.html?type=bedrijf" class="text-pd font-semibold">Agency aanmelden</a> · <a href="agency.html" class="text-pd">Naar agencies</a></p>
+    </div>
+    <div id="pdPkgClubs" role="tabpanel" data-pkg-panel="clubs" aria-labelledby="pdPkgClubsBtn" hidden>
+     <table class="adv-pkg"><tbody>
+      <tr><td>Club Basic<span class="muted">clubprofiel, adres en openingstijden</span></td><td>gratis</td></tr>
+      <tr><td>Club Premium<span class="muted">foto’s, statistieken, hoger in je provincie</span></td><td>€ 49 / mnd</td></tr>
+      <tr><td>Club Spotlight<span class="muted">bovenaan de seksclubs-pagina en je provincie</span></td><td>€ 99 / mnd</td></tr>
+     </tbody></table>
+     <p><a href="register.html?type=bedrijf" class="text-pd font-semibold">Club aanmelden</a> · <a href="seksclubs.html" class="text-pd">Naar seksclubs</a></p>
+    </div>
+    <p>Prijzen excl. 21% btw.</p>
    </div>
-   <div id="pdPkgAgency" class="pd-pkg-grid" role="tabpanel" data-pkg-panel="agency" aria-labelledby="pdPkgAgencyBtn">
-    <article class="pd-pkg-card"><div class="pd-pkg-name">Agency S</div><div class="pd-pkg-price">€ 99 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>tot 10 profielen</li><li><i class="fa fa-check" aria-hidden="true"></i>bedrijfslabel</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Agency aanmelden</a><a href="agency.html" class="pd-pkg-more">Naar agencies</a></article>
-    <article class="pd-pkg-card"><div class="pd-pkg-name">Agency M</div><div class="pd-pkg-price">€ 249 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>tot 30 profielen</li><li><i class="fa fa-check" aria-hidden="true"></i>30× omhoog incl.</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Agency aanmelden</a><a href="agency.html" class="pd-pkg-more">Naar agencies</a></article>
-    <article class="pd-pkg-card"><div class="pd-pkg-name">Agency L</div><div class="pd-pkg-price">€ 499 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>onbeperkt</li><li><i class="fa fa-check" aria-hidden="true"></i>1 VIP ad per dag incl.</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Agency aanmelden</a><a href="agency.html" class="pd-pkg-more">Naar agencies</a></article>
-   </div>
-   <div id="pdPkgClubs" class="pd-pkg-grid" role="tabpanel" data-pkg-panel="clubs" aria-labelledby="pdPkgClubsBtn" hidden>
-    <article class="pd-pkg-card"><div class="pd-pkg-name">Club Basic</div><div class="pd-pkg-price">gratis</div><ul><li><i class="fa fa-check" aria-hidden="true"></i>clubprofiel</li><li><i class="fa fa-check" aria-hidden="true"></i>adres &amp; openingstijden</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Club aanmelden</a><a href="seksclubs.html" class="pd-pkg-more">Naar seksclubs</a></article>
-    <article class="pd-pkg-card"><div class="pd-pkg-name">Club Premium</div><div class="pd-pkg-price">€ 49 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>foto’s</li><li><i class="fa fa-check" aria-hidden="true"></i>statistieken</li><li><i class="fa fa-check" aria-hidden="true"></i>hoger in je provincie</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Club aanmelden</a><a href="seksclubs.html" class="pd-pkg-more">Naar seksclubs</a></article>
-    <article class="pd-pkg-card"><div class="pd-pkg-name">Club Spotlight</div><div class="pd-pkg-price">€ 99 <small>/mnd</small></div><ul><li><i class="fa fa-check" aria-hidden="true"></i>bovenaan de seksclubs-pagina</li><li><i class="fa fa-check" aria-hidden="true"></i>bovenaan je provincie</li></ul><a href="register.html?type=bedrijf" class="btn btn-pd !py-2 !text-[13px]">Club aanmelden</a><a href="seksclubs.html" class="pd-pkg-more">Naar seksclubs</a></article>
-   </div>
-   <p class="text-[11px] text-ink-muted mt-3">Prijzen excl. 21% btw. Vermelding op de <a href="agency.html" class="text-pd">Agency</a>- of <a href="seksclubs.html" class="text-pd">Seksclubs</a>-pagina.</p>
-   <script>
-   (function(){
-     var root=document.getElementById('bedrijf'); if(!root) return;
-     function show(k){
-       root.querySelectorAll('[data-pkg]').forEach(function(b){var on=b.getAttribute('data-pkg')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
-       root.querySelectorAll('[data-pkg-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pkg-panel')!==k;});
-     }
-     root.querySelectorAll('[data-pkg]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-pkg'));});});
-     if(location.hash==='#bedrijf-clubs') show('clubs');
-     else show('agency');
-   })();
-   </script>
-  </section>
+  </details>
+  <script>
+  (function(){
+    var root=document.getElementById('bedrijf');
+    function show(k){
+      if(!root) return;
+      root.querySelectorAll('[data-pkg]').forEach(function(b){var on=b.getAttribute('data-pkg')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+      root.querySelectorAll('[data-pkg-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pkg-panel')!==k;});
+    }
+    if(root){root.querySelectorAll('[data-pkg]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-pkg'));});});}
+    function openHash(){
+      var h=(location.hash||'').replace('#','');
+      if(!h) return;
+      var el=document.getElementById(h);
+      if(!el) return;
+      var d=el.closest('details');
+      if(el.tagName==='DETAILS') d=el;
+      if(d) d.open=true;
+      var target=el;
+      if(h==='bedrijf-clubs' || h==='bedrijf'){
+        if(h==='bedrijf-clubs') show('clubs');
+        else show('agency');
+        if(root) target=root;
+      }
+      requestAnimationFrame(function(){ target.scrollIntoView({block:'start'}); });
+    }
+    openHash();
+    window.addEventListener('hashchange',openHash);
+    window.addEventListener('load',function(){ openHash(); setTimeout(openHash,120); });
+  })();
+  </script>
 <!-- /PDX-BEDRIJF -->'''
 
 C=os.path.join(R,'credits.html')
@@ -83,14 +109,12 @@ def run():
     bridge()
     credits()
     s=open(P,encoding='utf-8').read()
-    s=re.sub(r'<!-- PDX-MODEL -->.*?<!-- /PDX-MODEL -->\n','',s,flags=re.S)
-    if '<section class="mt-8" id="betalen">' not in s: print('adverteren.html: #betalen niet gevonden, overgeslagen'); return
-    i=s.index('<section class="mt-8" id="betalen">'); i=s.rindex('\n',0,i)+1
+    s=re.sub(r'<!-- PDX-MODEL -->.*?<!-- /PDX-MODEL -->\n?','',s,flags=re.S)
+    m=re.search(r'<section[^>]*id="betalen"',s)
+    if not m: print('adverteren.html: #betalen niet gevonden, overgeslagen'); return
+    i=s.rindex('\n',0,m.start())+1
     s=s[:i]+TIERS+s[i:]
     if '<!-- PDX-BEDRIJF -->' in s: s=re.sub(r'<!-- PDX-BEDRIJF -->.*?<!-- /PDX-BEDRIJF -->',lambda m:BEDRIJF,s,flags=re.S)
-    else: s=re.sub(r'  <section class="block p-5" id="bedrijf">.*?</section>',lambda m:BEDRIJF,s,count=1,flags=re.S)
-    s=s.replace('<li><i class="fa fa-check text-pd mr-2"></i>Omhoog plaatsen voor 20 credits (€ 2), of direct via sms/bellen</li>','<li><i class="fa fa-check text-pd mr-2"></i>1× omhoog via bellen of sms voor € 2, of 20 credits</li>')
-    # Banners + feest zijn 2 kaarten; bedrijf staat eronder full-width (niet als 3e kolom).
-    s=s.replace('class="grid md:grid-cols-2 xl:grid-cols-3 gap-3 mt-8"','class="grid md:grid-cols-2 gap-3 mt-8"')
+    else: s=re.sub(r'<section[^>]*id="bedrijf"[^>]*>.*?</section>|<details[^>]*id="bedrijf"[^>]*>.*?</details>',lambda m:BEDRIJF,s,count=1,flags=re.S)
     open(P,'w',encoding='utf-8').write(s)
 if __name__=='__main__': run(); print('adverteren.html: verdienmodel')
