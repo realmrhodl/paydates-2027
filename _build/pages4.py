@@ -128,7 +128,7 @@ for i,b in enumerate(B):
 <a href="banners.html" class="pd-sponsor" data-ad="partner-fill" aria-label="Adverteren op Paydates.nl – jouw merk hier">
         <img src="img/ads/jouw_merk_banner.svg" alt="Jouw merk hier – advertentieruimte" width="500" height="146" loading="lazy" class="pd-sponsor-img">
         <div class="pd-sponsor-b"><div class="pd-sponsor-t">Jouw merk hier?</div>
-        <p class="pd-sponsor-p">Bereik dagelijks duizenden bezoekers op Paydates.nl met jouw banner.</p>
+        <p class="pd-sponsor-p">Jouw banner op Paydates.nl, al vanaf 1 week.</p>
         <span class="pd-sponsor-btn"><i class="fa fa-bullhorn"></i> Adverteren</span></div></a><div class="lg:sticky lg:top-[70px] space-y-3">
 <a href="adverteren.html" class="adc adc-purple flex-col p-5"><div class="text-[18px] font-bold leading-tight">Zelf adverteren op Paydates.nl?</div><p class="text-[12px] text-white/80 mt-1">Gratis plaatsen, direct zichtbaar in heel Nederland.</p><span class="adbtn shine py-2 mt-4 text-[12px]">Plaats advertentie</span></a>
 <div class="block"><div class="block-h">Lees ook</div><div class="p-3 space-y-3">{''.join(f'<a href="blog-{r["slug"]}.html" class="flex gap-3 group"><img src="{E(r["img"])}" alt="" loading="lazy" class="w-20 h-14 rounded object-cover shrink-0 bg-pd-lighter"><span class="min-w-0"><span class="block text-[13px] font-semibold text-[#212529] leading-snug line-clamp-2 group-hover:text-pd">{E(r["title"])}</span><span class="block text-[11px] text-ink-muted mt-0.5">{nld(r["date"])}</span></span></a>' for r in rel)}</div></div>

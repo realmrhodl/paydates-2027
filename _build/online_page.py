@@ -8,7 +8,7 @@ HEAD='\n'.join(src[:93]); i=next(k for k,l in enumerate(src) if '<!-- FOOTER -->
 FOOT='\n'.join(src[i:j+1])
 TOTAL,LOGGED,PEAK,PEAKD=493,53,1284,'14 maart 2026'
 h=HEAD.replace('data-page="nieuws"','data-page="online"')
-T='Gebruikers online | Paydates.nl'; DS=f'Nu {TOTAL} bezoekers online op Paydates.nl, waarvan {LOGGED} ingelogde leden. Bekijk wie er nu online is.'
+T='Gebruikers online | Paydates.nl'; DS='Bekijk welke adverteerders en leden nu online zijn op Paydates.nl.'
 h=re.sub(r'<title>.*?</title>',f'<title>{T}</title>',h)
 for k in ['meta name="description" content="','og:title" content="','og:description" content="']:
   h=re.sub('('+re.escape(k)+')[^"]*',lambda m:m.group(1)+E(T if 'title' in k else DS),h)
@@ -27,17 +27,16 @@ body=f'''<div class="max-w-[1400px] mx-auto px-3 lg:px-6 py-4">
 <nav class="crumbs flex flex-wrap items-center gap-1.5"><a href="index.html"><i class="fa fa-house"></i></a><i class="fa fa-angle-right text-[9px] text-ink-soft"></i><span class="text-ink">Gebruikers online</span></nav>
 <h1 class="text-[22px] sm:text-[26px] font-bold text-[#212529] mt-3">Gebruikers online</h1>
 <p class="text-ink-muted text-[14px] mt-1">Op dit moment zijn er <b id="oT" class="text-[#212529]">{TOTAL}</b> bezoekers op Paydates.nl, waarvan <b id="oL" class="text-[#212529]">{LOGGED}</b> ingelogd.</p>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+<div class="grid grid-cols-3 gap-3 mt-4">
  <div class="onl-stat"><i class="fa fa-users"></i><span><b id="oT2">{TOTAL}</b><small>bezoekers online</small></span></div>
  <div class="onl-stat"><i class="fa fa-user-check"></i><span><b id="oL2">{LOGGED}</b><small>ingelogde leden</small></span></div>
  <div class="onl-stat"><i class="fa fa-user-secret"></i><span><b id="oG">{TOTAL-LOGGED}</b><small>gasten</small></span></div>
- <div class="onl-stat"><i class="fa fa-trophy"></i><span><b>{PEAK:,}</b><small>record · {PEAKD}</small></span></div>
 </div>
 <section class="block mt-5"><div class="block-h flex items-center justify-between"><span><span class="onl-dot !static inline-block mr-2 align-middle"></span>Adverteerders online <span class="text-ink-muted font-normal">({len(ads)})</span></span><a href="search.html" class="text-pd text-[12px]">Alle advertenties <i class="fa fa-angle-right"></i></a></div>
  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 p-3">{''.join(adcard(x) for x in ads)}</div></section>
 <section class="block mt-5"><div class="block-h"><span class="onl-dot !static inline-block mr-2 align-middle"></span>Leden online <span class="text-ink-muted font-normal">({len(NAMES)})</span></div>
  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 p-3">{''.join(memcard(k,n) for k,n in enumerate(NAMES))}</div></section>
-<p class="text-[12px] text-ink-muted mt-4">In totaal zijn er {TOTAL} bezoekers online: {LOGGED} leden en {TOTAL-LOGGED} gasten. Het meeste aantal bezoekers tegelijk online was {PEAK:,} op {PEAKD}. Gegevens worden elke minuut ververst. <a href="register.html" class="text-pd">Maak een gratis account</a> om zelf in deze lijst te verschijnen, of <a href="chatten.html" class="text-pd">ga chatten</a>.</p>
+<p class="text-[12px] text-ink-muted mt-4">In totaal zijn er {TOTAL} bezoekers online: {LOGGED} leden en {TOTAL-LOGGED} gasten. Gegevens worden elke minuut ververst. <a href="register.html" class="text-pd">Maak een gratis account</a> om zelf in deze lijst te verschijnen, of <a href="chatten.html" class="text-pd">ga chatten</a>.</p>
 </div>
 '''.replace(f'{PEAK:,}',f'{PEAK:,}'.replace(',','.'))
 js=f'''<script>(function(){{let t={TOTAL},l={LOGGED};const s=(id,v)=>{{const e=document.getElementById(id);if(e)e.textContent=v}};setInterval(()=>{{t=Math.max(420,t+Math.round(Math.random()*12-6));l=Math.max(40,l+Math.round(Math.random()*4-2));s('oT',t);s('oT2',t);s('oL',l);s('oL2',l);s('oG',t-l)}},8000)}})();</script>

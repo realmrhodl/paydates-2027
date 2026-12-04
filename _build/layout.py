@@ -126,7 +126,7 @@ RAIL='''<aside class="hidden xl:block w-[200px] shrink-0">
     <div class="mb-3"><a href="banners.html" class="pd-sponsor" style="width:200px" data-ad="partner-fill" aria-label="Adverteren op Paydates.nl – jouw merk hier">
         <img src="img/ads/jouw_merk_banner.svg" alt="Jouw merk hier – advertentieruimte" width="500" height="146" loading="lazy" class="pd-sponsor-img">
         <div class="pd-sponsor-b"><div class="pd-sponsor-t">Jouw merk hier?</div>
-        <p class="pd-sponsor-p">Bereik dagelijks duizenden bezoekers op Paydates.nl met jouw banner.</p>
+        <p class="pd-sponsor-p">Jouw banner op Paydates.nl, al vanaf 1 week.</p>
         <span class="pd-sponsor-btn"><i class="fa fa-bullhorn"></i> Adverteren</span></div></a></div>
     <div class="sticky top-[70px] space-y-3">
       <a href="adverteren.html#vip" class="adc adc-gold w-[200px] h-[520px] mx-auto flex-col items-center text-center px-4 pt-8 pb-5">
@@ -159,7 +159,7 @@ LEADER='''<div class="max-w-[1920px] mx-auto px-3 lg:px-6 pt-4">
     <img src="img/header-logo.png" alt="" class="hidden sm:block h-12 w-auto drop-shadow">
     <div class="min-w-0 flex-1">
       <div class="text-[15px] sm:text-[20px] font-bold leading-tight">Adverteer op Paydates.nl</div>
-      <div class="text-[11px] sm:text-[13px] text-white/80 leading-snug mt-0.5">Jouw advertentie bij duizenden bezoekers per dag. <span class="hidden md:inline">Plaatsen in 2 minuten, direct zichtbaar.</span></div>
+      <div class="text-[11px] sm:text-[13px] text-white/80 leading-snug mt-0.5">Plaats gratis en zet je advertentie zelf bovenaan met credits. <span class="hidden md:inline">Plaatsen in 2 minuten, direct zichtbaar.</span></div>
     </div>
     <span class="adbtn shine px-3 sm:px-5 py-2 text-[12px] sm:text-[13px] shrink-0">Start nu <i class="fa fa-arrow-right"></i></span>
   </a>
