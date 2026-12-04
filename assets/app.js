@@ -313,14 +313,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     const ok=f.querySelector('[data-ok]');if(ok){f.querySelectorAll('[data-hide-on-ok]').forEach(x=>x.classList.add('hidden'));ok.classList.remove('hidden');ok.scrollIntoView({block:'center',behavior:'smooth'});}else toast('Verzonden');}));
   // actieve navlink
   const page=document.body.dataset.page;if(page)$$(`[data-nav~="${page}"]`).forEach(a=>a.classList.add('active'));
-  // concept: aantal online in de chat (vast per sessie, 42-68)
-  let n=+sessionStorage.getItem('pdChatN');if(!n){n=42+Math.floor(Math.random()*27);sessionStorage.setItem('pdChatN',n);}
-  $$('.chatN').forEach(e=>e.textContent=n);
-  // concept: bezoekers online (footer + online.html), licht fluctuerend, gedeeld per sessie
-  let ot=+sessionStorage.getItem('pdOnT')||493,ol=+sessionStorage.getItem('pdOnL')||53;
-  const fmtN=x=>x.toLocaleString('nl-NL');
-  const paint=()=>{[['.pdOnT',ot],['.pdOnL',ol],['.pdOnG',ot-ol]].forEach(([c,v])=>$$(c).forEach(e=>e.textContent=fmtN(v)));sessionStorage.setItem('pdOnT',ot);sessionStorage.setItem('pdOnL',ol);};
-  paint();setInterval(()=>{ot=Math.min(640,Math.max(420,ot+Math.round(Math.random()*12-6)));ol=Math.min(70,Math.max(40,ol+Math.round(Math.random()*4-2)));paint();},8000);
 });
 })();
 /* Uitgebreid zoeken: filterlogica (gedeeld door search-modal en overzichtspagina's) + modal laden */

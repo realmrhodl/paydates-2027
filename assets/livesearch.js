@@ -39,7 +39,6 @@ const CAT=[ // label, href, icon, extra zoekwoorden, teller
  ['Erotische webshops','partners.html','fa-bag-shopping','webshop webshops toys lingerie condooms seksspeeltjes easytoys pabo christine le duc partners','Partnerlinks'],
  ['Adverteren & tarieven','adverteren.html','fa-rectangle-ad','adverteren advertentie plaatsen vip ads tarieven prijzen',''],
  ['Credits kopen','credits.html','fa-coins','credits kopen opwaarderen betalen bunq ideal',''],
- ['Gebruikers online','online.html','fa-users','online gebruikers leden',''],
  ['Veilig daten','veilig-daten.html','fa-shield-heart','veilig veiligheid tips',''],
  ['Veelgestelde vragen','faq.html','fa-circle-question','faq vragen hulp help',''],
  ['Contact','contact.html','fa-envelope','contact mail klantenservice',''],
