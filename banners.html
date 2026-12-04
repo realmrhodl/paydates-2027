@@ -106,16 +106,18 @@
   <a href="favorieten.html" data-nav="favorieten" data-bnav-slot4 class="pd-bnav-i"><i class="fa-regular fa-heart"></i><span>Favorieten</span><b class="pd-bnav-badge pd-bnav-fav favN hidden"></b></a>
   <button type="button" data-open-drawer class="pd-bnav-i" aria-label="Menu openen"><i class="fa fa-bars"></i><span>Menu</span></button>
 </nav>
-<div class="max-w-[1100px] mx-auto px-3 lg:px-6 py-5">
+<div class="max-w-[1040px] mx-auto px-3 lg:px-6 py-5 bn-page" id="top">
+<!-- PDX-BN-CALM: handmatig onderhouden; niet overschrijven in all.sh -->
  <nav class="crumbs flex flex-wrap items-center gap-1.5"><a href="index.html"><i class="fa fa-house"></i></a><i class="fa fa-angle-right text-[9px] text-ink-soft"></i><a href="adverteren.html">Adverteren</a><i class="fa fa-angle-right text-[9px] text-ink-soft"></i><span class="text-ink">Banners &amp; partners</span></nav>
- <div class="flex flex-wrap items-end justify-between gap-3">
- <div><h1 class="text-[24px] sm:text-[28px] font-bold text-[#212529] mt-3" id="bH1">Bannerplek boeken</h1>
- <p id="bSub" class="text-ink-muted mt-0.5">Kies je plek, upload je banner en betaal online. Na een korte controle staat je banner live.</p></div>
- <div class="av-tabs" role="tablist"><button type="button" role="tab" data-av-tab="boek" class="on"><i class="fa fa-cart-plus"></i> Bannerplek boeken</button><button type="button" role="tab" data-av-tab="adv"><i class="fa fa-eye"></i> Bekijk als adverteerder</button></div>
- </div>
+ <header class="adv-hero">
+  <div class="kicker">Banners</div>
+  <h1 id="bH1">Bannerplek boeken</h1>
+  <p id="bSub" class="lead">Kies je plek, upload je banner en betaal online. Na een korte controle staat je banner live.</p>
+  <div class="av-tabs bn-tabs" role="tablist"><button type="button" role="tab" data-av-tab="boek" class="on">Bannerplek boeken</button><button type="button" role="tab" data-av-tab="adv">Bekijk als adverteerder</button></div>
+ </header>
  <div id="avBoek">
- <form data-pd-form id="bForm" class="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-4 mt-4"><div data-hide-on-ok class="space-y-4 min-w-0 contents-lg">
-  <section class="block p-5 sm:p-6"><h2 class="text-[16px] font-bold text-[#212529] mb-3"><span class="text-pd mr-1">1.</span> Kies je positie</h2>
+ <form data-pd-form id="bForm" class="bn-form"><div data-hide-on-ok class="bn-main min-w-0 contents-lg">
+  <section class="adv-sec"><h2>Kies je positie</h2>
    <div class="grid sm:grid-cols-2 gap-2.5" id="bSlots">
     <label class="b-s"><input type="radio" name="slot" value="leaderboard" data-p="149" data-n="Leaderboard" required class="sr-only" checked><span class="flex-1"><b>Leaderboard</b><small>Bovenaan alle pagina's · 970×90 + 320×100</small><small class="b-r" data-r="leaderboard"></small></span><em>€ 149<small>/week</small></em></label>
     <label class="b-s"><input type="radio" name="slot" value="sidebar" data-p="99" data-n="Sidebar sticky" class="sr-only"><span class="flex-1"><b>Sidebar sticky</b><small>Desktop, meescrollend · 200×520</small><small class="b-r" data-r="sidebar"></small></span><em>€ 99<small>/week</small></em></label>
@@ -127,22 +129,22 @@
     <div><label class="lbl" for="bStart">Startdatum</label><input type="date" id="bStart" name="start" required class="inp"></div>
     <div><label class="lbl" for="bWeeks">Looptijd</label><select id="bWeeks" name="weken" class="inp"><option value="1" selected>1 week</option><option value="2">2 weken</option><option value="4">4 weken (5% korting)</option><option value="12">12 weken (15% korting)</option></select></div>
    </div>
-   <p class="text-[12px] text-[#2b8a3e] mt-2" id="bAvail"><i class="fa fa-circle-check mr-1"></i>Beschikbaar vanaf de gekozen datum</p>
-   <div id="bReach" class="rc mt-4">
-    <p class="text-[13px] text-ink-muted"><i class="fa fa-users text-pd mr-1.5"></i>Bereikcijfers van je plaatsing zie je in je campagne-overzicht zodra de campagne live is.</p>
+   <p class="text-[13px] text-ink-muted mt-3" id="bAvail">Beschikbaar vanaf de gekozen datum</p>
+   <div id="bReach" class="mt-3">
+    <p class="text-[13px] text-ink-muted">Bereikcijfers van je plaatsing zie je in je campagne-overzicht zodra de campagne live is.</p>
    </div>
   </section>
-  <section class="block p-5 sm:p-6"><h2 class="text-[16px] font-bold text-[#212529] mb-3"><span class="text-pd mr-1">2.</span> Je banner</h2>
+  <section class="adv-sec"><h2>Je banner</h2>
    <div id="bSpec" class="sp mb-3"></div>
    <div class="grid sm:grid-cols-2 gap-3">
-    <div><label class="lbl">Banner-afbeelding</label><label class="flex items-center gap-3 rounded-lg border border-dashed border-line p-3 cursor-pointer hover:border-pd text-[13px] text-ink-muted"><i class="fa fa-cloud-arrow-up text-pd"></i><span id="bFileLbl">JPG, PNG, GIF of WebP · max. 300 kB</span><input type="file" accept="image/*" class="sr-only" id="bFile"></label></div>
-    <div id="bFileMW" class="hidden"><label class="lbl">Mobiele variant <span class="text-ink-muted font-normal">(320×100)</span></label><label class="flex items-center gap-3 rounded-lg border border-dashed border-line p-3 cursor-pointer hover:border-pd text-[13px] text-ink-muted"><i class="fa fa-mobile-screen text-pd"></i><span id="bFileMLbl">Optioneel · anders schalen we je desktopbanner</span><input type="file" accept="image/*" class="sr-only" id="bFileM"></label></div>
+    <div><label class="lbl">Banner-afbeelding</label><label class="bn-drop flex items-center gap-3 cursor-pointer text-[13px] text-ink-muted"><i class="fa fa-cloud-arrow-up text-pd"></i><span id="bFileLbl">JPG, PNG, GIF of WebP · max. 300 kB</span><input type="file" accept="image/*" class="sr-only" id="bFile"></label></div>
+    <div id="bFileMW" class="hidden"><label class="lbl">Mobiele variant <span class="text-ink-muted font-normal">(320×100)</span></label><label class="bn-drop flex items-center gap-3 cursor-pointer text-[13px] text-ink-muted"><i class="fa fa-mobile-screen text-pd"></i><span id="bFileMLbl">Optioneel · anders schalen we je desktopbanner</span><input type="file" accept="image/*" class="sr-only" id="bFileM"></label></div>
     <div><label class="lbl" for="bUrl">Link (landingspagina)</label><input id="bUrl" type="url" required name="url" class="inp" placeholder="https://"></div>
    </div>
    <p id="bDimMsg" class="hidden text-[12px] mt-2"></p>
    <p class="text-[11px] text-ink-muted mt-2">Geen expliciete naaktheid in banners, geen misleidende claims. We controleren elke banner binnen 1 werkdag.</p>
   </section>
-  <section class="block p-5 sm:p-6"><h2 class="text-[16px] font-bold text-[#212529] mb-3"><span class="text-pd mr-1">3.</span> Factuurgegevens</h2>
+  <section class="adv-sec"><h2>Factuurgegevens</h2>
    <div class="grid sm:grid-cols-2 gap-3">
     <div><label class="lbl">Bedrijfsnaam</label><input required name="bedrijf" class="inp"></div>
     <div><label class="lbl">E-mailadres</label><input required type="email" name="email" class="inp"></div>
@@ -150,11 +152,11 @@
     <div><label class="lbl">Btw-nummer</label><input name="btw" class="inp" placeholder="NL…B01"></div>
    </div>
   </section>
-  <section class="block p-5 sm:p-6"><h2 class="text-[16px] font-bold text-[#212529] mb-3"><span class="text-pd mr-1">4.</span> Betalen</h2>
+  <section class="adv-sec"><h2>Betalen</h2>
    <div class="grid sm:grid-cols-2 gap-2.5">
     <label class="b-s"><input type="radio" name="betaal" value="bank" checked class="sr-only"><i class="fa fa-building-columns text-pd"></i><span class="flex-1"><b>Bankoverschrijving op factuur</b><small>Betaaltermijn 7 dagen · banner live na ontvangst en controle</small></span></label>
    </div>
-   <div class="rounded-lg bg-body-light p-3.5 mt-3 text-[13px] grid sm:grid-cols-[110px_1fr] gap-y-1">
+   <div class="bn-payfacts text-[13px] grid sm:grid-cols-[110px_1fr] gap-y-1 mt-3">
     <span class="text-ink-muted">IBAN</span><b>Staat op je factuur</b>
     <span class="text-ink-muted">Ten name van</span><b>Forest Road B.V.</b>
     <span class="text-ink-muted">Kenmerk</span><b class="font-mono" id="bRef">BN-000000</b>
@@ -162,31 +164,28 @@
    <p class="text-[11px] text-ink-muted mt-2">Je ontvangt direct een <a href="factuur.html?bundel=banner" class="text-pd">factuur</a> per e-mail met alle betaalgegevens.</p>
   </section>
  </div>
- <aside data-hide-on-ok class="lg:sticky lg:top-[70px] self-start"><div class="block p-5 text-[13px]">
-  <h2 class="font-bold text-[#212529] text-[15px] mb-2">Overzicht</h2>
-  <div class="flex justify-between py-1"><span class="text-ink-muted">Positie</span><b id="sSlot"></b></div>
-  <div class="flex justify-between py-1"><span class="text-ink-muted">Looptijd</span><b id="sWeeks"></b></div>
-  <div class="flex justify-between py-1"><span class="text-ink-muted">Periode</span><b id="sPer" class="text-right"></b></div>
-  <div class="rounded-lg bg-[#7351c00d] border border-[#7351c022] p-3 mt-2 space-y-1" id="sReach">
-   <div class="flex justify-between"><span class="text-ink-muted">Formaat</span><span id="sFmt" class="text-right"></span></div>
-  </div>
-  <div class="flex justify-between py-1 border-t border-line mt-2 pt-2"><span class="text-ink-muted">Subtotaal</span><span id="sSub"></span></div>
-  <div class="flex justify-between py-1 text-[#2b8a3e]" id="sDiscW"><span>Korting</span><span id="sDisc"></span></div>
-  <div class="flex justify-between py-1"><span class="text-ink-muted">Btw 21%</span><span id="sBtw"></span></div>
-  <div class="flex justify-between py-2 border-t border-line mt-1 text-[16px]"><b>Totaal</b><b class="text-pd" id="sTot"></b></div>
-  <label class="flex items-start gap-2 text-[12px] mt-2"><input type="checkbox" required class="mt-0.5"> <span>Ik ga akkoord met de <a href="algemene-voorwaarden.html" class="text-pd">voorwaarden</a></span></label>
-  <button class="btn btn-pd w-full justify-center mt-3 !py-3"><i class="fa fa-lock"></i> Bestelling plaatsen</button>
-  <p class="text-[11px] text-ink-muted mt-2 text-center">Vragen? <a href="contact.html?onderwerp=banners" class="text-pd">Neem contact op</a></p>
- </div></aside>
- <div data-ok class="hidden lg:col-span-2 block p-8 text-center"><i class="fa fa-circle-check text-[#2f9e44] text-4xl"></i><h2 class="font-bold text-[20px] text-[#212529] mt-3">Bestelling ontvangen</h2><p class="text-ink-muted mt-1">Maak <b class="text-ink" id="okTot"></b> over naar het IBAN op je factuur t.n.v. Forest Road B.V. met kenmerk <b class="text-ink font-mono" id="okRef"></b>.<br>Na ontvangst en controle staat je banner live. De factuur staat in je mail.</p><div class="flex flex-col sm:flex-row gap-2 justify-center mt-5"><a href="#adverteerder" data-av-open class="btn btn-pd"><i class="fa fa-eye"></i> Bekijk in Mijn campagnes</a><a href="adverteren.html" class="btn btn-ghost">Terug naar adverteren</a></div></div>
+ <aside data-hide-on-ok class="bn-side lg:sticky lg:top-[70px] self-start">
+  <h2>Overzicht</h2>
+  <div class="bn-line"><span>Positie</span><b id="sSlot"></b></div>
+  <div class="bn-line"><span>Looptijd</span><b id="sWeeks"></b></div>
+  <div class="bn-line"><span>Periode</span><b id="sPer" class="text-right"></b></div>
+  <div class="bn-line" id="sReach"><span>Formaat</span><span id="sFmt" class="text-right"></span></div>
+  <div class="bn-line"><span>Subtotaal</span><span id="sSub"></span></div>
+  <div class="bn-line" id="sDiscW"><span>Korting</span><span id="sDisc"></span></div>
+  <div class="bn-line"><span>Btw 21%</span><span id="sBtw"></span></div>
+  <div class="bn-line bn-total"><b>Totaal</b><b id="sTot"></b></div>
+  <label class="flex items-start gap-2 text-[13px] mt-4"><input type="checkbox" required class="mt-0.5"> <span>Ik ga akkoord met de <a href="algemene-voorwaarden.html" class="text-pd">voorwaarden</a></span></label>
+  <button class="btn btn-pd w-full justify-center mt-4">Bestelling plaatsen</button>
+  <p class="text-[13px] text-ink-muted mt-3">Vragen? <a href="contact.html?onderwerp=banners" class="text-pd">Neem contact op</a></p>
+ </aside>
+ <div data-ok class="hidden lg:col-span-2 bn-ok text-center"><i class="fa fa-circle-check text-[#2f9e44] text-4xl"></i><h2 class="font-bold text-[20px] text-[#212529] mt-3">Bestelling ontvangen</h2><p class="text-ink-muted mt-1">Maak <b class="text-ink" id="okTot"></b> over naar het IBAN op je factuur t.n.v. Forest Road B.V. met kenmerk <b class="text-ink font-mono" id="okRef"></b>.<br>Na ontvangst en controle staat je banner live. De factuur staat in je mail.</p><div class="flex flex-col sm:flex-row gap-2 justify-center mt-5"><a href="#adverteerder" data-av-open class="btn btn-pd"><i class="fa fa-eye"></i> Bekijk in Mijn campagnes</a><a href="adverteren.html" class="btn btn-ghost">Terug naar adverteren</a></div></div>
  </form>
 </div>
 <!-- ADVERTEERDER-WEERGAVE -->
 <section id="avAdv" class="hidden mt-4" aria-live="polite">
- <div id="avLogin" class="block p-6 sm:p-8 av-lg">
-  <div><h2 class="text-[18px] font-bold text-[#212529]"><i class="fa fa-user-lock text-pd mr-1.5"></i>Log in als adverteerder</h2>
-   <p class="text-ink-muted mt-1 text-[13px]">Zie je bannercampagnes, waar ze staan, formaten, looptijd en status — en bekijk precies hoe je banner op Paydates verschijnt.</p>
-   <ul class="mt-3 space-y-1.5 text-[13px] text-ink-muted"><li><i class="fa fa-check text-pd mr-2"></i>Al je plaatsingen op één plek</li><li><i class="fa fa-check text-pd mr-2"></i>Live voorbeeld op desktop en mobiel</li><li><i class="fa fa-check text-pd mr-2"></i>Facturen en kenmerken bij de hand</li></ul></div>
+ <div id="avLogin" class="av-lg bn-login">
+  <div><h2>Log in als adverteerder</h2>
+   <p class="lead">Zie je bannercampagnes, waar ze staan, formaten, looptijd en status — en bekijk precies hoe je banner op Paydates verschijnt. Al je plaatsingen, een live voorbeeld op desktop en mobiel, en je facturen en kenmerken op één plek.</p></div>
   <form id="avLoginF" class="space-y-3"><div><label class="lbl" for="avEm">E-mailadres</label><input id="avEm" type="email" required class="inp" autocomplete="username"></div><div><label class="lbl" for="avPw">Wachtwoord</label><input id="avPw" type="password" required class="inp" autocomplete="current-password"></div><button class="btn btn-pd w-full"><i class="fa fa-right-to-bracket"></i> Inloggen</button><p class="text-[12px] text-center text-ink-muted">Nog geen bedrijfsaccount? <a href="register.html?type=bedrijf" class="text-pd font-semibold">Aanmaken</a></p></form>
  </div>
  <div id="avDash" class="hidden space-y-4">
