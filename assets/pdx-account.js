@@ -235,7 +235,7 @@ function pageWizard(root){
     const st=S.step;
     const body=[
      ()=>`<div class="pdx-f two"><div class="full"><span class="pdx-lbl">Ik adverteer als</span><div class="pdx-grid pdx-g3">${cats.map(c=>`<label class="pdx-opt"><input type="radio" name="cat" value="${esc(c)}" ${S.cat===c?'checked':''}> ${esc(c)}</label>`).join('')}</div></div>
-       <div class="full"><span class="pdx-lbl">Soort advertentie (meerdere mogelijk)</span><div class="pdx-grid pdx-g3">${types.map(c=>`<label class="pdx-opt"><input type="checkbox" name="type" value="${esc(c)}" ${S.types.includes(c)?'checked':''}> ${esc(c)}</label>`).join('')}</div><span class="pdx-xs pdx-muted">“Online” heette op de oude site “Virtueel”.</span></div></div>`,
+       <div class="full"><span class="pdx-lbl">Soort advertentie (meerdere mogelijk)</span><div class="pdx-grid pdx-g3">${types.map(c=>`<label class="pdx-opt"><input type="checkbox" name="type" value="${esc(c)}" ${S.types.includes(c)?'checked':''}> ${esc(c)}</label>`).join('')}</div></div></div>`,
      ()=>`<div class="pdx-f two"><div><label class="pdx-lbl">Weergavenaam *</label><input class="pdx-in" id="wName" maxlength="40" value="${esc(S.name)}" placeholder="Bijv. Sophie"></div>
        <div><label class="pdx-lbl">Leeftijd * (21+)</label><input class="pdx-in" id="wAge" type="number" min="21" max="99" value="${esc(S.age)}"></div>
        <div><label class="pdx-lbl">Geslacht</label><select class="pdx-in" id="wGender">${['','Vrouw','Man','Trans','Non-binair','Stel'].map(g=>`<option ${S.gender===g?'selected':''} value="${g}">${g||'— kies —'}</option>`).join('')}</select></div>
@@ -266,7 +266,7 @@ function pageWizard(root){
        <label class="pdx-opt" style="margin-top:12px"><input type="checkbox" id="wAgree"> Ik bevestig dat ik 21+ ben, de foto’s van mijzelf zijn en ik akkoord ga met de <a href="algemene-voorwaarden.html" target="_blank" style="color:#7351c0">voorwaarden</a>. Geen dwang, geen derden.</label>`;}
     ][st]();
     root.innerHTML=`<div class="pdx-side">${accBar(u,'new')}<div style="display:grid;gap:16px;min-width:0"><div><h1 class="pdx-h1">${ex?'Advertentie bewerken':'Nieuwe advertentie plaatsen'}</h1><p class="pdx-sub">Stap ${st+1} van ${steps.length}: ${steps[st]}</p></div>
-     <ol class="pdx-steps">${steps.map((s,i)=>`<li class="${i<st?'done':i===st?'on':''}" ${ex?`data-go="${i}" style="cursor:pointer"`:''}>${i+1}. ${s}</li>`).join('')}</ol>
+     <div class="wz-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${steps.length}" aria-valuenow="${st+1}" aria-label="Stap ${st+1} van ${steps.length}: ${steps[st]}"><div class="wz-prog-bar" style="width:${Math.round(((st+1)/steps.length)*100)}%"></div></div>${ex?`<ol class="wz-jump">${steps.map((s,i)=>`<li><button type="button" data-go="${i}" class="${i===st?'on':''}">${i+1}. ${s}</button></li>`).join('')}</ol>`:''}
      <div class="pdx-card"><div class="pdx-card-b" id="wBody">${body}</div><div class="pdx-card-b pdx-between" style="border-top:1px solid #eef1f7"><button class="pdx-btn" id="wPrev" ${st?'':'disabled'}><i class="fa fa-angle-left"></i> Vorige</button><span class="pdx-xs pdx-muted" id="wErr" style="color:#c92a2a"></span>${st<steps.length-1?'<button class="pdx-btn pd" id="wNext">Volgende <i class="fa fa-angle-right"></i></button>':`<button class="pdx-btn pd" id="wDone"><i class="fa fa-paper-plane"></i> ${ex?'Wijzigingen opslaan':'Plaatsen'}${cost()?' · '+cost()+' cr':''}</button>`}</div></div>
      ${demoNote}</div></div>`;
     bindLogout();

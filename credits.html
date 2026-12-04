@@ -108,49 +108,87 @@
   <a href="favorieten.html" data-nav="favorieten" data-bnav-slot4 class="pd-bnav-i"><i class="fa-regular fa-heart"></i><span>Favorieten</span><b class="pd-bnav-badge pd-bnav-fav favN hidden"></b></a>
   <button type="button" data-open-drawer class="pd-bnav-i" aria-label="Menu openen"><i class="fa fa-bars"></i><span>Menu</span></button>
 </nav>
-<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5">
+<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5 adv-page" id="top">
+<!-- PDX-CR-CALM -->
  <nav class="crumbs flex flex-wrap items-center gap-1.5"><a href="index.html"><i class="fa fa-house"></i></a><i class="fa fa-angle-right text-[9px] text-ink-soft"></i><span class="text-ink">Credits kopen</span></nav>
- <div class="flex flex-wrap items-end justify-between gap-2 mt-3"><div><h1 class="text-[24px] font-bold text-[#212529] leading-tight"><i class="fa fa-coins text-gold mr-1.5"></i>Credits kopen</h1><p class="text-ink-muted mt-1">Online met iDEAL / Wero, Bancontact of Creditcard, klein via bellen of sms, of groot inslaan met Bitcoin. Credits verlopen niet.</p></div><div class="cr-bal"><span class="text-[11px] text-ink-muted">Je saldo</span><b><i class="fa fa-coins text-gold text-[15px]"></i> <span id="credBal" data-pdx-credits>0</span></b><a href="login.html" class="text-pd text-[11px] font-semibold" data-cr-login>Log in</a></div></div>
- <div class="cr-card cr-card-quick mt-5" id="online">
-  <div class="grid md:grid-cols-[minmax(0,1fr)_auto] gap-4 items-center">
-   <div class="cr-card-h"><span class="cr-ic cr-ic-quick"><i class="fa fa-building-columns"></i></span><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="font-bold text-[#212529] text-[16px]">Snel kopen: € 50 tot € 500</span><span class="text-[9px] font-bold uppercase tracking-wide bg-[#2f9e4420] text-[#2b8a3e] rounded px-1.5 py-0.5">Direct</span></div><div class="text-[12px] text-ink-muted">iDEAL / Wero · Bancontact · Creditcard · eenmalig, geen abonnement</div></div></div>
-   <div class="flex flex-col sm:flex-row gap-2 md:justify-end"><button type="button" data-co-pay="credits_eur_50" class="btn btn-pd whitespace-nowrap"><i class="fa fa-lock"></i> Betalen · € 50</button><a href="credits-kopen.html" class="btn btn-ghost whitespace-nowrap">Ander pakket</a></div>
-  </div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4"><a href="credits-kopen.html?pakket=credits_eur_50" class="cr-pack"><span class="cr-amt">€ 50</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 500 credits</span></a><a href="credits-kopen.html?pakket=credits_eur_100" class="cr-pack cr-pack-pop"><span class="cr-badge">Populair</span><span class="cr-amt">€ 100</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 1.000 credits</span></a><a href="credits-kopen.html?pakket=credits_eur_250" class="cr-pack"><span class="cr-amt">€ 250</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 2.500 credits</span></a><a href="credits-kopen.html?pakket=credits_eur_500" class="cr-pack"><span class="cr-amt">€ 500</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 5.000 credits</span></a></div><div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2"><a href="credits-kopen.html" class="text-pd text-[12px] font-semibold">Alle bedragen: € 50, € 100, € 150 … € 500 <i class="fa fa-angle-right"></i></a><a href="credits-kopen.html?betaal=bitcoin" class="text-ink-muted hover:text-pd text-[12px]"><i class="fa-brands fa-bitcoin text-[#f7931a] mr-1"></i>Of met Bitcoin</a></div>
-  <p class="text-[11px] text-ink-muted mt-3"><i class="fa fa-lock text-pd mr-1"></i>Je betaalt op een beveiligde betaalpagina. Credits worden pas toegekend als de betaling door onze server is bevestigd. Je krijgt een factuur van Paydates (Forest Road B.V.).</p>
- </div>
- <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-4 mt-4 lg:items-start">
-  <div class="cr-card">
-   <div class="cr-card-h"><span class="cr-ic"><i class="fa fa-mobile-screen"></i></span><div><div class="font-bold text-[#212529]">Snel &amp; klein</div><div class="text-[12px] text-ink-muted">Alleen via bellen of sms</div></div></div>
-   <div class="cr-mini"><div><span class="cr-amt">€ 2</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 20 credits</span></div><span class="text-[12px] text-ink-muted text-right leading-snug">= 1× omhoog plaatsen</span></div>
-   <div class="grid grid-cols-2 gap-2 mt-4"><button type="button" data-pay data-pay-only="0906,sms" data-pay-method="0906" data-pay-bundle="20" data-pay-product="20 credits" data-pay-amount="2,00" class="btn btn-pd"><i class="fa fa-phone"></i> Bellen</button><button type="button" data-pay data-pay-only="0906,sms" data-pay-method="sms" data-pay-product="20 credits" data-pay-amount="2,00" class="btn btn-ghost"><i class="fa fa-comment-sms"></i> SMS</button></div>
-   <p class="text-[11px] text-ink-muted mt-3"><i class="fa fa-circle-info text-pd mr-1"></i>Betaal via je telefoonrekening of beltegoed. Geen bankgegevens nodig.</p>
-  </div>
-  <div class="cr-card">
-   <div class="cr-card-h"><span class="cr-ic cr-ic-btc"><i class="fa-brands fa-bitcoin"></i></span><div><div class="font-bold text-[#212529]">Bundels met bonus</div><div class="text-[12px] text-ink-muted">Vanaf € 25 · alleen via Bitcoin</div></div></div>
-   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4"><button type="button" data-pay data-pay-only="btc" data-pay-bundle="250" data-pay-product="250 credits" data-pay-amount="25,00" class="cr-pack"><span class="cr-amt">€ 25</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 250 credits</span><span class="cr-bonus cr-bonus-0">basis</span></button><button type="button" data-pay data-pay-only="btc" data-pay-bundle="550" data-pay-product="550 credits" data-pay-amount="50,00" class="cr-pack cr-pack-pop"><span class="cr-badge">Populair</span><span class="cr-amt">€ 50</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 550 credits</span><span class="cr-bonus">+10% bonus</span></button><button type="button" data-pay data-pay-only="btc" data-pay-bundle="1200" data-pay-product="1.200 credits" data-pay-amount="100,00" class="cr-pack"><span class="cr-amt">€ 100</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 1.200 credits</span><span class="cr-bonus">+20% bonus</span></button><button type="button" data-pay data-pay-only="btc" data-pay-bundle="3250" data-pay-product="3.250 credits" data-pay-amount="250,00" class="cr-pack"><span class="cr-amt">€ 250</span><span class="cr-cr"><i class="fa fa-coins text-gold"></i> 3.250 credits</span><span class="cr-bonus">+30% bonus</span></button></div>
-   <p class="text-[11px] text-ink-muted mt-3"><i class="fa fa-user-secret text-pd mr-1"></i>Rechtstreeks vanuit je eigen wallet. Bedrag in BTC staat 15 minuten vast.</p>
-  </div>
- </div>
- <section class="mt-8" id="gebruik"><div class="flex flex-wrap items-end justify-between gap-2 mb-3"><h2 class="text-[18px] font-bold text-[#212529]">Waar gebruik je credits voor?</h2><span class="text-[12px] text-ink-muted">10 credits ≈ € 1</span></div>
- <div class="grid grid-cols-2 md:grid-cols-3 gap-3"><div class="cr-use cr-use-hl" id="chatpas"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-ticket"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 50 / 24 u</span></div><div class="font-semibold text-[#212529] mt-3">Chatpas</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">24 uur onbeperkt chatten met alle adverteerders, ook als het druk is.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 5</div><a href="chatten.html" class="btn btn-pd w-full mt-3 !py-1.5 !text-[12px]"><i class="fa fa-comments"></i> Naar chatten</a></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-circle-arrow-up"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 20</span></div><div class="font-semibold text-[#212529] mt-3">Omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Zet je advertentie direct weer bovenaan de lijst. Zonder credits: 1× bellen of sms (€ 2).</p><div class="text-[11px] text-ink-soft mt-2">≈ € 2</div></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-crown"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 300</span></div><div class="font-semibold text-[#212529] mt-3">VIP-plaatsing</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Eenmalig te kopen. 7 dagen bovenaan en opvallend: gouden kader, VIP-rij, stories en een dagelijkse gratis bump.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 30 · 7 dagen</div><a href="adverteren.html#vip" class="btn btn-pd w-full mt-3 !py-1.5 !text-[12px]"><i class="fa fa-crown"></i> VIP kopen</a></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-film"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 20</span></div><div class="font-semibold text-[#212529] mt-3">Extra video</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Voeg een extra video toe aan je advertentie.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 2</div></div><!-- PDX-CR-MODEL --><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-layer-group"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 150</span></div><div class="font-semibold text-[#212529] mt-3">10× omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Bundel van tien bumps, zelf in te zetten wanneer je wilt.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 15 (25% voordeel)</div></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-rotate"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 15 / dag</span></div><div class="font-semibold text-[#212529] mt-3">Automatisch omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Elke dag op jouw tijdstip bovenaan, van je prepaid saldo. Stopt als je saldo op is of als je het uitzet.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 1,50 per dag</div></div><!-- /PDX-CR-MODEL --></div></section>
- <section class="mt-8" id="betalen"><div class="flex flex-wrap items-end justify-between gap-2 mb-3"><h2 class="text-[18px] font-bold text-[#212529]">Betaalmethoden</h2></div>
- <div data-pay-methods></div></section>
- <section class="block mt-6"><div class="block-h">Vragen</div><div class="px-4">
-  <details class="faq"><summary>Verlopen mijn credits?</summary><p class="pb-4 text-ink-muted">Nee, gekochte credits blijven onbeperkt geldig zolang je account actief is.</p></details>
-  <details class="faq"><summary>Kan ik credits terugkrijgen?</summary><p class="pb-4 text-ink-muted">Ongebruikte credits kun je binnen 14 dagen na aankoop laten terugboeken via <a href="contact.html" class="text-pd">support</a>. Gebruikte credits zijn niet restitueerbaar.</p></details>
-  <details class="faq"><summary>Krijg ik een factuur?</summary><p class="pb-4 text-ink-muted">Ja, als je betaalt met Bitcoin, bankoverschrijving of een andere directe betaalmethode krijg je een nette factuur van Paydates (Forest Road B.V.) met btw-specificatie, te vinden onder <a href="#facturen" class="text-pd">Facturen</a>. Betaal je met bellen (0906) of sms, dan staat de betaling op je telefoonrekening of gaat het van je beltegoed af; daarvoor maakt Paydates geen factuur. Bedrijven kunnen hun KvK- en btw-gegevens toevoegen.</p></details>
-  <details class="faq"><summary>Is betalen discreet?</summary><p class="pb-4 text-ink-muted">Ja. Bij bellen en sms betaal je via je telefoonrekening of beltegoed, zonder bankgegevens te delen. Bij online betalen (iDEAL / Wero, Bancontact, Creditcard) zie je op je afschrift Forest Road B.V., niet Paydates. Grotere bundels (vanaf € 25) betaal je met Bitcoin vanuit je eigen wallet, zonder tussenkomst van een bank. Je aankopen zijn alleen zichtbaar in je eigen account.</p></details>
- </div></section>
-<section class="block mt-6" id="facturen"><div class="block-h flex items-center justify-between"><span><i class="fa fa-file-invoice text-pd mr-1.5"></i>Facturen</span><a href="login.html" class="text-[12px] text-pd font-semibold">Inloggen</a></div>
-  <div class="p-4">
-   <div class="overflow-x-auto"><table class="w-full text-[13px] min-w-[520px]"><thead><tr class="text-left text-[11px] uppercase tracking-wider text-ink-muted border-b border-line"><th class="py-2 pr-3 font-semibold">Datum</th><th class="py-2 pr-3 font-semibold">Omschrijving</th><th class="py-2 pr-3 font-semibold">Betaald met</th><th class="py-2 pr-3 font-semibold text-right">Bedrag</th><th class="py-2 font-semibold text-right">Factuur</th></tr></thead>
-   <tbody><tr class="border-b border-line"><td class="py-2.5 pr-3">1 nov 2026</td><td class="py-2.5 pr-3">Bundel 500 credits <span class="text-[10px] font-semibold uppercase text-ink-muted bg-body-light rounded px-1 ml-1">voorbeeld</span></td><td class="py-2.5 pr-3"><i class="fa-brands fa-bitcoin text-[#f7931a] mr-1"></i>Bitcoin</td><td class="py-2.5 pr-3 text-right font-semibold">€ 50,00</td><td class="py-2.5 text-right"><a href="factuur.html?nr=PD-2026-000123&amp;bundel=500&amp;bedrag=50&amp;methode=btc" class="text-pd font-semibold"><i class="fa fa-file-pdf mr-1"></i>Factuur</a></td></tr><tr class="border-b border-line"><td class="py-2.5 pr-3">28 okt 2026</td><td class="py-2.5 pr-3">20 credits <span class="text-[10px] font-semibold uppercase text-ink-muted bg-body-light rounded px-1 ml-1">voorbeeld</span></td><td class="py-2.5 pr-3"><i class="fa fa-phone text-pd mr-1"></i>Bellen (0906)</td><td class="py-2.5 pr-3 text-right font-semibold">€ 2,00</td><td class="py-2.5 text-right text-[11px] text-ink-muted">Via telefoonrekening</td></tr><tr><td colspan="5" class="pt-3 text-[11px] text-ink-muted"><a href="login.html" class="text-pd font-semibold">Log in</a> om je eigen aankopen en facturen te zien.</td></tr></tbody></table></div>
-   <div class="grid sm:grid-cols-2 gap-2 mt-3 text-[12px]">
-    <div class="rounded-lg bg-body-light p-3 flex gap-2.5"><i class="fa-brands fa-bitcoin text-[#f7931a] text-[16px] mt-0.5"></i><span><b class="text-[#212529]">Bitcoin, bank &amp; andere betaalmethoden:</b> <span class="text-ink-muted">je krijgt een nette factuur van Paydates met btw-specificatie (pdf), op je bedrijfsnaam als je KvK- en btw-gegevens hebt ingevuld. <a href="factuur.html" class="text-pd font-semibold">Voorbeeldfactuur</a></span></span></div>
-    <div class="rounded-lg bg-body-light p-3 flex gap-2.5"><i class="fa fa-phone text-pd text-[14px] mt-0.5"></i><span><b class="text-[#212529]">Bellen (0906) &amp; sms:</b> <span class="text-ink-muted">de kosten staan op je telefoonrekening of gaan van je beltegoed af. Dit is geen factuur van Paydates; je ziet de aankoop hier wel in je overzicht.</span></span></div>
+ <header class="adv-hero">
+  <div class="kicker">Credits</div>
+  <h1>Credits kopen</h1>
+  <p class="lead">10 credits = € 1. Credits verlopen niet. Eenmalig, geen abonnement.</p>
+  <div class="btns"><button type="button" data-co-pay="credits_eur_50" class="btn btn-pd">Betalen · € 50</button><a href="credits-kopen.html" class="btn btn-ghost">Ander bedrag</a></div>
+  <p class="cr-bal-line"><span>Je saldo</span> <b><span id="credBal" data-pdx-credits>0</span></b> <a href="login.html" class="text-pd font-semibold" data-cr-login>Log in</a></p>
+ </header>
+
+ <section class="adv-sec" id="online">
+  <h2>Bedragen</h2>
+  <p class="lead">Online met iDEAL / Wero, Bancontact of Creditcard.</p>
+  <table class="adv-price cr-tbl"><thead><tr><th>Bedrag</th><th>Credits</th></tr></thead><tbody>
+   <tr class="cr-grp"><td colspan="2">Online</td></tr>
+   <tr><td><a href="credits-kopen.html?pakket=credits_eur_50" class="cr-pack">€ 50</a></td><td>500 credits</td></tr>
+   <tr><td><a href="credits-kopen.html?pakket=credits_eur_100" class="cr-pack">€ 100</a></td><td>1.000 credits</td></tr>
+   <tr><td><a href="credits-kopen.html?pakket=credits_eur_250" class="cr-pack">€ 250</a></td><td>2.500 credits</td></tr>
+   <tr><td><a href="credits-kopen.html?pakket=credits_eur_500" class="cr-pack">€ 500</a></td><td>5.000 credits</td></tr>
+   <tr class="cr-grp"><td colspan="2">Snel &amp; klein · alleen via bellen of sms</td></tr>
+   <tr><td>€ 2<span class="muted">Betaal via je telefoonrekening of beltegoed. Geen bankgegevens nodig.</span><span class="cr-acts"><button type="button" data-pay data-pay-only="0906,sms" data-pay-method="0906" data-pay-bundle="20" data-pay-product="20 credits" data-pay-amount="2,00" class="cr-linkbtn">Bellen</button><button type="button" data-pay data-pay-only="0906,sms" data-pay-method="sms" data-pay-product="20 credits" data-pay-amount="2,00" class="cr-linkbtn">SMS</button></span></td><td>20 credits<span class="muted">= 1× omhoog plaatsen</span></td></tr>
+   <tr class="cr-grp"><td colspan="2">Bundels met bonus · vanaf € 25 · alleen via Bitcoin</td></tr>
+   <tr><td><button type="button" data-pay data-pay-only="btc" data-pay-bundle="250" data-pay-product="250 credits" data-pay-amount="25,00" class="cr-linkbtn">€ 25</button></td><td>250 credits<span class="muted">basis</span></td></tr>
+   <tr><td><button type="button" data-pay data-pay-only="btc" data-pay-bundle="550" data-pay-product="550 credits" data-pay-amount="50,00" class="cr-linkbtn">€ 50</button></td><td>550 credits<span class="muted">+10% bonus</span></td></tr>
+   <tr><td><button type="button" data-pay data-pay-only="btc" data-pay-bundle="1200" data-pay-product="1.200 credits" data-pay-amount="100,00" class="cr-linkbtn">€ 100</button></td><td>1.200 credits<span class="muted">+20% bonus</span></td></tr>
+   <tr><td><button type="button" data-pay data-pay-only="btc" data-pay-bundle="3250" data-pay-product="3.250 credits" data-pay-amount="250,00" class="cr-linkbtn">€ 250</button></td><td>3.250 credits<span class="muted">+30% bonus</span></td></tr>
+  </tbody></table>
+  <p class="more"><a href="credits-kopen.html" class="text-pd font-semibold">Alle bedragen: € 50, € 100, € 150 … € 500</a> · <a href="credits-kopen.html?betaal=bitcoin" class="text-pd">Of met Bitcoin</a></p>
+  <p class="adv-note">Je betaalt op een beveiligde betaalpagina. Credits worden pas toegekend als de betaling door onze server is bevestigd. Je krijgt een factuur van Paydates (Forest Road B.V.). Rechtstreeks vanuit je eigen wallet betaal je met Bitcoin; het bedrag in BTC staat 15 minuten vast.</p>
+ </section>
+
+ <section class="adv-sec" id="gebruik">
+  <h2>Waar gebruik je credits voor?</h2>
+  <p class="lead">10 credits ≈ € 1</p>
+  <table class="adv-price"><thead><tr><th>Waarvoor</th><th>Credits</th></tr></thead><tbody>
+   <tr id="chatpas"><td>Chatpas<span class="muted">24 uur onbeperkt chatten met alle adverteerders, ook als het druk is. <a href="chatten.html" class="text-pd">Naar chatten</a></span></td><td>50 / 24 u<span class="muted">≈ € 5</span></td></tr>
+   <tr><td>Omhoog<span class="muted">Zet je advertentie direct weer bovenaan de lijst. Zonder credits: 1× bellen of sms (€ 2).</span></td><td>20<span class="muted">≈ € 2</span></td></tr>
+   <tr><td>VIP-plaatsing<span class="muted">Eenmalig te kopen. 7 dagen bovenaan en opvallend: gouden kader, VIP-rij, stories en een dagelijkse gratis bump. <a href="adverteren.html#vip" class="text-pd">VIP kopen</a></span></td><td>300<span class="muted">≈ € 30 · 7 dagen</span></td></tr>
+   <tr><td>Extra video<span class="muted">Voeg een extra video toe aan je advertentie.</span></td><td>20<span class="muted">≈ € 2</span></td></tr>
+   <tr><td>10× omhoog<span class="muted">Bundel van tien bumps, zelf in te zetten wanneer je wilt.</span></td><td>150<span class="muted">≈ € 15 (25% voordeel)</span></td></tr>
+   <tr><td>Automatisch omhoog<span class="muted">Elke dag op jouw tijdstip bovenaan, van je prepaid saldo. Stopt als je saldo op is of als je het uitzet.</span></td><td>15 / dag<span class="muted">≈ € 1,50 per dag</span></td></tr>
+  </tbody></table>
+ </section>
+
+ <div class="adv-more">
+  <details class="faq" id="betalen"><summary>Betaalmethoden</summary>
+   <div class="faq-body">
+    <p><b class="text-[#212529]">Bellen:</b> € 2 = 20 credits. Bel, ontvang een pincode en vul die in.</p>
+    <p><b class="text-[#212529]">SMS:</b> € 2 = 20 credits. Stuur een sms en vul de code in die je terugkrijgt.</p>
+    <p><b class="text-[#212529]">Online betalen:</b> € 50 – € 500. iDEAL / Wero, Bancontact of Creditcard op een beveiligde betaalpagina.</p>
+    <p><b class="text-[#212529]">Bitcoin:</b> € 25 · € 50 · € 100 · € 250. Bundels vanaf € 25 met bonus-credits, vanuit je eigen wallet.</p>
    </div>
-  </div></section>
+  </details>
+  <details class="faq"><summary>Verlopen mijn credits?</summary><div class="faq-body"><p>Nee, gekochte credits blijven onbeperkt geldig zolang je account actief is.</p></div></details>
+  <details class="faq"><summary>Kan ik credits terugkrijgen?</summary><div class="faq-body"><p>Ongebruikte credits kun je binnen 14 dagen na aankoop laten terugboeken via <a href="contact.html" class="text-pd">support</a>. Gebruikte credits zijn niet restitueerbaar.</p></div></details>
+  <details class="faq"><summary>Krijg ik een factuur?</summary><div class="faq-body"><p>Ja, als je betaalt met Bitcoin, bankoverschrijving of een andere directe betaalmethode krijg je een nette factuur van Paydates (Forest Road B.V.) met btw-specificatie, te vinden onder <a href="#facturen" class="text-pd">Facturen</a>. Betaal je met bellen (0906) of sms, dan staat de betaling op je telefoonrekening of gaat het van je beltegoed af; daarvoor maakt Paydates geen factuur. Bedrijven kunnen hun KvK- en btw-gegevens toevoegen.</p></div></details>
+  <details class="faq"><summary>Is betalen discreet?</summary><div class="faq-body"><p>Ja. Bij bellen en sms betaal je via je telefoonrekening of beltegoed, zonder bankgegevens te delen. Bij online betalen (iDEAL / Wero, Bancontact, Creditcard) zie je op je afschrift Forest Road B.V., niet Paydates. Grotere bundels (vanaf € 25) betaal je met Bitcoin vanuit je eigen wallet, zonder tussenkomst van een bank. Je aankopen zijn alleen zichtbaar in je eigen account.</p></div></details>
+  <details class="faq" id="facturen"><summary>Facturen</summary>
+   <div class="faq-body">
+    <p><a href="login.html" class="text-pd font-semibold">Log in</a> om je eigen aankopen en facturen te zien.</p>
+    <p><b class="text-[#212529]">Bitcoin, bank &amp; andere betaalmethoden:</b> je krijgt een nette factuur van Paydates met btw-specificatie (pdf), op je bedrijfsnaam als je KvK- en btw-gegevens hebt ingevuld. <a href="factuur.html" class="text-pd font-semibold">Voorbeeldfactuur</a></p>
+    <p><b class="text-[#212529]">Bellen (0906) &amp; sms:</b> de kosten staan op je telefoonrekening of gaan van je beltegoed af. Dit is geen factuur van Paydates; je ziet de aankoop hier wel in je overzicht.</p>
+   </div>
+  </details>
+ </div>
+ <script>
+ (function(){
+   function openHash(){
+     var h=(location.hash||'').replace('#','');
+     if(!h) return;
+     var el=document.getElementById(h);
+     if(!el) return;
+     var d=el.closest('details');
+     if(el.tagName==='DETAILS') d=el;
+     if(d) d.open=true;
+   }
+   openHash();
+   window.addEventListener('hashchange',openHash);
+ })();
+ </script>
 </div>
 <!-- FOOTER -->
 <footer class="bg-white border-t border-line mt-8 text-[13px]">

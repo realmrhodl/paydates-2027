@@ -116,3 +116,17 @@ textarea.pdx-in{min-height:110px;resize:vertical}
 .pdx-nav a{min-height:44px;box-sizing:border-box;padding:8px 12px}
 #burger,#logout,button#burger,button#logout{min-height:44px;min-width:44px;box-sizing:border-box;padding:8px 10px}
 .pdx-row:has(> .pdx-btn),.pdx-actions,div:has(> .pdx-btn + .pdx-btn){gap:8px}
+
+/* advertentie-plaatsen: rustiger stappen, geen dubbele accountnavigatie op desktop */
+body[data-page="advertentie-plaatsen"] .pdx-side>.pdx-nav{display:none}
+body[data-page="advertentie-plaatsen"] .pdx-side{grid-template-columns:minmax(0,1fr)}
+body[data-page="advertentie-plaatsen"] .pdx-wrap{max-width:760px}
+.wz-prog{height:4px;background:#e6e9f2;border-radius:999px;overflow:hidden;margin-top:2px}
+.wz-prog-bar{height:100%;background:#7351c0;border-radius:999px}
+.wz-jump{list-style:none;display:flex;gap:6px;overflow-x:auto;padding:0;margin:10px 0 0}
+.wz-jump button{border:0;background:none;color:#5d738d;font:inherit;font-size:12px;font-weight:600;padding:8px 4px;min-height:44px;white-space:nowrap;cursor:pointer}
+.wz-jump button.on{color:#7351c0}
+.wz-prog{background:#d5dbe8}
+@media(max-width:639px){
+  body[data-page="advertentie-plaatsen"] .pdx-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

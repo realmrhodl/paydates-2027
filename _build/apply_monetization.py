@@ -84,6 +84,12 @@ C=os.path.join(R,'credits.html')
 CARDS='<!-- PDX-CR-MODEL --><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-layer-group"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 150</span></div><div class="font-semibold text-[#212529] mt-3">10× omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Bundel van tien bumps, zelf in te zetten wanneer je wilt.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 15 (25% voordeel)</div></div><div class="cr-use"><div class="flex items-center justify-between gap-2"><span class="cr-ic"><i class="fa fa-rotate"></i></span><span class="cr-cost"><i class="fa fa-coins text-gold"></i> 15 / dag</span></div><div class="font-semibold text-[#212529] mt-3">Automatisch omhoog</div><p class="text-[12px] text-ink-muted mt-1 leading-snug">Elke dag op jouw tijdstip bovenaan, van je prepaid saldo. Stopt als je saldo op is of als je het uitzet.</p><div class="text-[11px] text-ink-soft mt-2">≈ € 1,50 per dag</div></div><!-- /PDX-CR-MODEL -->'
 def credits():
     s=open(C,encoding='utf-8').read()
+    if '<!-- PDX-CR-CALM -->' in s:
+        s=s.replace('Credits kopen – boost, TOP &amp; VIP | Paydates.nl','Credits kopen – prepaid omhoog en VIP | Paydates.nl')
+        s=s.replace('Credits kopen – boost, TOP & VIP | Paydates.nl','Credits kopen – prepaid omhoog en VIP | Paydates.nl')
+        open(C,'w',encoding='utf-8').write(s)
+        print('credits.html: rustige layout, kaarten niet teruggezet')
+        return
     s=s.replace('Credits kopen – boost, TOP &amp; VIP | Paydates.nl','Credits kopen – prepaid omhoog en VIP | Paydates.nl')
     s=s.replace('Credits kopen – boost, TOP & VIP | Paydates.nl','Credits kopen – prepaid omhoog en VIP | Paydates.nl')
     oldd='Koop credits op Paydates.nl om je advertentie te boosten, TOP of VIP te worden en toegang te krijgen tot de drukke chatrooms.'

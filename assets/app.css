@@ -820,3 +820,74 @@ form[data-pd-form] label.flex.items-start input[type=checkbox]{
   .adv-price td:last-child{text-align:left;padding:0 0 .85rem;font-weight:600;white-space:normal;border-bottom:1px solid #eef1f7}
   .adv-price tr:last-child td:last-child{border-bottom:0}
 }
+
+/* credits.html — rustige layout, zelfde taal als adverteren.html */
+.adv-page #online,.adv-page #gebruik,.adv-page #chatpas,.adv-page #facturen{scroll-margin-top:120px}
+.cr-bal-line{margin:1rem 0 0;font-size:13px;color:#5d738d}
+.cr-bal-line b{color:#212529;font-weight:600;margin:0 .35rem 0 .15rem}
+.adv-price a.cr-pack{display:inline;border:0;padding:0;border-radius:0;background:none;color:#212529;font-weight:600;text-decoration:none}
+.adv-price a.cr-pack:hover{background:none;color:#7351c0;text-decoration:underline}
+.cr-linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#212529;font:inherit;font-weight:600;cursor:pointer}
+.cr-linkbtn:hover{color:#7351c0;text-decoration:underline}
+.cr-acts{display:flex;gap:1.1rem;margin-top:.15rem}
+.cr-acts .cr-linkbtn{color:#7351c0;font-weight:600}
+.adv-price tr.cr-grp td{padding:1.35rem 0 .35rem;border-bottom:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7351c0}
+.adv-price tr.cr-grp + tr td{border-top:1px solid #dfe4f1}
+@media(max-width:480px){
+  .adv-price tr.cr-grp td{padding:1.2rem 0 .2rem}
+}
+
+.adv-price tr.cr-grp td,.adv-price tr.cr-grp td:last-child{text-align:left}
+.adv-price td.cr-amtcell{white-space:nowrap}
+@media(max-width:480px){
+  .cr-tbl{display:table}
+  .cr-tbl tbody{display:table-row-group}
+  .cr-tbl thead{display:none}
+  .cr-tbl tr{display:table-row}
+  .cr-tbl td{display:table-cell;width:auto;padding:.8rem 0;border-bottom:1px solid #eef1f7}
+  .cr-tbl td:last-child{text-align:right;padding-left:1rem;border-bottom:1px solid #eef1f7}
+  .cr-tbl tr.cr-grp td,.cr-tbl tr.cr-grp td:last-child{border-bottom:0;padding:1.2rem 0 .3rem}
+  .cr-tbl tr:last-child td{border-bottom:0}
+}
+
+/* credits-kopen.html — rustige checkout, zelfde taal als adverteren.html */
+.ck-page .adv-hero{margin-top:1.25rem}
+.ck-page .bk-shell{margin-top:2rem;background:transparent;border-radius:0;box-shadow:none;border-top:1px solid #dfe4f1;overflow:visible}
+@media(min-width:960px){.ck-page .bk-shell{grid-template-columns:minmax(0,1fr) 320px;gap:2.5rem}}
+.ck-page .bk-main,.ck-page .bk-side{padding:1.5rem 0 0;background:transparent}
+@media(min-width:960px){.ck-page .bk-side{border-left:1px solid #eef1f7;padding-left:2rem}}
+.ck-page .bk-sn{width:auto;height:auto;background:none;box-shadow:none;color:#7351c0;font-size:12px;font-weight:700;letter-spacing:.06em}
+.ck-page .bk-sh{margin-bottom:1rem;gap:8px}
+.ck-page .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:0}
+@media(min-width:640px){.ck-page .bk-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
+.ck-page .bk-opt{min-height:72px;border:1px solid #dfe4f1;border-radius:.6rem;padding:12px 6px;box-shadow:none;transform:none}
+.ck-page .bk-opt:hover{transform:none;box-shadow:none;border-color:#b9aadf}
+.ck-page .bk-opt.on{background:#fff;border-color:#7351c0;box-shadow:inset 0 0 0 1px #7351c0}
+.ck-page .bk-opt-c{font-size:18px;font-weight:700;letter-spacing:0}
+.ck-page .bk-opt.on .bk-opt-c{color:#212529}
+.ck-page .bk-opt.on .bk-opt-e{color:#5d738d}
+.ck-page .bk-chk{display:none}
+.ck-page .bk-use{margin-top:1.25rem;background:transparent;padding:0;border-radius:0}
+.ck-page .bk-use-t{color:#5d738d;letter-spacing:.04em}
+.ck-page .bk-use-i>i{display:none}
+.ck-page .bk-prod{background:transparent;border:0;padding:0;gap:0}
+.ck-page .bk-prod-ic{display:none}
+.ck-page .bk-pay{background:#7351c0;box-shadow:none;border-radius:999px;font-size:15px;padding:13px 16px}
+.ck-page .bk-pay:hover{transform:none;filter:none;background:#5c419a}
+.ck-page .bk-btc{border:1px solid #dfe4f1;background:#fff;color:#212529;border-radius:999px;font-weight:600}
+.ck-page .bk-btc i{color:#5d738d}
+.ck-page .bk-pm span{background:transparent;border:0;padding:0 4px;font-weight:500;color:#5d738d}
+.ck-page .bk-steps li{background:transparent;box-shadow:none;padding:0;border-radius:0}
+.ck-page .bk-step{background:none;width:auto;height:auto;color:#7351c0;font-size:11px;letter-spacing:.08em}
+.ck-page .bk-faq{background:transparent;box-shadow:none;padding:0;border-radius:0}
+.ck-page .grid.pt-12{padding-top:2.5rem}
+.cr-tbl{table-layout:fixed;width:100%}
+.cr-tbl td:first-child{width:58%}
+.cr-tbl td:last-child{width:42%}
+.cr-tbl tr.cr-grp td{width:auto}
+.ck-page .bk-sn{display:none}
+.ck-page .bk-use-g{display:flex;flex-wrap:wrap;gap:.35rem 1.75rem}
+.ck-page .bk-use-i{gap:6px}
+@media(min-width:481px){
+  #gebruik .adv-price td:last-child .muted{white-space:nowrap}
+}
