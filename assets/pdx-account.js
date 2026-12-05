@@ -1,5 +1,5 @@
-/* Paydates V2 — accountomgeving adverteerders (concept): login/registratie-mock, dashboard, advertentie-wizard,
-   mijn advertenties, KYC-stappen, bedrijf claimen. Geen echte betalingen, geen KYC-API, geen uploads. */
+/* Paydates — ledenomgeving: inloggen/registreren, dashboard, wallet, berichten, advertentie-wizard,
+   mijn advertenties, verificatie, bedrijf claimen, instellingen. Data via PDX.db() (assets/pdx.js). */
 (function(){
 'use strict';
 const P=window.PDX; if(!P)return;
@@ -15,7 +15,7 @@ function userMut(fn){const d=db();const u=d.users.find(x=>x.id===(me()||{}).id);
 function ledger(u,delta,t){u.ledger=u.ledger||[];u.ledger.unshift({at:P.now(),delta,t,bal:u.credits});}
 function spend(cost,label,adFn){
   return userMut((u,d)=>{if(u.credits<cost){toast('Onvoldoende credits ('+u.credits+' / '+cost+')');return false;}
-    u.credits-=cost;ledger(u,-cost,label);if(adFn)adFn(d);d.audit.unshift({at:P.now(),actor:u.username,action:'credits',target:label,detail:'-'+cost+' cr (mock)'});return true;});
+    u.credits-=cost;ledger(u,-cost,label);if(adFn)adFn(d);d.audit.unshift({at:P.now(),actor:u.username,action:'credits',target:label,detail:'-'+cost+' cr'});return true;});
 }
 
 /* ---- header: ingelogd? ---- */
@@ -24,15 +24,16 @@ function header(){
   $$('a[href="login.html"]').forEach(a=>{if(a.closest('form')||a.closest('[data-pdx-keep]'))return;const i=a.querySelector('i.fa-right-to-bracket');if(i){a.href=homeFor(u);i.className='fa fa-circle-user text-[14px] mb-0.5';if(a.lastChild&&a.lastChild.nodeType===3)a.lastChild.textContent='Account';}});
 }
 
-/* ---- concept-balk boven accountpagina's ---- */
+/* ---- accountmenu ---- */
 function accBar(u,active){
-  const items=[['dashboard','dashboard.html','fa-gauge','Dashboard'],['ads','mijn-advertenties.html','fa-rectangle-list','Mijn advertenties'],['new','advertentie-plaatsen.html','fa-plus','Nieuwe advertentie'],['kyc','kyc.html','fa-id-card','Verificatie (KYC)'],['credits','credits.html','fa-coins','Credits kopen'],['fav','favorieten.html','fa-heart','Favorieten'],['set','account-instellingen.html','fa-gear','Instellingen']];
-  if(u.role==='bedrijf')items.splice(4,0,['claim','bedrijf-claimen.html','fa-building','Bedrijf claimen']);
+  const unread=(()=>{try{return db().mail.log.filter(m=>m.userId===u.id&&!m.read).length}catch(e){return 0}})();
+  const items=[['dashboard','dashboard.html','fa-gauge','Dashboard'],['ads','mijn-advertenties.html','fa-rectangle-list','Mijn advertenties'],['new','advertentie-plaatsen.html','fa-plus','Nieuwe advertentie'],['wallet','wallet.html','fa-wallet','Wallet'],['msg','berichten.html','fa-envelope','Berichten'+(unread?` <span class="pdx-nav-n">${unread}</span>`:'')],['banners','banners.html','fa-rectangle-ad','Banners'],['kyc','kyc.html','fa-id-card','Verificatie'],['fav','favorieten.html','fa-heart','Favorieten'],['set','account-instellingen.html','fa-gear','Instellingen']];
+  if(u.role==='bedrijf')items.splice(6,0,['claim','bedrijf-claimen.html','fa-building','Bedrijf claimen']);
   if(P.isAdmin(u))items.push(['admin','admin/index.html','fa-user-shield','Adminpanel']);
   return `<nav class="pdx-card pdx-nav" aria-label="Accountmenu">${items.map(i=>`<a href="${i[1]}" class="${i[0]===active?'on':''}"><i class="fa ${i[2]}"></i>${i[3]}</a>`).join('')}<a href="#" data-logout><i class="fa fa-right-from-bracket"></i>Uitloggen</a></nav>`;
 }
 function bindLogout(){$$('[data-logout]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();P.logout();location.href='login.html';}));}
-const demoNote='';
+const demoNote='';/* leeg: geen meldingsbalk */
 
 /* ================= LOGIN ================= */
 function pageLogin(){
@@ -43,12 +44,13 @@ function pageLogin(){
   if(u&&host){const n=document.createElement('div');n.className='pdx-demo';n.style.marginTop='12px';n.innerHTML=`<i class="fa fa-circle-user"></i><div>Je bent ingelogd als <b>${esc(u.username)}</b> (${esc(u.role)}). <a href="${homeFor(u)}" style="color:#7351c0;font-weight:600">Naar ${P.isAdmin(u)?'adminpanel':'dashboard'}</a> · <a href="#" data-logout style="color:#c92a2a">Uitloggen</a></div>`;host.insertBefore(n,host.querySelector('form'));bindLogout();}
   const err=document.createElement('div');err.className='pdx-badge bad';err.style.cssText='display:none;padding:8px 12px;border-radius:.4rem;font-size:13px';
   const btn=f.querySelector('button');btn.parentElement.insertBefore(err,btn);
-  const demo=document.createElement('div');demo.style.cssText='margin-top:12px';demo.innerHTML=`<div class="pdx-muted pdx-small" style="margin-bottom:6px">Snel inloggen</div><div class="pdx-row"><button type="button" class="pdx-btn sm" data-demo="adverteerder@demo.paydates.test">Adverteerder</button><button type="button" class="pdx-btn sm" data-demo="bedrijf@demo.paydates.test">Bedrijf</button><button type="button" class="pdx-btn sm" data-demo="admin@demo.paydates.test">Admin</button></div>`;
   const note=f.querySelector('.fa-flask');if(note){const p=note.closest('p');if(p)p.remove();}
-  f.appendChild(demo);
-  demo.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{$('#em').value=b.dataset.demo;$('#pw').value='demo';go();});
-  function go(){const r=P.login($('#em').value,$('#pw').value);if(!r.ok){err.textContent=r.err;err.style.display='flex';return;}
-    toast('Ingelogd als '+r.user.username);setTimeout(()=>location.href=next||homeFor(r.user),350);}
+  function done(u){toast('Ingelogd als '+u.username);setTimeout(()=>location.href=next||homeFor(u),350);}
+  function go(){const em=$('#em').value,pw=$('#pw').value;const r=P.login(em,pw);if(!r.ok){err.textContent=r.err;err.style.display='flex';return;}
+    if(!r.user.twofa||!r.user.twofaSecret)return done(r.user);
+    P.logout();err.style.display='none';let box=$('#pd2fa');if(!box){box=document.createElement('div');box.id='pd2fa';box.style.cssText='display:grid;gap:6px;margin:10px 0';box.innerHTML='<label class="pdx-lbl" for="pd2c">Code uit je authenticator-app</label><input class="pdx-in" id="pd2c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 cijfers">';btn.parentElement.insertBefore(box,err);}
+    const c=$('#pd2c');c.focus();if(!/^\d{6}$/.test(c.value.trim()))return;
+    totpCheck(r.user.twofaSecret,c.value.trim()).then(ok=>{if(!ok){err.textContent='Code klopt niet.';err.style.display='flex';return;}const r2=P.login(em,pw);if(r2.ok)done(r2.user);});}
   window.addEventListener('submit',e=>{if(e.target!==f)return;e.preventDefault();e.stopImmediatePropagation();if(!f.reportValidity())return;go();},true);
 }
 
@@ -76,13 +78,13 @@ function pageRegister(){
 function pageReset(){
   const f=$('form[data-pd-form]'); if(!f)return;
   window.addEventListener('submit',e=>{if(e.target!==f||!f.checkValidity())return;const em=f.querySelector('input[type=email]').value.trim().toLowerCase();const u=db().users.find(x=>x.email.toLowerCase()===em);
-    if(u){P.mailSim(u,'reset',{link:'https://paydates.nl/reset?token=DEMO-'+Math.random().toString(36).slice(2,8)});audit('password-reset',u.username,'Resetmail verstuurd (self-service)');}},true);
+    if(u){P.mailSim(u,'reset',{link:'https://paydates.nl/reset?token='+Math.random().toString(36).slice(2,14)});audit('password-reset',u.username,'Resetmail verstuurd (self-service)');}},true);
   const n=f.querySelector('.fa-flask');if(n){const p=n.closest('p');if(p)p.remove();}
 }
 
 /* ================= ACCOUNT (bestaand) ================= */
 function pageAccount(){
-  const u=me(); if(!u)return;
+  const u=P.requireLogin(); if(!u)return;
   const info=document.querySelector('.fa-circle-info');if(info){const b=info.closest('.block')||info.parentElement;if(b)b.innerHTML=`<i class="fa fa-circle-user text-pd mt-0.5"></i><p class="text-[13px] text-ink-muted">Ingelogd als <b class="text-[#212529]">${esc(u.username)}</b> (${esc(u.role)}). ${u.role!=='klant'?'<a href="dashboard.html" class="text-pd font-semibold">Naar je adverteerdersdashboard</a> · ':''}<a href="#" data-logout class="text-[#c92a2a]">Uitloggen</a></p>`;bindLogout();}
   const d=db();const ads=d.ads.filter(a=>a.owner===u.id);
   const k=$$('#overzicht .text-\\[22px\\]');if(k.length===3){k[0].textContent=u.credits;k[1].textContent=ads.filter(a=>a.status==='live').length;k[2].textContent=ads.reduce((s,a)=>s+(a.views||0),0).toLocaleString('nl-NL');}
@@ -103,24 +105,23 @@ function pageDashboard(root){
    ${demoNote}
    ${u.role==='klant'?`<div class="pdx-card pdx-card-b pdx-between"><div><b>Je hebt een klantaccount.</b><p class="pdx-sub">Wil je zelf adverteren? Zet je account om naar adverteerder (21+, verificatie verplicht).</p></div><button class="pdx-btn pd" id="toAdv">Word adverteerder</button></div>`:''}
    <div class="pdx-grid pdx-g4">
-    <div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Creditsaldo</div><div class="n" id="kCred">${u.credits}</div><div class="s">${u.bonus?'+ '+u.bonus+' bonus · ':''}≈ ${eur(u.credits/d.pay.rates.credPerEur)} · <a href="#" id="demoCred" style="color:#7351c0">+100 credits</a></div></div>
+    <div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Creditsaldo</div><div class="n" id="kCred">${u.credits}</div><div class="s">${u.bonus?'+ '+u.bonus+' bonus · ':''}≈ ${eur(u.credits/d.pay.rates.credPerEur)} · <a href="wallet.html" style="color:#7351c0">Wallet</a></div></div>
     <div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Actieve advertenties</div><div class="n">${live.length}<span style="font-size:13px;color:#a1aebd"> / ${ads.length}</span></div><div class="s">${ads.filter(a=>a.status==='wacht').length} wacht op moderatie</div></div>
     <div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Profielweergaven</div><div class="n">${views.toLocaleString('nl-NL')}</div><div class="s">${clicks.toLocaleString('nl-NL')} contactkliks</div></div>
-    <div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Verificatie</div><div style="margin:6px 0">${kycBadge(u.kyc)}</div><div class="s"><a href="kyc.html" style="color:#7351c0">${u.kyc==='goedgekeurd'?'Bekijk status':'Start / bekijk verificatie'}</a></div></div>
+    <div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Verificatie</div><div style="margin:6px 0">${kycBadge(u.kyc)}</div><div class="s"><a href="kyc.html" style="color:#7351c0">${u.kyc==='goedgekeurd'?'Bekijk status':u.kyc==='ingediend'?'Bekijk aanvraag':'Verificatie starten'}</a></div></div>
    </div>
-   ${u.kyc!=='goedgekeurd'&&u.role!=='klant'?`<div class="pdx-card pdx-card-b pdx-between" style="border-left:4px solid #7351c0"><div><b>Verifieer je account</b><p class="pdx-sub">Geverifieerde advertenties krijgen het paarse vinkje en staan hoger in de resultaten.</p></div><a class="pdx-btn pd" href="kyc.html">Naar verificatie</a></div>`:''}
+   ${u.kyc!=='goedgekeurd'&&u.role!=='klant'?kycCard(u,true):''}
    <div class="pdx-card"><div class="pdx-card-h"><span>Mijn advertenties</span><a href="mijn-advertenties.html" style="color:#7351c0">Alles beheren →</a></div>
-    ${ads.length?`<div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Advertentie</th><th>Status</th><th>Loopt tot</th><th>Weergaven</th><th>Boosts</th></tr></thead><tbody>${ads.slice(0,6).map(a=>`<tr><td><b>${esc(a.title)}</b><div class="pdx-xs pdx-muted">${esc(a.type)} · ${esc(a.city)}</div></td><td>${adBadge(a)}</td><td>${fmtD(a.expires)}</td><td>${(a.views||0).toLocaleString('nl-NL')}</td><td>${a.vip?'<span class="pdx-badge gold">VIP</span> ':''}${a.top?'<span class="pdx-badge pd">TOP</span> ':''}${a.bumps||0}× omhoog</td></tr>`).join('')}</tbody></table></div>`:'<div class="pdx-card-b pdx-muted" style="text-align:center;padding:30px">Nog geen advertenties. <a href="advertentie-plaatsen.html" style="color:#7351c0;font-weight:600">Plaats je eerste advertentie</a></div>'}
+    ${ads.length?`<div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Advertentie</th><th>Status</th><th>Loopt tot</th><th>Weergaven</th><th>Boosts</th></tr></thead><tbody>${ads.slice(0,6).map(a=>`<tr><td><b>${esc(a.title)}</b><div class="pdx-xs pdx-muted">${esc(a.type)} · ${esc(a.city)}</div></td><td>${adBadge(a)}</td><td>${fmtD(a.expires)}</td><td>${(a.views||0).toLocaleString('nl-NL')}</td><td>${a.vip?'<span class="pdx-badge gold">VIP</span> ':''}${a.top?'<span class="pdx-badge pd">TOP</span> ':''}${a.bumps||0}× omhoog</td></tr>`).join('')}</tbody></table></div>`:'<div class="pd-empty"><span class="ic"><i class="fa fa-rectangle-list"></i></span><b>Nog geen advertenties</b><p>Plaatsen is '+(+d.pay.rates.adPrice?d.pay.rates.adPrice+' credits':'gratis')+' en duurt een paar minuten. Na moderatie staat je advertentie online.</p><a class="pdx-btn pd" href="advertentie-plaatsen.html"><i class="fa fa-plus"></i> Plaats je eerste advertentie</a></div>'}
    </div>
    <div class="pdx-grid pdx-g2">
     <div class="pdx-card"><div class="pdx-card-h">Tarieven (credits)</div><div class="pdx-card-b pdx-small" style="display:grid;gap:6px">
       <div class="pdx-between"><span>Omhoog plaatsen</span><b>${d.pay.rates.bump} cr</b></div><div class="pdx-between"><span>VIP-plaatsing</span><b>${d.pay.rates.vip7} cr · 7 dagen</b></div><div class="pdx-between"><span>Chatpas</span><b>${d.pay.rates.chatpass24} cr / 24 uur</b></div><div class="pdx-xs pdx-muted">${d.pay.rates.credPerEur} credits = € 1 · bundels € 50 – € 500</div></div></div>
-    <div class="pdx-card"><div class="pdx-card-h">Laatste transacties</div><div class="pdx-card-b pdx-small">${(u.ledger||[]).slice(0,6).map(l=>`<div class="pdx-between" style="padding:4px 0;border-bottom:1px solid #eef1f7"><span>${esc(l.t)}<div class="pdx-xs pdx-muted">${fmtDT(l.at)}</div></span><b style="color:${l.delta<0?'#c92a2a':'#2b8a3e'}">${l.delta>0?'+':''}${l.delta} cr</b></div>`).join('')||'<span class="pdx-muted">Nog geen transacties.</span>'}</div></div>
+    <div class="pdx-card"><div class="pdx-card-h"><span>Laatste transacties</span><a href="wallet.html" style="color:#7351c0">Wallet →</a></div><div class="pdx-card-b pdx-small">${(u.ledger||[]).slice(0,6).map(l=>`<div class="pdx-between" style="padding:4px 0;border-bottom:1px solid #eef1f7"><span>${esc(l.t)}<div class="pdx-xs pdx-muted">${fmtDT(l.at)}</div></span><b style="color:${l.delta<0?'#c92a2a':'#2b8a3e'}">${l.delta>0?'+':''}${l.delta} cr</b></div>`).join('')||'<div class="pd-empty" style="padding:18px 8px"><b>Nog geen transacties</b><p>Opwaarderingen en bestedingen verschijnen hier.</p><a class="pdx-btn sm" href="credits-kopen.html">Credits kopen</a></div>'}</div></div>
    </div>
    ${plan?`<div class="pdx-card"><div class="pdx-card-h"><span>Bedrijfsprofiel · ${esc(u.company.name||'—')}</span><span class="pdx-badge pd">${esc(plan.t)}</span></div><div class="pdx-card-b"><div class="pdx-grid pdx-g3">${d.pay.clubPlans.map(p=>`<div class="pdx-opt${p.k===plan.k?' on':''}" style="flex-direction:column"><b>${esc(p.t)} · ${p.eur?eur(p.eur)+' / maand':'gratis'}</b><ul class="pdx-xs pdx-muted" style="margin:4px 0 0 14px;list-style:disc">${p.features.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>${p.k!==plan.k?`<button class="pdx-btn sm" disabled title="Betalingen nog niet geactiveerd" style="margin-top:8px">Upgraden (binnenkort)</button>`:'<span class="pdx-xs" style="color:#7351c0;margin-top:8px">Huidig pakket</span>'}</div>`).join('')}</div><p class="pdx-xs pdx-muted" style="margin-top:8px">Abonnementen worden pas geactiveerd na goedkeuring van betalingen. <a href="bedrijf-claimen.html" style="color:#7351c0">Bestaand club- of privéhuisprofiel claimen →</a></p></div></div>`:''}
   </div></div>`;
   bindLogout();
-  const dc=$('#demoCred');if(dc)dc.onclick=e=>{e.preventDefault();userMut(u=>{u.credits+=100;ledger(u,100,'Credits');});toast('+100 credits');pageDashboard(root);};
   const ta=$('#toAdv');if(ta)ta.onclick=()=>{userMut(u=>{u.role='adverteerder';});audit('role','self','klant → adverteerder');pageDashboard(root);};
 }
 
@@ -157,9 +158,9 @@ function smsBump(adId,done){const d=db();const r=d.pay.rates;const call=d.pay.me
    <p class="pdx-xs pdx-muted">Bellen en sms zijn alleen beschikbaar in Nederland. De code ontvang je na het bellen of sms’en.</p></div></div>`;
   document.body.appendChild(m);const close=()=>m.remove();m.querySelectorAll('[data-x]').forEach(b=>b.onclick=close);m.onclick=e=>{if(e.target===m)close();};
   m.querySelector('#sbGo').onclick=()=>{const c=m.querySelector('#sbCode').value.replace(/\s|-/g,'');const msg=m.querySelector('#sbMsg');
-    if(!/^[0-9A-Za-z]{4,8}$/.test(c))return msg.textContent='Ongeldige code.';if(c==='0000')return msg.textContent='Deze code is al gebruikt.';if(c==='1111')return msg.textContent='Deze code is verlopen.';
-    const d2=db();const a=d2.ads.find(x=>x.id===adId);a.bumps=(a.bumps||0)+1;a.bumpedAt=a.lastBump=P.now();const u=d2.users.find(x=>x.id===a.owner);
-    if(u)ledger(u,0,'1× omhoog via bellen/sms ('+eur(r.smsCallEur)+', geen credits): '+a.title);d2.audit.unshift({at:P.now(),actor:u?u.username:'?',action:'ad-bump-sms',target:a.id,detail:eur(r.smsCallEur)+' via telefoon (mock)'});save(d2);close();toast('Omhoog geplaatst');done&&done();};}
+    if(!/^[0-9A-Za-z]{4,8}$/.test(c))return msg.textContent='Ongeldige code.';const d2=db();d2.smsCodes=d2.smsCodes||[];const sc=d2.smsCodes.find(x=>x.code.toUpperCase()===c.toUpperCase());
+    if(!sc)return msg.textContent='Deze code is onbekend. Controleer de code uit het gesprek of de sms.';if(sc.used)return msg.textContent='Deze code is al gebruikt.';if(Date.now()-+new Date(sc.at)>864e5)return msg.textContent='Deze code is verlopen (24 uur geldig).';sc.used=P.now();const a=d2.ads.find(x=>x.id===adId);a.bumps=(a.bumps||0)+1;a.bumpedAt=a.lastBump=P.now();const u=d2.users.find(x=>x.id===a.owner);
+    if(u)ledger(u,0,'1× omhoog via bellen/sms ('+eur(r.smsCallEur)+', geen credits): '+a.title);d2.audit.unshift({at:P.now(),actor:u?u.username:'?',action:'ad-bump-sms',target:a.id,detail:eur(r.smsCallEur)+' via telefoon'});save(d2);close();toast('Omhoog geplaatst');done&&done();};}
 
 /* ================= MIJN ADVERTENTIES ================= */
 function pageMyAds(root){
@@ -176,14 +177,14 @@ function pageMyAds(root){
       <a class="pdx-btn sm" href="advertentie-plaatsen.html?edit=${a.id}"><i class="fa fa-pen"></i> Bewerken</a>
       ${a.status==='live'?`<button class="pdx-btn sm" data-act="pause"><i class="fa fa-pause"></i> Pauzeren</button>`:a.status==='gepauzeerd'?`<button class="pdx-btn sm" data-act="resume"><i class="fa fa-play"></i> Hervatten</button>`:''}
       <button class="pdx-btn sm" data-act="extend"><i class="fa fa-calendar-plus"></i> Verlengen +${d.settings.adDays} dagen</button>
-      <a class="pdx-btn sm" href="advertentie.html?${a.listingId?'id='+a.listingId:'ad='+a.id}" target="_blank"><i class="fa fa-eye"></i> ${a.listingId?'Bekijk':'Voorbeeld'}</a>
+      <a class="pdx-btn sm" href="advertentie.html?${a.listingId?'id='+a.listingId:'ad='+a.id}" target="_blank"><i class="fa fa-eye"></i> Bekijk</a>
       <button class="pdx-btn sm red" data-act="del"><i class="fa fa-trash"></i> Verwijderen</button></div>
      <div class="pdx-row" style="padding-top:8px;border-top:1px solid #eef1f7"><span class="pdx-xs pdx-muted" style="width:100%">Promoten${a.bumpStock?` · nog <b>${a.bumpStock}×</b> omhoog in je bundel`:''}${a.lastBump||a.bumpedAt?` · laatst omhoog ${fmtDT(a.lastBump||a.bumpedAt)}`:''}</span>
       ${adIsNl(a)?`<button class="pdx-btn sm pd" data-act="sms" ${a.status!=='live'?'disabled':''}><i class="fa fa-phone"></i> Omhoog via bellen/sms · ${eur(R.smsCallEur)}</button>`:`<button class="pdx-btn sm pd" data-act="btc" ${a.status!=='live'?'disabled':''}><i class="fa-brands fa-bitcoin"></i> Omhoog met Bitcoin · ${eur(R.smsCallEur)}</button>`}
       <button class="pdx-btn sm" data-act="bump" ${a.status!=='live'?'disabled':''}><i class="fa fa-arrow-up"></i> ${a.bumpStock?'Omhoog uit bundel':'Omhoog · '+R.bump+' cr'}</button>
       <button class="pdx-btn sm" data-act="bundle"><i class="fa fa-layer-group"></i> Bundel 10× · ${R.bump10} cr</button>
       <label class="pdx-opt" style="padding:4px 10px"><input type="checkbox" data-auto ${a.auto?'checked':''}> Elke dag automatisch omhoog · ${R.autoBumpDay} cr/dag</label>
-      <button class="pdx-btn sm" data-act="vip" ${a.status!=='live'?'disabled':''}><i class="fa fa-crown"></i> VIP-plaatsing · ${R.vip7} cr · 7 dagen</button></div></div></div>`).join(''):'<div class="pdx-card pdx-card-b pdx-muted" style="text-align:center;padding:40px"><i class="fa fa-rectangle-list" style="font-size:30px;color:#cdc1e9"></i><p style="margin-top:8px">Je hebt nog geen advertenties.</p></div>'}
+      <button class="pdx-btn sm" data-act="vip" ${a.status!=='live'?'disabled':''}><i class="fa fa-crown"></i> VIP-plaatsing · ${R.vip7} cr · 7 dagen</button></div></div></div>`).join(''):'<div class="pdx-card pd-empty"><span class="ic"><i class="fa fa-rectangle-list"></i></span><b>Je hebt nog geen advertenties</b><p>Maak je eerste advertentie aan. Na moderatie staat hij online en kun je hem hier omhoog plaatsen, verlengen of pauzeren.</p><a class="pdx-btn pd" href="advertentie-plaatsen.html"><i class="fa fa-plus"></i> Nieuwe advertentie</a></div>'}
   </div></div>`;
   bindLogout();
   const again=()=>pageMyAds(root);
@@ -318,43 +319,126 @@ function pageWizard(root){
   view();
 }
 
-/* ================= KYC ================= */
+/* ================= VERIFICATIE: statuskaart (dashboard + verificatiepagina) ================= */
+function kycReq(u){const d=db();return d.kyc.filter(k=>k.userId===u.id).sort((a,b)=>+new Date(b.submitted)-+new Date(a.submitted))[0]||null;}
+function kycCard(u,compact){
+  const k=kycReq(u); const st=u.kyc||'geen';
+  const steps=[['Gegevens','Naam en geboortedatum zoals op je ID'],['Documenten','Foto van je ID-document (voor- en achterkant)'],['Selfie met code','Live selfie met jouw persoonlijke code'],['Beoordeling','Handmatige controle, meestal binnen 24 uur']];
+  const done=st==='goedgekeurd'?4:st==='ingediend'?3:0;
+  const head={geen:['Niet geverifieerd','Verifieer je account om het paarse vinkje te krijgen en hoger in de resultaten te staan.','','fa-id-card'],ingediend:['In behandeling','We beoordelen je aanvraag'+(k?' van '+fmtDT(k.submitted):'')+'. Je krijgt bericht zodra er een besluit is.','warn','fa-hourglass-half'],goedgekeurd:['Geverifieerd','Je advertenties tonen het paarse vinkje.','ok','fa-circle-check'],afgewezen:['Afgewezen','Pas aan wat hieronder staat en dien opnieuw in.','bad','fa-circle-xmark']}[st]||['—','','',''];
+  return `<section class="pdx-card kyc-card" aria-labelledby="kycT"><div class="pdx-card-b"><div class="kyc-card-h"><span class="kyc-ic ${head[2]}"><i class="fa ${head[3]}"></i></span><div style="min-width:0"><h2 id="kycT">Verificatie · ${head[0]}</h2><p>${head[1]}</p></div></div>
+   ${st==='afgewezen'&&k&&(k.reason||k.note)?`<div class="kyc-reason"><b>Reden:</b> ${esc(k.reason||k.note)}</div>`:''}
+   <ol class="kyc-steps">${steps.map((s,i)=>`<li class="${i<done?'done':i===done&&st!=='goedgekeurd'&&st!=='ingediend'?'on':i===3&&st==='ingediend'?'on':''}"><span class="dot">${i<done?'<i class="fa fa-check"></i>':i+1}</span><span><b>${s[0]}</b>${compact?'':`<small>${s[1]}</small>`}</span></li>`).join('')}</ol>
+   ${st==='geen'||st==='afgewezen'?`<a class="pdx-btn pd" href="kyc.html#start" ${compact?'':'id="kStart"'}>${st==='afgewezen'?'Opnieuw indienen':'Verificatie starten'}</a>`:compact?`<a class="pdx-btn" href="kyc.html">Status bekijken</a>`:''}
+   ${k&&!compact?`<p class="pdx-xs pdx-muted" style="margin-top:10px">Aanvraag ${refOf(k.id)} · ingediend ${fmtDT(k.submitted)}${k.reviewed?' · beoordeeld '+fmtDT(k.reviewed):''}</p>`:''}</div></section>`;
+}
+function refOf(id){let h=0;String(id).split('').forEach(c=>{h=(h*31+c.charCodeAt(0))>>>0;});return '#PD-'+String(1000+h%9000);}
+
+/* ================= KYC (één kaart + indienformulier) ================= */
 function pageKyc(root){
   const u=P.requireLogin(); if(!u)return;
-  const d=db(); const req=d.kyc.find(k=>k.userId===u.id);
   const code='PD-'+(String(u.id).split('').reduce((s,c)=>s+c.charCodeAt(0),0)*37%9000+1000);
-  const S={step:0,name:u.name||'',bd:'',idDone:false,selfie:false,kvk:u.company&&u.company.kvk||'',lic:''};
-  const isB=u.role==='bedrijf';
-  const steps=['Gegevens','ID-check','Selfie met code'].concat(isB?['Bedrijf']:[]).concat(['Indienen']);
-  const status=()=>`<div class="pdx-card pdx-card-b pdx-between"><div><b>Status:</b> ${kycBadge(db().users.find(x=>x.id===u.id).kyc)}${req&&req.note?`<p class="pdx-small" style="margin-top:6px;color:#c92a2a">Notitie moderator: ${esc(req.note)}</p>`:''}</div><div class="pdx-xs pdx-muted">Niet gestart → Ingediend → Goedgekeurd / Afgewezen</div></div>`;
+  const isB=u.role==='bedrijf'; const MIN=+(db().settings.minAgeAdvertiser||21);
+  const S={name:u.name||'',bd:'',kvk:u.company&&u.company.kvk||'',lic:'',docs:{}};
+  const slots=[['idFront','ID-document voorzijde','Paspoort, ID-kaart of rijbewijs'],['idBack','ID-document achterzijde','Niet nodig bij paspoort: upload dan de fotopagina nogmaals'],['selfie','Selfie met code','Houd de code '+code+' zichtbaar naast je gezicht']].concat(isB?[['kvk','KvK-uittreksel','Niet ouder dan 3 maanden'],['lic','Exploitatievergunning','Pdf of foto van de vergunning']]:[]);
   function view(){
-    const cur=db().users.find(x=>x.id===u.id).kyc;
-    if(cur==='ingediend'||cur==='goedgekeurd'){root.innerHTML=`<div class="pdx-side">${accBar(u,'kyc')}<div style="display:grid;gap:16px;min-width:0"><h1 class="pdx-h1">Verificatie (KYC)</h1>${status()}<div class="pdx-card pdx-card-b pdx-small pdx-muted">${cur==='ingediend'?'Je aanvraag ligt bij een moderator. Je krijgt bericht zodra hij beoordeeld is.':'Je bent geverifieerd. Je advertenties tonen het paarse vinkje.'}</div>${demoNote}</div></div>`;bindLogout();return;}
-    const st=S.step; const key=steps[st];
-    const body={
-     'Gegevens':`<div class="pdx-f two"><div><label class="pdx-lbl">Volledige naam (zoals op ID)</label><input class="pdx-in" id="kName" value="${esc(S.name)}"></div><div><label class="pdx-lbl">Geboortedatum</label><input class="pdx-in" id="kBd" placeholder="dd-mm-jjjj" value="${esc(S.bd)}"></div></div><p class="pdx-xs pdx-muted" style="margin-top:8px">We bewaren alleen de uitkomst (geverifieerd ja/nee, geboortejaar, datum). Zie <a href="privacy.html" style="color:#7351c0">privacy</a>.</p>`,
-     'ID-check':`<p class="pdx-small">De ID-check gebeurt bij een beveiligde verificatiepartner. Paydates slaat <b>geen kopie</b> van je identiteitsbewijs op.</p><div class="pdx-row" style="margin-top:12px"><button class="pdx-btn ${S.idDone?'green':'pd'}" id="kId">${S.idDone?'<i class="fa fa-check"></i> ID-check voltooid':'<i class="fa fa-id-card"></i> Start ID-check'}</button></div>`,
-     'Selfie met code':`<p class="pdx-small">Maak een live selfie terwijl je deze code toont (op papier of scherm):</p><div style="font-size:28px;font-weight:800;letter-spacing:.12em;color:#5b3ba3;margin:10px 0">${code}</div><button class="pdx-btn ${S.selfie?'green':'pd'}" id="kSelfie">${S.selfie?'<i class="fa fa-check"></i> Selfie ontvangen':'<i class="fa fa-camera"></i> Selfie maken'}</button>`,
-     'Bedrijf':`<div class="pdx-f two"><div><label class="pdx-lbl">KvK-nummer</label><input class="pdx-in" id="kKvk" pattern="[0-9]{8}" value="${esc(S.kvk)}" placeholder="8 cijfers"></div><div><label class="pdx-lbl">Exploitatievergunning (nummer + gemeente)</label><input class="pdx-in" id="kLic" value="${esc(S.lic)}"></div></div><p class="pdx-xs pdx-muted" style="margin-top:8px">We controleren KvK en vergunning handmatig in het openbare register.</p>`,
-     'Indienen':`<div class="pdx-grid pdx-g2 pdx-small"><div>Naam: <b>${esc(S.name)}</b></div><div>Geboortedatum: <b>${esc(S.bd)}</b></div><div>ID-check: <b>${S.idDone?'✔':'✘'}</b></div><div>Selfie: <b>${S.selfie?'✔':'✘'}</b></div>${isB?`<div>KvK: <b>${esc(S.kvk||'—')}</b></div><div>Vergunning: <b>${esc(S.lic||'—')}</b></div>`:''}</div><label class="pdx-opt" style="margin-top:12px"><input type="checkbox" id="kAgree"> Ik verklaar dat ik 21+ ben, uit vrije wil adverteer en dat de gegevens kloppen.</label>`
-    }[key];
-    root.innerHTML=`<div class="pdx-side">${accBar(u,'kyc')}<div style="display:grid;gap:16px;min-width:0"><div><h1 class="pdx-h1">Verificatie (KYC)</h1><p class="pdx-sub">Stap ${st+1} van ${steps.length}: ${key}</p></div>${status()}
-     <ol class="pdx-steps">${steps.map((s,i)=>`<li class="${i<st?'done':i===st?'on':''}">${i+1}. ${s}</li>`).join('')}</ol>
-     <div class="pdx-card"><div class="pdx-card-b">${body}</div><div class="pdx-card-b pdx-between" style="border-top:1px solid #eef1f7"><button class="pdx-btn" id="kPrev" ${st?'':'disabled'}>Vorige</button><span id="kErr" class="pdx-xs" style="color:#c92a2a"></span>${st<steps.length-1?'<button class="pdx-btn pd" id="kNext">Volgende</button>':'<button class="pdx-btn pd" id="kSend"><i class="fa fa-paper-plane"></i> Indienen</button>'}</div></div>${demoNote}</div></div>`;
+    const cu=db().users.find(x=>x.id===u.id); const st=cu.kyc||'geen'; const showForm=(st==='geen'||st==='afgewezen')&&location.hash==='#start';
+    root.innerHTML=`<div class="pdx-side">${accBar(u,'kyc')}<div style="display:grid;gap:16px;min-width:0;max-width:760px">
+     <div><h1 class="pdx-h1">Verificatie</h1><p class="pdx-sub">Verplicht voor adverteerders (${MIN}+). We controleren je identiteit één keer.</p></div>
+     ${kycCard(cu,false)}
+     ${showForm?`<form class="pdx-card" id="kF" novalidate><div class="pdx-card-h">Aanvraag indienen</div><div class="pdx-card-b" style="display:grid;gap:16px">
+      <div class="pdx-f two"><div><label class="pdx-lbl" for="kName">Volledige naam (zoals op ID) *</label><input class="pdx-in" id="kName" autocomplete="name" value="${esc(S.name)}"></div><div><label class="pdx-lbl" for="kBd">Geboortedatum *</label><input class="pdx-in" id="kBd" inputmode="numeric" placeholder="dd-mm-jjjj" value="${esc(S.bd)}"></div>
+      ${isB?`<div><label class="pdx-lbl" for="kKvk">KvK-nummer *</label><input class="pdx-in" id="kKvk" inputmode="numeric" maxlength="8" placeholder="8 cijfers" value="${esc(S.kvk)}"></div><div><label class="pdx-lbl" for="kLic">Vergunning (nummer + gemeente) *</label><input class="pdx-in" id="kLic" value="${esc(S.lic)}"></div>`:''}</div>
+      <div><div class="pdx-lbl">Documenten *</div><div class="kyc-up">${slots.map(([k,l,h])=>`<label class="kyc-slot ${S.docs[k]?'ok':''}"><input type="file" accept="image/*,application/pdf" data-doc="${k}" ${k==='selfie'?'capture="user"':''}><i class="fa ${S.docs[k]?'fa-file-circle-check':'fa-cloud-arrow-up'}"></i><b>${l}</b><small>${S.docs[k]?esc(S.docs[k].name):esc(h)}</small></label>`).join('')}</div><p class="pdx-xs pdx-muted" style="margin-top:8px">JPG, PNG of pdf, max. 10 MB per bestand. Documenten worden versleuteld bewaard, alleen bekeken door de verificatiemedewerker en 30 dagen na het besluit verwijderd.</p></div>
+      <label class="pdx-opt"><input type="checkbox" id="kAgree"> Ik verklaar dat ik ${MIN} jaar of ouder ben, uit vrije wil adverteer, dat de foto’s in mijn advertenties recent en van mijzelf zijn en dat de gegevens kloppen.</label>
+      <div class="kyc-err" id="kErr" role="alert"></div>
+      <div class="pdx-row" style="justify-content:flex-end"><a class="pdx-btn" href="kyc.html">Annuleren</a><button class="pdx-btn pd" id="kSend"><i class="fa fa-paper-plane"></i> Aanvraag indienen</button></div></div></form>`:''}
+     <div class="pdx-card pdx-card-b pdx-small"><b>Wat we controleren</b><ul style="margin:6px 0 0 18px;list-style:disc;color:#5d738d;display:grid;gap:4px"><li>Je bent ${MIN} jaar of ouder (minimumleeftijd voor adverteerders)</li><li>Je ID-document is geldig en leesbaar</li><li>De selfie met code is live en van dezelfde persoon</li><li>De foto’s in je advertenties zijn eigen, recente foto’s</li>${isB?'<li>KvK-inschrijving en exploitatievergunning zijn geldig</li>':''}</ul><p style="margin-top:8px"><a href="verificatie.html" style="color:#7351c0;font-weight:600">Meer over verificatie en privacy →</a></p></div>
+    </div></div>`;
     bindLogout();
-    const g=id=>$('#'+id); const col=()=>{if(g('kName')){S.name=g('kName').value.trim();S.bd=g('kBd').value.trim();}if(g('kKvk')){S.kvk=g('kKvk').value.trim();S.lic=g('kLic').value.trim();}};
-    if(g('kId'))g('kId').onclick=()=>{S.idDone=true;view();}; if(g('kSelfie'))g('kSelfie').onclick=()=>{S.selfie=true;view();};
-    g('kPrev').onclick=()=>{col();S.step--;view();};
-    if(g('kNext'))g('kNext').onclick=()=>{col();let e='';
-      if(key==='Gegevens'){const m=S.bd.match(/^(\d{2})-(\d{2})-(\d{4})$/);if(S.name.length<3)e='Vul je naam in.';else if(!m)e='Geboortedatum als dd-mm-jjjj.';else if((Date.now()-new Date(+m[3],+m[2]-1,+m[1]))/31557600000<21)e='Je moet 21+ zijn om te adverteren.';}
-      if(key==='ID-check'&&!S.idDone)e='Voltooi de ID-check.'; if(key==='Selfie met code'&&!S.selfie)e='Maak de selfie.'; if(key==='Bedrijf'&&!/^\d{8}$/.test(S.kvk))e='KvK-nummer: 8 cijfers.';
-      if(e){g('kErr').textContent=e;return;}S.step++;view();};
-    if(g('kSend'))g('kSend').onclick=()=>{if(!g('kAgree').checked){g('kErr').textContent='Bevestig de verklaring.';return;}
-      const d2=db();const usr=d2.users.find(x=>x.id===u.id);usr.kyc='ingediend';d2.kyc=d2.kyc.filter(k=>k.userId!==u.id);
-      d2.kyc.unshift({id:P.uid('k'),userId:u.id,submitted:P.now(),status:'ingediend',steps:Object.assign({id:S.idDone,selfie:S.selfie,age:true},isB?{reg:!!S.kvk}:{}),birthYear:(S.bd.match(/(\d{4})$/)||[])[1]||'',kvk:S.kvk,license:S.lic,code,note:'',reviewer:''});
-      d2.audit.unshift({at:P.now(),actor:usr.username,action:'kyc-submit',target:usr.id,detail:'KYC ingediend'});save(d2);toast('Verificatie ingediend');view();};
+    const ks=$('#kStart');if(ks)ks.onclick=e=>{e.preventDefault();location.hash='start';view();setTimeout(()=>{const f=$('#kF');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});},30);};
+    const f=$('#kF');if(!f)return;
+    const col=()=>{S.name=$('#kName').value.trim();S.bd=$('#kBd').value.trim();if(isB){S.kvk=$('#kKvk').value.trim();S.lic=$('#kLic').value.trim();}};
+    $$('[data-doc]').forEach(inp=>inp.onchange=()=>{const fl=inp.files&&inp.files[0];if(!fl)return;if(fl.size>10*1024*1024){$('#kErr').textContent='Bestand is groter dan 10 MB.';return;}if(!/^image\/|pdf$/.test(fl.type||'')){$('#kErr').textContent='Alleen afbeeldingen of pdf.';return;}col();S.docs[inp.dataset.doc]={name:fl.name,size:fl.size,type:fl.type,at:P.now()};view();});
+    f.onsubmit=e=>{e.preventDefault();col();const E=$('#kErr');let err='';const m=S.bd.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      if(S.name.length<3)err='Vul je volledige naam in zoals op je ID.';
+      else if(!m)err='Vul je geboortedatum in als dd-mm-jjjj.';
+      else if((Date.now()-new Date(+m[3],+m[2]-1,+m[1]))/31557600000<MIN)err='Je moet '+MIN+' jaar of ouder zijn om te adverteren.';
+      else if(isB&&!/^\d{8}$/.test(S.kvk))err='KvK-nummer bestaat uit 8 cijfers.';
+      else if(isB&&S.lic.length<3)err='Vul het vergunningnummer en de gemeente in.';
+      else if(slots.some(([k])=>!S.docs[k]))err='Upload alle documenten ('+slots.filter(([k])=>!S.docs[k]).map(s=>s[1]).join(', ')+').';
+      else if(!$('#kAgree').checked)err='Bevestig de verklaring.';
+      if(err){E.textContent=err;return;}
+      const d2=db();const usr=d2.users.find(x=>x.id===u.id);usr.kyc='ingediend';if(!usr.name)usr.name=S.name;
+      const k={id:P.uid('k'),userId:u.id,type:isB?'bedrijf':'adverteerder',submitted:P.now(),status:'ingediend',name:S.name,birthYear:m[3],kvk:S.kvk,license:S.lic,code,docs:S.docs,checks:{},reason:'',reviewer:'',log:[{at:P.now(),by:usr.username,t:'Aanvraag ingediend ('+Object.keys(S.docs).length+' documenten)'}]};
+      d2.kyc.unshift(k);d2.audit.unshift({at:P.now(),actor:usr.username,action:'kyc-submit',target:refOf(k.id),detail:'Verificatie ingediend'});save(d2);
+      history.replaceState(null,'',location.pathname);toast('Aanvraag '+refOf(k.id)+' ingediend');view();};
   }
   view();
+}
+
+/* ================= WALLET ================= */
+function pageWallet(root){
+  const u0=P.requireLogin(); if(!u0)return;
+  const F={kind:'',q:'',dir:-1,page:0};const per=20;
+  const KIND=l=>l.kind==='correctie'||/^Correctie|^Admin:/.test(l.t||'')?'correctie':l.delta>0?'aankoop':l.delta<0?'besteding':'betaling';
+  const KL={aankoop:['ok','Opwaardering'],besteding:['','Besteding'],correctie:['warn','Correctie'],betaling:['pd','Telefoon/sms']};
+  function draw(){const d=db();const u=d.users.find(x=>x.id===u0.id);const R=d.pay.rates;const L0=(u.ledger||[]).map((l,i)=>Object.assign({k:KIND(l),ref:refOf(u.id+'|'+l.at+'|'+i)},l));
+    const q=F.q.trim().toLowerCase();let L=L0.filter(l=>(!F.kind||l.k===F.kind)&&(!q||[l.ref,l.t].join(' ').toLowerCase().includes(q)));L.sort((a,b)=>F.dir*(+new Date(a.at)-+new Date(b.at)));
+    const pages=Math.max(1,Math.ceil(L.length/per));F.page=Math.min(F.page,pages-1);const rows=L.slice(F.page*per,F.page*per+per);
+    const cnt=k=>k?L0.filter(l=>l.k===k).length:L0.length;
+    root.innerHTML=`<div class="pdx-side">${accBar(u,'wallet')}<div style="display:grid;gap:16px;min-width:0">
+     <div class="pdx-between"><div><h1 class="pdx-h1">Wallet</h1><p class="pdx-sub">Prepaid credits: ${R.credPerEur} credits = € 1. Credits verlopen niet zolang je account actief is.</p></div><a href="credits-kopen.html" class="pdx-btn pd"><i class="fa fa-plus"></i> Credits kopen</a></div>
+     <div class="pdx-grid pdx-g3"><div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Saldo</div><div class="n">${u.credits.toLocaleString('nl-NL')}</div><div class="s">≈ ${eur(u.credits/R.credPerEur)}</div></div><div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Bonuscredits</div><div class="n">${(u.bonus||0).toLocaleString('nl-NL')}</div><div class="s">bij bundels vanaf € 100</div></div><div class="pdx-card pdx-card-b pdx-kpi"><div class="l">Omhoog in bundels</div><div class="n">${d.ads.filter(a=>a.owner===u.id).reduce((s,a)=>s+(a.bumpStock||0),0)}</div><div class="s">nog in te zetten</div></div></div>
+     <div class="pdx-card"><div class="pdx-card-h">Wat kost wat</div><div class="pdx-card-b pdx-small"><div class="wl-rates">
+      <div><span>1× omhoog</span><b>${R.bump} cr</b><small>of ${eur(R.smsCallEur)} via bellen/sms</small></div><div><span>Bundel 10× omhoog</span><b>${R.bump10} cr</b><small>${eur(R.bump10/R.credPerEur)}</small></div><div><span>Automatisch omhoog</span><b>${R.autoBumpDay} cr</b><small>per dag</small></div><div><span>VIP-plaatsing</span><b>${R.vip7} cr</b><small>7 dagen, eenmalig</small></div></div></div></div>
+     <div class="pdx-card"><div class="pdx-card-h"><span>Transacties</span><span class="pdx-xs pdx-muted">${L.length} ${L.length===1?'regel':'regels'}</span></div>
+      <div class="wl-tabs" role="tablist">${[['','Alles'],['aankoop','Opwaarderingen'],['besteding','Bestedingen'],['correctie','Correcties']].map(t=>`<button role="tab" aria-selected="${F.kind===t[0]}" data-k="${t[0]}" class="${F.kind===t[0]?'on':''}">${t[1]} <span>${cnt(t[0])}</span></button>`).join('')}</div>
+      <div class="adm-toolbar wl-tool"><input class="pdx-in" type="search" id="wq" placeholder="Zoek op #PD-nummer of omschrijving" value="${esc(F.q)}" aria-label="Zoek transacties"></div>
+      ${rows.length?`<div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Nummer</th><th class="wl-sort" id="wSort" aria-sort="${F.dir<0?'descending':'ascending'}">Datum <i class="fa fa-arrow-${F.dir<0?'down':'up'}"></i></th><th>Omschrijving</th><th>Soort</th><th style="text-align:right">Credits</th><th style="text-align:right">Saldo</th></tr></thead><tbody>${rows.map(l=>`<tr><td class="pdx-xs"><b>${l.ref}</b></td><td class="pdx-xs" style="white-space:nowrap">${fmtDT(l.at)}</td><td class="pdx-small">${esc(l.t)}</td><td><span class="pdx-badge ${KL[l.k][0]}">${KL[l.k][1]}</span></td><td style="text-align:right;white-space:nowrap;color:${l.delta<0?'#c92a2a':l.delta>0?'#2b8a3e':'#5d738d'}"><b>${l.delta>0?'+':''}${l.delta.toLocaleString('nl-NL')}</b></td><td style="text-align:right">${l.bal!=null?l.bal.toLocaleString('nl-NL'):'—'}</td></tr>`).join('')}</tbody></table></div>
+      ${pages>1?`<div class="pdx-between" style="padding:10px 12px"><span class="pdx-xs pdx-muted">Pagina ${F.page+1} van ${pages}</span><span class="pdx-row"><button class="pdx-btn sm" id="wp" ${F.page?'':'disabled'}>Vorige</button><button class="pdx-btn sm" id="wn" ${F.page<pages-1?'':'disabled'}>Volgende</button></span></div>`:''}`
+      :`<div class="pd-empty"><span class="ic"><i class="fa fa-wallet"></i></span><b>${L0.length?'Geen transacties gevonden':'Nog geen transacties'}</b><p>${L0.length?'Pas je zoekterm of filter aan.':'Koop credits om je advertentie omhoog te plaatsen, een bundel te nemen of VIP te gaan. Elke opwaardering en besteding staat hier met een #PD-nummer.'}</p>${L0.length?'':'<a class="pdx-btn pd" href="credits-kopen.html">Credits kopen</a>'}</div>`}</div>
+    </div></div>`;
+    bindLogout();
+    $$('[data-k]').forEach(b=>b.onclick=()=>{F.kind=b.dataset.k;F.page=0;draw();});
+    const wq=$('#wq');wq.oninput=()=>{F.q=wq.value;F.page=0;const p=wq.selectionStart;draw();const n=$('#wq');n.focus();n.setSelectionRange(p,p);};
+    const so=$('#wSort');if(so)so.onclick=()=>{F.dir*=-1;draw();};
+    if($('#wp'))$('#wp').onclick=()=>{F.page--;draw();};if($('#wn'))$('#wn').onclick=()=>{F.page++;draw();};
+  }
+  draw();
+}
+
+/* ================= BERICHTEN ================= */
+function pageMessages(root){
+  const u0=P.requireLogin(); if(!u0)return; let sel=qs('id')||'';
+  function items(d,u){
+    const mails=d.mail.log.filter(m=>m.userId===u.id).map(m=>({id:'m:'+m.id,from:'Paydates',subject:m.subject,body:m.body,at:m.at,kind:'systeem',unread:!m.read}));
+    const tix=(d.support||[]).filter(t=>t.user===u.id).map(t=>({id:'t:'+t.id,from:'Support',subject:t.subject,body:t.text,at:(t.replies&&t.replies.length?t.replies[t.replies.length-1].at:t.at),kind:'support',status:t.status,replies:t.replies||[],orig:t}));
+    return mails.concat(tix).sort((a,b)=>+new Date(b.at)-+new Date(a.at));}
+  function draw(){const d=db();const u=d.users.find(x=>x.id===u0.id);const L=items(d,u);const cur=L.find(x=>x.id===sel);
+    root.innerHTML=`<div class="pdx-side">${accBar(u,'msg')}<div style="display:grid;gap:16px;min-width:0">
+     <div class="pdx-between"><div><h1 class="pdx-h1">Berichten</h1><p class="pdx-sub">Meldingen van Paydates en je gesprekken met support.</p></div><button class="pdx-btn pd" id="mNew"><i class="fa fa-pen"></i> Bericht aan support</button></div>
+     <div class="pdx-card msg-wrap ${cur?'has-sel':''}">${L.length?`<ul class="msg-list" role="list">${L.map(m=>`<li><button data-m="${esc(m.id)}" class="${m.id===sel?'on':''} ${m.unread?'unread':''}"><span class="msg-from">${m.kind==='support'?'<i class="fa fa-life-ring"></i>':'<i class="fa fa-bell"></i>'} ${esc(m.from)}${m.status?` <span class="pdx-badge ${m.status==='open'?'warn':'ok'}">${m.status==='open'?'Open':'Beantwoord'}</span>`:''}</span><span class="msg-sub">${esc(m.subject)}</span><time>${fmtDT(m.at)}</time></button></li>`).join('')}</ul>
+      <div class="msg-read">${cur?`<button class="pdx-btn sm msg-back" id="mBack"><i class="fa fa-angle-left"></i> Terug</button><h2>${esc(cur.subject)}</h2><p class="pdx-xs pdx-muted">${esc(cur.from)} · ${fmtDT(cur.kind==='support'?cur.orig.at:cur.at)}</p><div class="msg-body">${esc(cur.body).replace(/\n/g,'<br>')}</div>${cur.kind==='support'?cur.replies.map(r=>`<div class="msg-reply"><p class="pdx-xs pdx-muted">${esc(r.by==='self'?'Jij':'Support')} · ${fmtDT(r.at)}</p><div>${esc(r.t).replace(/\n/g,'<br>')}</div></div>`).join('')+`<form id="mRe" class="msg-form" novalidate><label class="pdx-lbl" for="mReT">Reageren</label><textarea class="pdx-in" id="mReT" rows="3"></textarea><div class="kyc-err" id="mReE" role="alert"></div><button class="pdx-btn pd">Versturen</button></form>`:''}`:'<div class="pd-empty" style="padding:40px 16px"><span class="ic"><i class="fa fa-envelope-open"></i></span><b>Kies een bericht</b><p>Selecteer links een bericht om het te lezen.</p></div>'}</div>`
+      :`<div class="pd-empty" style="grid-column:1/-1"><span class="ic"><i class="fa fa-envelope"></i></span><b>Nog geen berichten</b><p>Hier verschijnen meldingen over je advertenties, verificatie en betalingen, en je gesprekken met support.</p><button class="pdx-btn" id="mNew2">Bericht aan support</button></div>`}</div>
+    </div></div>`;
+    bindLogout();
+    $$('[data-m]').forEach(b=>b.onclick=()=>{sel=b.dataset.m;if(sel.startsWith('m:')){const d2=db();const m=d2.mail.log.find(x=>'m:'+x.id===sel);if(m&&!m.read){m.read=true;save(d2);}}history.replaceState(null,'','?id='+encodeURIComponent(sel));draw();});
+    const bk=$('#mBack');if(bk)bk.onclick=()=>{sel='';history.replaceState(null,'',location.pathname);draw();};
+    [$('#mNew'),$('#mNew2')].forEach(b=>{if(b)b.onclick=compose;});
+    const re=$('#mRe');if(re)re.onsubmit=e=>{e.preventDefault();const t=$('#mReT').value.trim();if(t.length<2){$('#mReE').textContent='Typ een bericht.';return;}const d2=db();const tk=d2.support.find(x=>'t:'+x.id===sel);tk.replies=tk.replies||[];tk.replies.push({at:P.now(),by:'self',t});tk.status='open';save(d2);audit('support-reply',u0.username,tk.subject);toast('Verstuurd');draw();};
+  }
+  function compose(){const m=document.createElement('div');m.className='pdx-modal';m.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="cT"><div class="pdx-card-h" style="border-radius:.6rem .6rem 0 0"><span id="cT">Bericht aan support</span><button class="pdx-btn sm" data-x aria-label="Sluiten">✕</button></div><form class="pdx-card-b pdx-f" id="cF" novalidate>
+     <div><label class="pdx-lbl" for="cTy">Onderwerp *</label><select class="pdx-in" id="cTy"><option value="">Kies een onderwerp…</option><option value="credits">Credits of betaling</option><option value="advertentie">Mijn advertentie</option><option value="verificatie">Verificatie</option><option value="account">Account</option><option value="anders">Anders</option></select></div>
+     <div><label class="pdx-lbl" for="cS">Titel *</label><input class="pdx-in" id="cS" maxlength="120" placeholder="Waar gaat het over?"></div>
+     <div><label class="pdx-lbl" for="cB">Bericht *</label><textarea class="pdx-in" id="cB" rows="5" placeholder="Beschrijf je vraag. Vermeld een #PD-nummer als het over een transactie of aanvraag gaat."></textarea></div>
+     <div class="kyc-err" id="cE" role="alert"></div><div class="pdx-row" style="justify-content:flex-end"><button type="button" class="pdx-btn" data-x>Annuleren</button><button class="pdx-btn pd">Versturen</button></div></form></div>`;
+    document.body.appendChild(m);const close=()=>m.remove();m.querySelectorAll('[data-x]').forEach(b=>b.onclick=close);m.onclick=e=>{if(e.target===m)close();};m.querySelector('#cTy').focus();
+    m.querySelector('#cF').onsubmit=e=>{e.preventDefault();const ty=m.querySelector('#cTy').value,s=m.querySelector('#cS').value.trim(),b=m.querySelector('#cB').value.trim(),E=m.querySelector('#cE');
+      if(!ty){E.textContent='Kies een onderwerp.';return;}if(s.length<3){E.textContent='Geef een titel van minimaal 3 tekens.';return;}if(b.length<10){E.textContent='Je bericht moet minimaal 10 tekens zijn.';return;}
+      const d2=db();const u=d2.users.find(x=>x.id===u0.id);const t={id:P.uid('t'),user:u.id,email:u.email,type:ty,subject:s,text:b,at:P.now(),status:'open',replies:[]};d2.support=d2.support||[];d2.support.unshift(t);save(d2);audit('support-new',u.username,s);
+      close();sel='t:'+t.id;history.replaceState(null,'','?id='+encodeURIComponent(sel));toast('Bericht verstuurd');draw();};}
+  draw();
 }
 
 /* ================= BEDRIJF CLAIMEN ================= */
@@ -374,6 +458,13 @@ function pageClaim(root){
     P.mailSim({name:c.name,email:c.email,id:''},'claim',{bedrijf:c.club});
     root.querySelector('form').outerHTML='<div class="pdx-card pdx-card-b" style="text-align:center;padding:30px"><i class="fa fa-circle-check" style="font-size:32px;color:#2f9e44"></i><h2 class="pdx-h1" style="font-size:18px;margin-top:8px">Claim ontvangen</h2><p class="pdx-sub">We controleren je gegevens en nemen binnen 2 werkdagen contact op via support@paydates.nl.</p></div>';});
 }
+
+/* ---- TOTP (RFC 6238) voor tweestapsverificatie ---- */
+function newSecret(){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';const b=new Uint8Array(16);crypto.getRandomValues(b);return [...b].map(x=>A[x%32]).join('');}
+let TOTP_SECRET=newSecret();
+function b32(s){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='';for(const c of s.replace(/=+$/,''))bits+=A.indexOf(c).toString(2).padStart(5,'0');const out=new Uint8Array(Math.floor(bits.length/8));for(let i=0;i<out.length;i++)out[i]=parseInt(bits.slice(i*8,i*8+8),2);return out;}
+async function totpAt(secret,step){const key=await crypto.subtle.importKey('raw',b32(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);const buf=new ArrayBuffer(8);const v=new DataView(buf);v.setUint32(4,step);const h=new Uint8Array(await crypto.subtle.sign('HMAC',key,buf));const o=h[19]&15;const n=((h[o]&127)<<24|h[o+1]<<16|h[o+2]<<8|h[o+3])%1e6;return String(n).padStart(6,'0');}
+async function totpCheck(secret,code){try{const t=Math.floor(Date.now()/30000);for(const d of [-1,0,1])if(await totpAt(secret,t+d)===code)return true;}catch(e){}return false;}
 
 /* ================= ACCOUNTINSTELLINGEN (zoals /settings op de huidige site) ================= */
 function pageSettings(root){
@@ -401,8 +492,8 @@ function pageSettings(root){
      <div><label class="pdx-lbl">Herhaal nieuw wachtwoord</label><input class="pdx-in" type="password" name="n2" autocomplete="new-password"></div>
      <button class="pdx-btn pd">Wachtwoord wijzigen</button></div></form>
     <div class="pdx-card"><div class="pdx-card-h">Tweestapsverificatie (2FA) <span class="pdx-badge ${u.twofa?'ok':''}">${u.twofa?'aan':'uit'}</span></div><div class="pdx-card-b pdx-small">
-     <p>Extra beveiliging met een code uit een authenticator-app bij het inloggen.</p>${u.twofa?'<button class="pdx-btn sm red" id="s2off" style="margin-top:8px">2FA uitzetten</button>':`<div class="pdx-row" style="margin-top:8px"><code style="background:#f1f3f8;padding:6px 8px;border-radius:6px">DEMO-JBSW-Y3DP-EHPK</code><input class="pdx-in" id="s2c" style="width:120px" placeholder="6 cijfers" inputmode="numeric" maxlength="6"><button class="pdx-btn sm pd" id="s2on">Aanzetten</button></div>`}</div></div>
-    <div class="pdx-card"><div class="pdx-card-h">Bankverificatie</div><div class="pdx-card-b pdx-small"><p>Voor uitbetalingen en facturen op naam. In productie: verificatie met een iDEAL-betaling van € 0,01 vanaf je eigen rekening (via bunq).</p>
+     <p>Extra beveiliging met een code uit een authenticator-app bij het inloggen.</p>${u.twofa?'<button class="pdx-btn sm red" id="s2off" style="margin-top:8px">2FA uitzetten</button>':`<div class="pdx-row" style="margin-top:8px"><span class="pdx-xs" style="width:100%">Voeg deze sleutel toe in je authenticator-app (Google Authenticator, 1Password, Authy) en vul de 6-cijferige code in.</span><code style="background:#f1f3f8;padding:6px 8px;border-radius:6px;letter-spacing:.08em">${TOTP_SECRET.replace(/(.{4})/g,'$1 ').trim()}</code><input class="pdx-in" id="s2c" style="width:120px" placeholder="6 cijfers" inputmode="numeric" maxlength="6"><button class="pdx-btn sm pd" id="s2on">Aanzetten</button></div>`}</div></div>
+    <div class="pdx-card"><div class="pdx-card-h">Bankverificatie</div><div class="pdx-card-b pdx-small"><p>Voor uitbetalingen en facturen op naam. We controleren je rekening met een iDEAL-betaling van € 0,01 vanaf die rekening.</p>
      <div class="pdx-row" style="margin-top:8px"><input class="pdx-in" id="sIban" style="flex:1" placeholder="NL00 BANK 0000 0000 00" value="${esc(u.iban||'')}"><button class="pdx-btn sm" id="sBank">${u.iban?'Bijwerken':'Verifiëren'}</button></div><p class="pdx-xs pdx-muted" style="margin-top:6px">${u.ibanStatus?'Status: '+esc(u.ibanStatus):'Nog niet geverifieerd'}.</p></div></div>
     <div class="pdx-card"><div class="pdx-card-h">Reviews &amp; favorieten</div><div class="pdx-card-b pdx-small">
      <label class="pdx-opt"><input type="checkbox" id="sRev" ${u.reviewsOff?'':'checked'}> Reviews standaard toestaan op mijn advertenties</label>
@@ -415,8 +506,10 @@ function pageSettings(root){
     userMut(x=>{x.name=String(f.get('name')).trim();x.city=String(f.get('city')).trim();x.marketing=!!f.get('marketing');if(x.email!==em){x.email=em;P.mailSim(x,'welcome',{});}});audit('settings','self','algemeen');toast('Opgeslagen');again();};
   const co=$('#sCo');if(co)co.onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);userMut(x=>{x.company=Object.assign(x.company||{},{name:f.get('cname'),kvk:f.get('kvk'),vat:f.get('vat'),addr:f.get('addr')});});audit('settings','self','bedrijf');toast('Opgeslagen');};
   $('#sPw').onsubmit=e=>{e.preventDefault();const f=e.target;if(f.old.value!==me().pw)return toast('Huidig wachtwoord klopt niet');if(f.n1.value.length<10)return toast('Minimaal 10 tekens');if(f.n1.value!==f.n2.value)return toast('Wachtwoorden zijn niet gelijk');userMut(x=>{x.pw=f.n1.value;});audit('password','self','gewijzigd');toast('Wachtwoord gewijzigd');f.reset();};
-  const on=$('#s2on');if(on)on.onclick=()=>{if(!/^\d{6}$/.test($('#s2c').value))return toast('Vul 6 cijfers in');userMut(x=>{x.twofa=true;});audit('2fa','self','aan');again();};
-  const off=$('#s2off');if(off)off.onclick=()=>{userMut(x=>{x.twofa=false;});audit('2fa','self','uit');again();};
+  const on=$('#s2on');if(on)on.onclick=async()=>{const c=$('#s2c').value.trim();if(!/^\d{6}$/.test(c))return toast('Vul de 6 cijfers uit je app in');
+    if(!(await totpCheck(TOTP_SECRET,c)))return toast('Code klopt niet. Controleer de tijd op je telefoon en probeer opnieuw.');
+    userMut(x=>{x.twofa=true;x.twofaSecret=TOTP_SECRET;});TOTP_SECRET=newSecret();audit('2fa','self','aan');toast('Tweestapsverificatie staat aan');again();};
+  const off=$('#s2off');if(off)off.onclick=()=>{if(!confirm('Tweestapsverificatie uitzetten?'))return;userMut(x=>{x.twofa=false;x.twofaSecret='';});audit('2fa','self','uit');again();};
   $('#sBank').onclick=()=>{const v=$('#sIban').value.replace(/\s/g,'').toUpperCase();if(!/^NL\d{2}[A-Z]{4}\d{10}$/.test(v))return toast('Ongeldig Nederlands IBAN');userMut(x=>{x.iban=v;x.ibanStatus='wacht op verificatiebetaling';});audit('bank','self','iban');again();};
   $('#sRev').onchange=e=>{userMut(x=>{x.reviewsOff=!e.target.checked;});toast('Opgeslagen');};
   $('#sDel').onclick=()=>{if(!confirm('Weet je het zeker? Je account en advertenties gaan offline.'))return;userMut((x,d2)=>{x.prevStatus=x.status;x.status='verwijderd';x.deletedAt=P.now();d2.ads.filter(a=>a.owner===x.id&&a.status!=='verwijderd').forEach(a=>{a.prevStatus=a.status;a.status='verwijderd';a.deletedAt=P.now();a.deletedBy='eigenaar';});});audit('account-delete','self','');P.logout();location.href='index.html';};
@@ -425,5 +518,5 @@ function pageSettings(root){
 /* ================= router ================= */
 header();
 const root=document.getElementById('pdxRoot');
-({login:pageLogin,register:pageRegister,'wachtwoord-vergeten':pageReset,account:pageAccount,dashboard:pageDashboard,'mijn-advertenties':pageMyAds,'advertentie-plaatsen':pageWizard,kyc:pageKyc,'bedrijf-claimen':pageClaim,'account-instellingen':pageSettings}[PAGE]||function(){})(root);
+({login:pageLogin,register:pageRegister,'wachtwoord-vergeten':pageReset,account:pageAccount,dashboard:pageDashboard,'mijn-advertenties':pageMyAds,'advertentie-plaatsen':pageWizard,kyc:pageKyc,wallet:pageWallet,berichten:pageMessages,'bedrijf-claimen':pageClaim,'account-instellingen':pageSettings}[PAGE]||function(){})(root);
 })();

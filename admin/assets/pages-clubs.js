@@ -1,4 +1,4 @@
-/* Paydates V2 admin — SEKSCLUBS-BEHEER (concept). Eén bron: assets/clubs-data.js + wijzigingen in localStorage (clubs-store.js).
+/* Paydates beheer — SEKSCLUBS-BEHEER. Eén bron: assets/clubs-data.js + wijzigingen in localStorage (clubs-store.js).
    Wat hier op “gepubliceerd” staat, verschijnt direct op seksclubs.html, club.html?id=… en de provincie-filters (in deze browser).
    Import (CSV/JSON) is een secundaire actie; de research-inventaris staat onder “Research & bronnen”. */
 (function(){
@@ -18,7 +18,7 @@ R.seksclubs=function(){
   if(!K){main().innerHTML=head('Seksclubs-beheer','assets/clubs-store.js ontbreekt.');return;}
   const F={tab:location.hash.slice(1)||'alle',q:qs('q')||'',prov:'',type:'',pack:'',claim:'',hours:'',page:0,sort:'naam'};
   const sel=new Set();
-  const TABS=[['alle','Alle'],['gepubliceerd','Gepubliceerd'],['concept','Concept'],['gearchiveerd','Gearchiveerd'],['parenclubs','Parenclubs'],['demo','Voorbeeldprofielen'],['research','Research & bronnen'],['stats','Statistieken']];
+  const TABS=[['alle','Alle'],['gepubliceerd','Gepubliceerd'],['concept','Concept'],['gearchiveerd','Gearchiveerd'],['parenclubs','Parenclubs'],['research','Research & bronnen'],['stats','Statistieken']];
   function inTab(v,t){if(t==='demo')return v.demo;if(v.demo)return false;if(t==='parenclubs')return v.type==='Parenclub';if(t==='alle')return true;return v.pub===t;}
   function list(){const q=F.q.toLowerCase();let L=K.all().filter(v=>inTab(v,F.tab)&&(!q||[v.name,v.city,v.prov,v.addr,v.phone,v.web,(v.aliases||[]).join(' ')].join(' ').toLowerCase().includes(q))&&(!F.prov||v.prov===F.prov)&&(!F.type||v.type===F.type)&&(!F.pack||v.pack===F.pack)&&(!F.claim||K.claimOf(v)===F.claim)&&(!F.hours||(F.hours==='1'?!!v.hours:!v.hours)));
     if(F.sort==='naam')L.sort((a,b)=>a.name.localeCompare(b.name,'nl'));if(F.sort==='plaats')L.sort((a,b)=>(a.prov+a.city).localeCompare(b.prov+b.city,'nl'));if(F.sort==='pakket')L=K.sort(L);if(F.sort==='gewijzigd')L.sort((a,b)=>(b.upd||'').localeCompare(a.upd||''));return L;}

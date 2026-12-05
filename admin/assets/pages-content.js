@@ -1,8 +1,8 @@
-/* Paydates V2 admin — advertenties, KYC, claims, polls (concept) */
+/* Paydates beheer — advertenties, verificaties, claims, polls */
 (function(){
 'use strict';
 const A=window.PDXA; if(!A)return;
-const {P,$,$$,qs,me,modal,dl,csv,audit,uById,roleB,stB,kycB,adB,main,head,kpi,R}=A; const {db,save,esc,fmtD,fmtDT,eur,toast}=P;
+const {P,$,$$,qs,me,refId,modal,dl,csv,audit,uById,roleB,stB,kycB,adB,main,head,kpi,R}=A; const {db,save,esc,fmtD,fmtDT,eur,toast}=P;
 
 /* ---------- advertenties / moderatie ---------- */
 R.advertenties=function(){
@@ -33,25 +33,70 @@ R.advertenties=function(){
 
 /* ---------- KYC-wachtrij ---------- */
 R.kyc=function(){
-  const F={tab:'ingediend'};
-  function draw(){const d=db();const L=d.kyc.filter(k=>F.tab==='all'||k.status===F.tab);
-    main().innerHTML=head('KYC-wachtrij','Leeftijd- en identiteitsverificatie.')+
-    `<div class="pdx-demo" style="margin-bottom:14px"><i class="fa fa-shield-halved"></i><div>In productie: documenten via een gecertificeerde provider (bijv. iDIN/Onfido/Veriff-achtig), versleuteld, bewaartermijn &lt; 30 dagen na besluit, alleen toegankelijk voor rol moderator/admin. Zie Gap-analyse P0.</div></div>
-    <div class="adm-tabs">${[['ingediend','Te beoordelen'],['goedgekeurd','Goedgekeurd'],['afgewezen','Afgewezen'],['all','Alles']].map(t=>`<a href="#" data-t="${t[0]}" class="${F.tab===t[0]?'on':''}">${t[1]} (${t[0]==='all'?d.kyc.length:d.kyc.filter(k=>k.status===t[0]).length})</a>`).join('')}</div>
-    <div class="pdx-grid pdx-g2">${L.map(k=>{const u=d.users.find(x=>x.id===k.userId)||{};return `<div class="pdx-card"><div class="pdx-card-h"><span><a href="gebruiker.html?id=${u.id}" style="color:#7351c0">${esc(u.username)}</a> ${roleB(u.role||'?')}</span>${kycB(k.status)}</div><div class="pdx-card-b pdx-small" style="display:grid;gap:8px">
-      <div>Ingediend ${fmtDT(k.submitted)}${k.reviewer?` · beoordeeld door ${esc(k.reviewer)} ${fmtDT(k.reviewed)}`:''}</div>
-      <div>${Object.entries(k.steps||{}).filter(([s])=>s!=='reg'||u.role==='bedrijf').map(([s,v])=>`<span class="adm-chip ${v?'y':'n'}">${{id:'ID-document',selfie:'Selfie + code',age:'Leeftijd ≥ 21',reg:'KvK / vergunning'}[s]||s}</span>`).join(' ')}</div>
-      <div class="pdx-row"><div class="pdx-ph">ID-document</div><div class="pdx-ph">Selfie met code ${esc(k.code||'PD-'+String(k.id).slice(-4).toUpperCase())}</div></div>
-      ${k.note?`<div>Notitie: <i>${esc(k.note)}</i></div>`:''}
-      <input class="pdx-in" placeholder="Notitie (verplicht bij afwijzen)" data-n="${k.userId}">
-      <div class="pdx-row"><button class="pdx-btn sm green" data-a="${k.userId}">Goedkeuren</button><button class="pdx-btn sm red" data-r="${k.userId}">Afwijzen</button><button class="pdx-btn sm" data-m="${k.userId}">Opnieuw opvragen</button></div></div></div>`}).join('')||'<div class="pdx-card pdx-card-b pdx-muted">Geen aanvragen in deze lijst.</div>'}</div>`;
-    $$('[data-t]').forEach(t=>t.onclick=e=>{e.preventDefault();F.tab=t.dataset.t;draw();});
-    const note=id=>($(`[data-n="${id}"]`)||{}).value||'';
-    $$('[data-a]').forEach(b=>b.onclick=()=>A.setKyc(b.dataset.a,'goedgekeurd',note(b.dataset.a),draw));
-    $$('[data-r]').forEach(b=>b.onclick=()=>A.setKyc(b.dataset.r,'afgewezen',note(b.dataset.r),draw));
-    $$('[data-m]').forEach(b=>b.onclick=()=>{const n=note(b.dataset.m)||'Graag opnieuw indienen: document niet leesbaar.';A.setKyc(b.dataset.m,'afgewezen',n,draw);});
+  const F={tab:qs('id')?'all':'ingediend',q:'',sort:'desc',page:0}; const per=25;
+  const MIN=()=>+(db().settings.minAgeAdvertiser||21);
+  const typeL=k=>k.type==='bedrijf'?'<span class="kyc-type"><i class="fa fa-building" style="color:#7351c0"></i>Bedrijf</span>':'<span class="kyc-type"><i class="fa fa-user" style="color:#7351c0"></i>Adverteerder</span>';
+  const stL=s=>s==='ingediend'?'<span class="pdx-badge warn"><i class="fa fa-hourglass-half"></i> Te beoordelen</span>':s==='goedgekeurd'?'<span class="pdx-badge ok"><i class="fa fa-circle-check"></i> Goedgekeurd</span>':s==='afgewezen'?'<span class="pdx-badge bad"><i class="fa fa-circle-xmark"></i> Afgewezen</span>':`<span class="pdx-badge">${esc(s)}</span>`;
+  const user=(d,k)=>d.users.find(x=>x.id===k.userId)||{username:'(verwijderd account)',email:'',role:''};
+  const CHECKS=k=>[['name','Naam op het ID-document komt overeen met de opgegeven naam'],['age','Leeftijd '+MIN()+'+ volgens het ID-document (minimumleeftijd adverteerders)'],['doc','ID-document is geldig, onbeschadigd en volledig leesbaar'],['selfie','Live selfie toont code '+(k.code||'—')+' en dezelfde persoon als op het ID'],['photos','Advertentiefoto’s zijn eigen, recente foto’s van dezelfde persoon'],['free','Geen signalen van dwang of uitbuiting; adverteert uit vrije wil']].concat(k.type==='bedrijf'?[['kvk','KvK-inschrijving actief in het Handelsregister'],['lic','Exploitatievergunning geldig voor de opgegeven gemeente']]:[]);
+  const REASONS=['ID-document onleesbaar of onvolledig','ID-document verlopen','Selfie toont de code niet of is onscherp','Persoon op selfie komt niet overeen met ID','Jonger dan de minimumleeftijd','Foto’s in advertentie zijn niet van de adverteerder','KvK of vergunning klopt niet','Anders'];
+  function list(d){const q=F.q.trim().toLowerCase();
+    let L=d.kyc.filter(k=>F.tab==='all'||k.status===F.tab).filter(k=>{if(!q)return true;const u=user(d,k);return [refId(k.id),u.username,u.email,k.name,k.type].join(' ').toLowerCase().includes(q);});
+    L.sort((a,b)=>(F.sort==='desc'?-1:1)*(+new Date(a.submitted)-+new Date(b.submitted)));return L;}
+  function draw(){const d=db();const L=list(d);const pages=Math.max(1,Math.ceil(L.length/per));F.page=Math.min(F.page,pages-1);
+    const c=s=>s==='all'?d.kyc.length:d.kyc.filter(k=>k.status===s).length;
+    const rows=L.slice(F.page*per,F.page*per+per);
+    const empty=d.kyc.length===0?`<div class="adm-empty"><span class="ic"><i class="fa fa-id-card"></i></span><b>Nog geen verificaties</b><p>Zodra een adverteerder of bedrijf documenten indient via <i>Mijn account → Verificatie</i>, verschijnt de aanvraag hier als <b>#PD-xxxx</b> om te beoordelen.</p><a class="pdx-btn" href="../verificatie.html" target="_blank" rel="noopener">Bekijk de verificatie-uitleg</a></div>`
+      :F.tab==='ingediend'&&!F.q?`<div class="adm-empty"><span class="ic"><i class="fa fa-check"></i></span><b>Alles beoordeeld</b><p>Er wachten geen aanvragen op beoordeling. Nieuwe aanvragen verschijnen hier automatisch.</p></div>`
+      :`<div class="adm-empty"><span class="ic"><i class="fa fa-magnifying-glass"></i></span><b>Geen aanvragen gevonden</b><p>Pas je zoekterm of het statusfilter aan.</p></div>`;
+    main().innerHTML=head('Verificaties','Eén wachtrij voor leeftijds- en identiteitscontrole van adverteerders en bedrijven.')+
+    `<div class="pdx-card"><div class="adm-tabs" role="tablist" style="padding:0 8px">${[['ingediend','Te beoordelen'],['goedgekeurd','Goedgekeurd'],['afgewezen','Afgewezen'],['all','Alles']].map(t=>`<a href="#" role="tab" aria-selected="${F.tab===t[0]}" data-t="${t[0]}" class="${F.tab===t[0]?'on':''}">${t[1]}<span class="n">${c(t[0])}</span></a>`).join('')}</div>
+     <div class="adm-toolbar"><input class="pdx-in" id="kq" type="search" style="flex:1;min-width:200px;max-width:360px" placeholder="Zoek op #PD-nummer, gebruiker of e-mail" value="${esc(F.q)}" aria-label="Zoek aanvragen"><span class="pdx-xs pdx-muted" style="margin-left:auto">${L.length} ${L.length===1?'aanvraag':'aanvragen'}</span></div>
+     ${rows.length?`<div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Aanvraag</th><th>Type</th><th class="adm-th-sort on" id="kSort" aria-sort="${F.sort==='desc'?'descending':'ascending'}">Ingediend<i class="fa fa-arrow-${F.sort==='desc'?'down':'up'}"></i></th><th>Status</th><th style="text-align:right">Actie</th></tr></thead><tbody>${rows.map(k=>{const u=user(d,k);return `<tr class="kyc-row" tabindex="0" data-open="${esc(k.id)}"><td><b>${refId(k.id)}</b><div class="pdx-xs pdx-muted">${esc(u.username)}${u.email?' · '+esc(u.email):''}</div></td><td>${typeL(k)}</td><td style="white-space:nowrap">${fmtDT(k.submitted)}</td><td>${stL(k.status)}${k.reviewer&&k.status!=='ingediend'?`<div class="pdx-xs pdx-muted">door ${esc(k.reviewer)}</div>`:''}</td><td style="text-align:right"><button class="pdx-btn sm ${k.status==='ingediend'?'pd':''}" data-open="${esc(k.id)}">${k.status==='ingediend'?'Beoordelen':'Bekijken'}</button></td></tr>`}).join('')}</tbody></table></div>
+     ${pages>1?`<div class="adm-pager"><span>Pagina ${F.page+1} van ${pages}</span><button class="pdx-btn sm" id="kPrev" ${F.page?'':'disabled'}>Vorige</button><button class="pdx-btn sm" id="kNext" ${F.page<pages-1?'':'disabled'}>Volgende</button></div>`:''}`:empty}</div>`;
+    $$('[data-t]').forEach(t=>t.onclick=e=>{e.preventDefault();F.tab=t.dataset.t;F.page=0;draw();});
+    const kq=$('#kq');kq.oninput=()=>{F.q=kq.value;F.page=0;const pos=kq.selectionStart;draw();const n=$('#kq');n.focus();n.setSelectionRange(pos,pos);};
+    const so=$('#kSort');if(so)so.onclick=()=>{F.sort=F.sort==='desc'?'asc':'desc';draw();};
+    if($('#kPrev'))$('#kPrev').onclick=()=>{F.page--;draw();};if($('#kNext'))$('#kNext').onclick=()=>{F.page++;draw();};
+    $$('[data-open]').forEach(r=>{r.onclick=e=>{e.stopPropagation();open(r.dataset.open);};if(r.tagName==='TR')r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(r.dataset.open);}};});
   }
-  draw();
+  function open(id){const d=db();const k=d.kyc.find(x=>x.id===id);if(!k)return;const u=user(d,k);const docs=k.docs||{};
+    const slots=[['idFront','ID-document voorzijde'],['idBack','ID-document achterzijde'],['selfie','Selfie met code']].concat(k.type==='bedrijf'?[['kvk','KvK-uittreksel'],['lic','Exploitatievergunning']]:[]);
+    const age=k.birthYear?new Date().getFullYear()-(+k.birthYear):null; const pend=k.status==='ingediend';
+    const bg=document.createElement('div');bg.className='adm-drawer-bg';const dr=document.createElement('aside');dr.className='adm-drawer';dr.setAttribute('role','dialog');dr.setAttribute('aria-modal','true');dr.setAttribute('aria-labelledby','kdT');
+    dr.innerHTML=`<div class="adm-drawer-h"><div><h2 id="kdT">Verificatie ${refId(k.id)}</h2><p>${esc(u.username)} · ingediend ${fmtDT(k.submitted)}</p></div><div class="pdx-row" style="flex-wrap:nowrap">${stL(k.status)}<button class="adm-ico" data-x aria-label="Sluiten"><i class="fa fa-xmark"></i></button></div></div>
+     <div class="adm-drawer-b">
+      <section><h3 class="adm-h3">Aanvrager</h3><dl class="adm-dl"><dt>Account</dt><dd>${u.id?`<a href="gebruiker.html?id=${encodeURIComponent(u.id)}" style="color:#7351c0;font-weight:600">${esc(u.username)}</a>`:esc(u.username)}</dd><dt>E-mail</dt><dd>${esc(u.email||'—')}</dd><dt>Type</dt><dd>${k.type==='bedrijf'?'Bedrijf':'Adverteerder'}</dd><dt>Naam op ID</dt><dd>${esc(k.name||'—')}</dd><dt>Geboortejaar</dt><dd>${k.birthYear?esc(k.birthYear)+` <span class="pdx-badge ${age>=MIN()?'ok':'bad'}">${age} jaar</span>`:'—'}</dd><dt>Selfie-code</dt><dd><code>${esc(k.code||'—')}</code></dd>${k.type==='bedrijf'?`<dt>KvK-nummer</dt><dd>${esc(k.kvk||'—')}</dd><dt>Vergunning</dt><dd>${esc(k.license||'—')}</dd>`:''}</dl></section>
+      <section><h3 class="adm-h3">Documenten</h3><div class="kyc-docs">${slots.map(([s,l])=>{const f=docs[s];return `<div class="kyc-doc ${f?'ok':''}"><i class="fa ${f?'fa-file-circle-check':'fa-file-circle-question'}"></i><b>${l}</b><small>${f?esc(f.name)+' · '+Math.max(1,Math.round((f.size||0)/1024))+' kB':'Niet aangeleverd'}</small></div>`;}).join('')}</div><p class="pdx-xs pdx-muted" style="margin-top:8px">Documenten zijn alleen zichtbaar voor beheer en worden 30 dagen na het besluit verwijderd; daarna bewaren we alleen de uitkomst.</p></section>
+      <section><h3 class="adm-h3">Controlelijst</h3><div class="kyc-check">${CHECKS(k).map(([c,l])=>`<label><input type="checkbox" data-c="${c}" ${(k.checks||{})[c]?'checked':''} ${pend?'':'disabled'}><span>${l}</span></label>`).join('')}</div></section>
+      ${k.status==='afgewezen'&&k.reason?`<section><h3 class="adm-h3">Reden afwijzing</h3><p class="pdx-small" style="margin:0">${esc(k.reason)}</p></section>`:''}
+      <section><h3 class="adm-h3">Logboek</h3><ul class="kyc-log">${(k.log||[]).slice().reverse().map(l=>`<li><time>${fmtDT(l.at)}</time><span><b>${esc(l.by)}</b> · ${esc(l.t)}</span></li>`).join('')||'<li class="pdx-muted">Nog geen regels.</li>'}</ul></section>
+     </div>
+     ${pend?`<div class="adm-drawer-f" id="kF"><div id="kRej" hidden><label class="pdx-lbl" for="kRs">Reden van afwijzing *</label><select class="pdx-in" id="kRs"><option value="">Kies een reden…</option>${REASONS.map(r=>`<option>${esc(r)}</option>`).join('')}</select><label class="pdx-lbl" for="kRt" style="margin-top:8px">Toelichting voor de aanvrager *</label><textarea class="pdx-in" id="kRt" rows="3" placeholder="Wat moet de aanvrager aanpassen? Minimaal 10 tekens."></textarea></div><div class="kyc-err" id="kE" role="alert"></div>
+      <div class="kyc-actions"><button class="pdx-btn red" id="kNo"><i class="fa fa-xmark"></i> Afwijzen</button><button class="pdx-btn pd" id="kOk"><i class="fa fa-check"></i> Goedkeuren</button></div></div>`:''}`;
+    document.body.append(bg,dr);document.body.classList.add('adm-noscroll');const prevFocus=document.activeElement;
+    const close=()=>{bg.remove();dr.remove();document.body.classList.remove('adm-noscroll');document.removeEventListener('keydown',esc_);if(prevFocus&&prevFocus.focus)prevFocus.focus();};
+    const esc_=e=>{if(e.key==='Escape')close();};document.addEventListener('keydown',esc_);
+    bg.onclick=close;dr.querySelector('[data-x]').onclick=close;dr.querySelector('[data-x]').focus();
+    if(!pend)return;
+    const E=dr.querySelector('#kE');
+    dr.querySelectorAll('[data-c]').forEach(cb=>cb.onchange=()=>{const d2=db();const x=d2.kyc.find(y=>y.id===id);x.checks=x.checks||{};x.checks[cb.dataset.c]=cb.checked;save(d2);E.textContent='';});
+    dr.querySelector('#kOk').onclick=()=>{const all=[...dr.querySelectorAll('[data-c]')];const open_=all.filter(c=>!c.checked);
+      if(open_.length){E.textContent='Vink eerst alle punten van de controlelijst af ('+open_.length+' open).';return;}
+      if(age!=null&&age<MIN()){E.textContent='Goedkeuren kan niet: jonger dan '+MIN()+'.';return;}
+      decide(id,'goedgekeurd','');close();draw();};
+    const rej=dr.querySelector('#kRej');
+    dr.querySelector('#kNo').onclick=()=>{if(rej.hidden){rej.hidden=false;dr.querySelector('#kNo').innerHTML='<i class="fa fa-xmark"></i> Afwijzing bevestigen';dr.querySelector('#kRs').focus();return;}
+      const r=dr.querySelector('#kRs').value,t=dr.querySelector('#kRt').value.trim();
+      if(!r){E.textContent='Kies een reden van afwijzing.';return;} if(t.length<10){E.textContent='Geef een toelichting van minimaal 10 tekens.';return;}
+      decide(id,'afgewezen',r+': '+t);close();draw();};
+  }
+  function decide(id,status,reason){const d=db();const k=d.kyc.find(x=>x.id===id);const u=d.users.find(x=>x.id===k.userId);
+    k.status=status;k.reason=reason;k.reviewer=me.username;k.reviewed=P.now();k.log=k.log||[];k.log.push({at:P.now(),by:me.username,t:status==='goedgekeurd'?'Goedgekeurd':'Afgewezen — '+reason});
+    if(u){u.kyc=status;}save(d);
+    if(u){if(status==='goedgekeurd')P.mailSim(u,'kyc_ok',{});else P.mailSim(u,'kyc_no',{notitie:reason});}
+    audit('kyc-'+status,refId(id)+(u?' · '+u.username:''),reason);toast(status==='goedgekeurd'?refId(id)+' goedgekeurd':refId(id)+' afgewezen');}
+  draw(); if(qs('id'))open(qs('id'));
 };
 
 /* seksclubs-beheer: zie pages-clubs.js */

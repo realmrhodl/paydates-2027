@@ -243,7 +243,7 @@ built.append(page('verificatie.html','Accountverificatie voor adverteerders | Pa
 # account
 body=f'''<div class="max-w-[1200px] mx-auto px-3 lg:px-6 py-5">
  {crumbs([('Mijn account',None)])}
- <div class="block p-4 mt-3 flex items-start gap-3"><i class="fa fa-circle-info text-pd mt-0.5"></i><p class="text-[13px] text-ink-muted"><b class="text-[#212529]">Voorbeeld van het accountoverzicht.</b> Je bent niet ingelogd – <a href="login.html?next=account.html" class="text-pd font-semibold">log in</a> om je eigen gegevens te zien.</p></div>
+ <div class="block p-4 mt-3 flex items-start gap-3"><i class="fa fa-circle-info text-pd mt-0.5"></i><p class="text-[13px] text-ink-muted"><a href="login.html?next=account.html" class="text-pd font-semibold">Log in</a> om je account te bekijken.</p></div>
  <div class="grid lg:grid-cols-[220px_minmax(0,1fr)] gap-4 mt-4">
   <nav class="block p-2 text-[13px] h-max flex lg:flex-col overflow-x-auto scrollbar-none">{''.join(f'<a href="#{a}" class="shrink-0 px-3 py-2 rounded hover:bg-[#7351c017] whitespace-nowrap"><i class="fa {i} w-5 text-pd"></i>{t}</a>' for a,i,t in [('overzicht','fa-gauge','Overzicht'),('advertenties','fa-rectangle-list','Mijn advertenties'),('favorieten','fa-heart','Favorieten'),('credits','fa-coins','Credits &amp; facturen'),('verificatie','fa-id-card','Verificatie'),('instellingen','fa-gear','Instellingen')])}</nav>
   <div class="space-y-4 min-w-0">

@@ -57,7 +57,9 @@ for fn,title,desc,page in [('dashboard.html','Mijn dashboard | Paydates.nl','Jou
     ('advertentie-plaatsen.html','Advertentie plaatsen | Paydates.nl','Plaats een advertentie op Paydates.nl.','advertentie-plaatsen'),
     ('kyc.html','Verificatie (KYC) | Paydates.nl','Verifieer je account.','kyc'),
     ('bedrijf-claimen.html','Bedrijfsprofiel claimen | Paydates.nl','Claim het profiel van je club of privéhuis.','bedrijf-claimen'),
-    ('account-instellingen.html','Instellingen | Paydates.nl','Accountinstellingen, wallet en beveiliging.','account-instellingen')]:
+    ('account-instellingen.html','Instellingen | Paydates.nl','Accountinstellingen, wallet en beveiliging.','account-instellingen'),
+    ('wallet.html','Wallet | Paydates.nl','Je creditsaldo en transacties.','wallet'),
+    ('berichten.html','Berichten | Paydates.nl','Meldingen en support.','berichten')]:
     shell(fn,title,desc,('<div class="pdx-wrap" id="pdxRoot"><div class="pdx-card pdx-card-b pdx-muted">Laden…</div></div>',ACC%page),page)
 shell('polls.html','Community polls – archief | Paydates.nl','Bekijk de uitslagen van eerdere community polls op Paydates.nl.',
  ('''<div class="pdx-wrap" style="max-width:1000px"><h1 class="pdx-h1">Community polls</h1><p class="pdx-sub">Stem mee op de homepage en bekijk hier de uitslagen van eerdere polls. Anoniem: we slaan geen persoonsgegevens op bij je stem.</p>
@@ -92,7 +94,7 @@ s=rd('verificatie.html')
 if '<!-- pdx-kyc -->' not in s:
     s=add_css(s)
     s=s.replace('<!-- FOOTER -->','''<!-- pdx-kyc --><div class="pdx-wrap" style="max-width:1000px;padding-top:0"><div class="pdx-card pdx-card-b pdx-between" id="pdxKycBox"><div><b>Direct verifiëren?</b><div class="pdx-small pdx-muted">Start de verificatie in je account.</div></div><a class="pdx-btn pd" href="kyc.html"><i class="fa fa-id-card"></i> Start verificatie</a></div></div>
-<script>(function(){try{var s=JSON.parse(localStorage.getItem('pdx_session')||'null'),d=JSON.parse(localStorage.getItem('pdx_v1')||'null');if(!s||!d)return;var u=d.users.find(function(x){return x.id===s.id});if(!u)return;var b=document.getElementById('pdxKycBox');b.querySelector('b').textContent='Jouw status: '+u.kyc;}catch(e){}})();</script><!-- /pdx-kyc -->
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('pdx_session')||'null'),d=JSON.parse(localStorage.getItem('pdx_v1')||'null');if(!s||!d)return;var u=d.users.find(function(x){return x.id===s.id});if(!u)return;var b=document.getElementById('pdxKycBox');var L={geen:'niet geverifieerd',ingediend:'in behandeling',goedgekeurd:'geverifieerd',afgewezen:'afgewezen'};b.querySelector('b').textContent='Jouw status: '+(L[u.kyc]||u.kyc);b.querySelector('a').innerHTML=u.kyc==='goedgekeurd'||u.kyc==='ingediend'?'<i class="fa fa-id-card"></i> Bekijk status':'<i class="fa fa-id-card"></i> Start verificatie';}catch(e){}})();</script><!-- /pdx-kyc -->
 <!-- FOOTER -->''',1)
     wr('verificatie.html',s)
 # clubpagina's: claim-blok + tracking
@@ -109,6 +111,6 @@ for fn in sorted(glob.glob('seksclub-*.html')+glob.glob('privehuis-*.html')):
     wr(fn,s)
 # robots
 s=rd('robots.txt')
-add=[l for l in ['Disallow: /admin/','Disallow: /dashboard.html','Disallow: /mijn-advertenties.html','Disallow: /advertentie-plaatsen.html','Disallow: /kyc.html','Disallow: /bedrijf-claimen.html'] if l not in s]
+add=[l for l in ['Disallow: /admin/','Disallow: /dashboard.html','Disallow: /mijn-advertenties.html','Disallow: /advertentie-plaatsen.html','Disallow: /kyc.html','Disallow: /bedrijf-claimen.html','Disallow: /wallet.html','Disallow: /berichten.html'] if l not in s]
 if add: s=s.replace('\nSitemap:','\n'+'\n'.join(add)+'\n\nSitemap:',1).replace('\n\n\nSitemap','\n\nSitemap'); wr('robots.txt',s)
 print('\n'.join(changed) or 'niets gewijzigd'); print(len(changed),'bestanden')

@@ -12,5 +12,7 @@ Disallow: /mijn-advertenties.html
 Disallow: /advertentie-plaatsen.html
 Disallow: /kyc.html
 Disallow: /bedrijf-claimen.html
+Disallow: /wallet.html
+Disallow: /berichten.html
 
 Sitemap: https://paydates.nl/sitemap.xml

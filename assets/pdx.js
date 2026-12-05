@@ -1,10 +1,8 @@
-/* Paydates V2 — PLATFORM-CONCEPT (pdx): sessie-mock, demo-database en configuratie in localStorage.
-   LET OP: alles hieronder is DEMO. Geen echte backend, geen echte e-mail (SMTP), geen bunq-betalingen,
-   geen KYC-API, geen productie-import. Data blijft in de browser (localStorage 'pdx_v1').
-   Productie: vervang PDX.db() / PDX.save() door API-calls (zie admin/README-GAP.md). */
+/* Paydates — platformdata (accounts, advertenties, wallet, verificatie, audit) in localStorage 'pdx_v1'.
+   Eén bron voor ledenomgeving en beheer. Koppeling met de server-API vervangt PDX.db() / PDX.save(). */
 (function(){
 'use strict';
-const KEY='pdx_v1', SKEY='pdx_session', VERSION=3;
+const KEY='pdx_v1', SKEY='pdx_session', VERSION=4;
 const now=()=>new Date().toISOString();
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let seedN=7; const rnd=()=>{seedN=(seedN*9301+49297)%233280;return seedN/233280}; const pick=a=>a[Math.floor(rnd()*a.length)];
@@ -35,25 +33,12 @@ function seed(){
   seedN=7;
   const L=(window.PD_DATA&&window.PD_DATA.L)||[];
   const users=[], ads=[];
-  users.push({id:'u_admin',username:'admin',name:'Beheerder',email:'admin@demo.paydates.test',pw:'demo',role:'admin',status:'actief',credits:0,kyc:'goedgekeurd',created:daysAgo(400),lastLogin:daysAgo(0),city:'Amsterdam',marketing:false,notes:[{at:daysAgo(30),by:'systeem',t:'Demo-beheeraccount (concept).'}],bv:'bv_forest'});
-  users.push({id:'u_mod',username:'moderator',name:'Moderatie',email:'moderatie@demo.paydates.test',pw:'demo',role:'moderator',status:'actief',credits:0,kyc:'goedgekeurd',created:daysAgo(200),lastLogin:daysAgo(1),city:'Utrecht',marketing:false,notes:[],bv:'bv_forest'});
-  users.push({id:'u_demo',username:'demo-adverteerder',name:'Demo Adverteerder',email:'adverteerder@demo.paydates.test',pw:'demo',role:'adverteerder',status:'actief',credits:450,kyc:'geen',created:daysAgo(12),lastLogin:daysAgo(0),city:'Rotterdam',marketing:true,notes:[],bv:'bv_forest'});
-  users.push({id:'u_bedrijf',username:'demo-bedrijf',name:'Demo Club B.V. (fictief)',email:'bedrijf@demo.paydates.test',pw:'demo',role:'bedrijf',status:'actief',credits:1200,kyc:'ingediend',created:daysAgo(40),lastLogin:daysAgo(2),city:'Utrecht',marketing:true,notes:[],bv:'bv_forest',company:{name:'Demo Club (fictief)',kvk:'',plan:'basic'}});
-  // eigenaren van bestaande (gescrapete) advertenties: fictieve demo-accounts, één per advertentie
-  const st=['actief','actief','actief','actief','actief','onbevestigd','geschorst'];
-  const kyc=['goedgekeurd','goedgekeurd','geen','ingediend','afgewezen','goedgekeurd'];
-  L.forEach((x,i)=>{
-    const id='u_l'+x.id, un=(String(x.n||'user').toLowerCase().replace(/[^a-z0-9]+/g,'')||'user')+x.id;
-    const k=pick(kyc);
-    users.push({id,username:un,name:x.n||un,email:un+'@demo.paydates.test',pw:'demo',role:i%9===0?'bedrijf':'adverteerder',status:pick(st),credits:Math.floor(rnd()*60)*10,kyc:k,created:daysAgo(30+Math.floor(rnd()*700)),lastLogin:daysAgo(Math.floor(rnd()*40)),city:x.c||'',marketing:rnd()>.35,notes:[],bv:'bv_forest',listingId:x.id});
-    ads.push({id:'a_l'+x.id,listingId:x.id,owner:id,title:x.s||x.n,cat:x.g||'Vrouw',type:x.t||'Escort',city:x.c||'',status:'live',mod:'goedgekeurd',created:daysAgo(20+Math.floor(rnd()*300)),expires:daysAgo(-Math.floor(5+rnd()*25)),bumps:Math.floor(rnd()*9),top:false,vip:!!(x.vip||x.top),views:Math.floor(200+rnd()*4000),clicks:Math.floor(10+rnd()*300),img:x.img||''});
+  users.push({id:'u_admin',username:'beheer',name:'Beheer',email:'beheer@paydates.nl',pw:'Paydates!2027',role:'admin',status:'actief',credits:0,kyc:'goedgekeurd',created:now(),lastLogin:null,city:'',marketing:false,notes:[],bv:'bv_forest'});
+  // advertenties die nu op de site staan: zonder gekoppeld account (eigenaar koppelt na claim/verificatie), geen verzonnen statistieken
+  L.forEach(x=>{
+    ads.push({id:'a_l'+x.id,listingId:x.id,owner:'',title:x.s||x.n,cat:x.g||'Vrouw',type:x.t||'Escort',city:x.c||'',status:'live',mod:'goedgekeurd',created:null,expires:null,bumps:0,top:false,vip:!!(x.vip||x.top),views:0,clicks:0,img:x.img||'',src:'site'});
   });
-  // klanten
-  ['jeroen','mark84','sven_utr','dennis','tom.nl','bas_r','kevin','rick','niels','lars'].forEach((n,i)=>users.push({id:'u_k'+i,username:n,name:n,email:n.replace(/[^a-z0-9]/g,'')+'@demo.paydates.test',pw:'demo',role:'klant',status:i===7?'verbannen':'actief',credits:Math.floor(rnd()*30)*10,kyc:'geen',created:daysAgo(Math.floor(rnd()*500)),lastLogin:daysAgo(Math.floor(rnd()*60)),city:pick(['Amsterdam','Rotterdam','Den Haag','Utrecht','Eindhoven','Groningen']),marketing:rnd()>.5,notes:[],bv:'bv_forest'}));
-  // demo-adverteerder: 2 eigen advertenties
-  ads.push({id:'a_demo1',owner:'u_demo',title:'Sophie – discreet in Rotterdam',cat:'Vrouw',type:'Privé ontvangst',city:'Rotterdam',status:'live',mod:'goedgekeurd',created:daysAgo(10),expires:daysAgo(-20),bumps:3,top:false,vip:false,views:842,clicks:61,desc:'Demo-advertentie (concept).',contact:{tel:'',wa:true,mail:true},photos:3,img:''});
-  ads.push({id:'a_demo2',owner:'u_demo',title:'Massage aan huis',cat:'Vrouw',type:'Massage',city:'Rotterdam',status:'wacht',mod:'in behandeling',created:daysAgo(1),expires:daysAgo(-30),bumps:0,top:false,vip:false,views:0,clicks:0,desc:'Wacht op moderatie (concept).',contact:{},photos:1,img:''});
-  const kycq=users.filter(u=>u.kyc==='ingediend'||u.kyc==='afgewezen').map((u,i)=>({id:'k_'+u.id,userId:u.id,submitted:daysAgo(i%5),status:u.kyc==='ingediend'?'ingediend':'afgewezen',steps:{id:true,selfie:true,age:true,reg:u.role==='bedrijf'},note:u.kyc==='afgewezen'?'Selfie onscherp, opnieuw indienen.':'',reviewer:u.kyc==='afgewezen'?'moderator':''}));
+  const kycq=[];
   return {
     v:VERSION, seededAt:now(),
     users, ads, kyc:kycq,
@@ -96,31 +81,26 @@ function seed(){
         {k:'ban',t:'Account geschorst',subject:'Je account is geschorst',body:'Hoi {{naam}},\n\nJe account is (tijdelijk) geschorst. Vragen? Mail support@paydates.nl.\n\nTeam Paydates'},
         {k:'claim',t:'Bedrijfsclaim ontvangen',subject:'We hebben je claim ontvangen',body:'Hoi {{naam}},\n\nWe hebben je claim voor "{{bedrijf}}" ontvangen en controleren KvK en contactgegevens. Je hoort binnen 2 werkdagen van ons.\n\nTeam Paydates'}
       ],
-      log:[], campaigns:[
-        {id:'c_1',name:'Najaarsactie credits (voorbeeld)',segment:'adverteerders',subject:'10% extra credits dit weekend',body:'Hoi {{naam}},\n\nDit weekend 10% extra credits bij elke bundel.\n\nAfmelden: {{afmelden}}',created:daysAgo(14),status:'gesimuleerd',recipients:0,excluded:0}
-      ]
+      log:[], campaigns:[]
     },
     polls:filePolls(), pollsRemoved:[],
-    claims:[
-      {id:'cl_1',club:'Club Amethist (voorbeeldprofiel)',clubRef:'seksclub-club-amethist-arnhem.html',name:'Demo aanvrager',email:'claim@demo.paydates.test',phone:'',kvk:'',role:'Eigenaar',status:'nieuw',at:daysAgo(1),note:''}
-    ],
+    claims:[], reports:[], support:[], reviews:[],
     clubImport:{decisions:{}},
     flags:{
       paymentsLive:false,realEmail:false,kycProvider:false,clubsPublishUnverified:false,showNuOpenOnlyWithHours:true,parenclubsSeparate:true,pollsOnHome:true,registrationOpen:true,maintenance:false,chatEnabled:true,clubClaims:true
     },
     settings:{supportEmail:'support@paydates.nl',minAgeAdvertiser:21,adDays:30,modRequired:true,siteName:'Paydates.nl'},
-    audit:[{at:now(),actor:'systeem',action:'seed',target:'demo-database',detail:'Startgegevens aangemaakt.'}],
+    audit:[],
     stats:{}
   };
 }
 
 
-/* migratie: velden die de live Paydates-admin/-account ook heeft (zonder reset van bestaande demo-data) */
+/* migratie: velden die later zijn toegevoegd, zonder bestaande gegevens te wissen */
 function migrate(d){
   if(d.m>=10)return false;
   if(!(d.m>=5)){
   const r=d.pay.rates; if(r.bump===8)r.bump=20; if(r.adPrice==null)r.adPrice=0; if(r.bump10==null)r.bump10=150; if(r.autoBumpDay==null)r.autoBumpDay=15;
-  /* V2-verdienmodel (concept): laagdrempelig instappen via 1× bellen/SMS, schalen via bundels, groot geld bij bedrijven */
   d.pay.agencyPlans=d.pay.agencyPlans||[
     {k:'agency_s',t:'Agency S',eur:99,profiles:10,features:['Tot 10 profielen onder 1 account','Bedrijfslabel + logo','1 factuur per maand']},
     {k:'agency_m',t:'Agency M',eur:249,profiles:30,features:['Tot 30 profielen','Inclusief 30 omhoog-acties per maand','Statistieken per profiel']},
@@ -133,14 +113,7 @@ function migrate(d){
   d.adTypes=d.adTypes||['Escort','Privé ontvangst','Online','BDSM','Erotische massage'].map((t,i)=>({id:'typ_'+i,t,active:true,order:i+1}));
   d.users.forEach(u=>{if(u.level==null)u.level=u.role==='admin'?5:u.role==='moderator'?4:u.role==='bedrijf'?2:1;if(u.bonus==null)u.bonus=0;});
   const live=d.ads.filter(a=>a.listingId).slice(0,6);
-  d.reports=d.reports||[
-    {id:'r_1',type:'advertentie',adId:live[0]&&live[0].id,reason:'nep',text:'Foto’s lijken van internet te komen.',email:'melder1@demo.paydates.test',at:daysAgo(1),status:'nieuw'},
-    {id:'r_2',type:'advertentie',adId:live[1]&&live[1].id,reason:'onjuist',text:'Telefoonnummer werkt niet.',email:'',at:daysAgo(3),status:'nieuw'},
-    {id:'r_3',type:'gebruiker',adId:live[2]&&live[2].id,reason:'anders',text:'Ongepaste berichten in de chat.',email:'melder3@demo.paydates.test',at:daysAgo(6),status:'afgehandeld',note:'Gebruiker gewaarschuwd'}];
-  d.support=d.support||[
-    {id:'t_1',user:'u_demo',email:'adverteerder@demo.paydates.test',type:'credits',subject:'Credits niet bijgeschreven',text:'Ik heb betaald maar zie mijn credits niet.',at:daysAgo(0),status:'open',replies:[]},
-    {id:'t_2',user:'',email:'bezoeker@demo.paydates.test',type:'account-verwijderen',subject:'Account verwijderen',text:'Graag mijn account verwijderen.',at:daysAgo(4),status:'gesloten',replies:[{at:daysAgo(3),by:'moderator',t:'Je account is verwijderd.'}]}];
-  d.reviews=d.reviews||live.slice(0,5).map((a,i)=>({id:'rv_'+i,adId:a.id,by:['jeroen','mark84','sven_utr','dennis','tom.nl'][i],stars:[5,4,5,2,4][i],text:['Heel vriendelijk en precies zoals op de foto’s.','Fijne afspraak, goede communicatie.','Top, kom zeker terug.','Was 30 minuten te laat.','Discreet en netjes.'][i],at:daysAgo(2+i*3),status:i===3?'wacht':i===4?'wacht':'goedgekeurd'}));
+  d.reports=d.reports||[]; d.support=d.support||[]; d.reviews=d.reviews||[];
   d.deleted=d.deleted||{reports:[],payments:[]};
   d.m=5;}
   if(!(d.m>=6)){
@@ -155,9 +128,6 @@ function migrate(d){
   if(d.adTypes) d.adTypes=d.adTypes.filter(t=>(t.t||t)!=='Sugardating');
   d.m=7;
   if(!(d.m>=8)){
-    (d.reviews||[]).forEach(r=>{if(r.text&&r.text.endsWith(' (demo)'))r.text=r.text.slice(0,-7);});
-    (d.reports||[]).forEach(r=>{if(r.text)r.text=r.text.replace(' (demo-melding).','.');});
-    (d.support||[]).forEach(t=>{if(t.text)t.text=t.text.replace(' (demo-ticket).','.');});
     d.m=8;
   }
   /* m9: TOP-plaatsing en VIP samengevoegd tot VIP-plaatsing (eenmalig 300 cr, 7 dagen zichtbaar) */
@@ -213,7 +183,7 @@ function login(ident,pw){
   if(u.status==='geschorst') return {ok:false,err:'Dit account is tijdelijk geschorst. Neem contact op met support@paydates.nl.'};
   u.lastLogin=now(); save(d);
   localStorage.setItem(SKEY,JSON.stringify({id:u.id,at:now()}));
-  audit('login',u.username,'Ingelogd (mock)');
+  audit('login',u.username,'Ingelogd');
   return {ok:true,user:u};
 }
 function logout(){const s=session();if(s)audit('logout',s.username,'');localStorage.removeItem(SKEY);}
@@ -225,17 +195,17 @@ function register(o){
   const u={id:uid('u'),username:un,name:o.name||un,email:em,pw:o.pw,role,status:'actief',credits:0,kyc:'geen',created:now(),lastLogin:now(),city:o.city||'',marketing:!!o.marketing,notes:[],bv:d.ownership.default};
   if(role==='bedrijf')u.company={name:o.company||'',kvk:o.kvk||'',plan:'basic'};
   d.users.push(u); save(d);
-  mailSim(u,'welkom',{}); mailSim(u,'verify',{link:'https://paydates.nl/bevestig?token=DEMO'});
+  mailSim(u,'welkom',{}); mailSim(u,'verify',{link:'https://paydates.nl/bevestig?token='+Math.random().toString(36).slice(2,14)});
   localStorage.setItem(SKEY,JSON.stringify({id:u.id,at:now()}));
   audit('register',u.username,'Nieuw account ('+role+')');
   return {ok:true,user:u};
 }
-function fill(t,u,v){return String(t).replace(/\{\{(\w+)\}\}/g,(m,k)=>k==='naam'?(u&&u.name||''):k==='email'?(u&&u.email||''):k==='afmelden'?'https://paydates.nl/afmelden?u=DEMO':(v&&v[k]!=null?v[k]:m));}
-/* GEEN echte verzending: alleen een regel in het mail-log (status 'gesimuleerd'). */
+function fill(t,u,v){return String(t).replace(/\{\{(\w+)\}\}/g,(m,k)=>k==='naam'?(u&&u.name||''):k==='email'?(u&&u.email||''):k==='afmelden'?'https://paydates.nl/afmelden?u='+encodeURIComponent(u&&u.id||''):(v&&v[k]!=null?v[k]:m));}
+/* uitgaande mail: regel in de mailwachtrij (status 'in wachtrij' tot de SMTP-koppeling hem verstuurt) */
 function mailSim(u,tplKey,vars,custom){
   const d=db(); const t=d.mail.templates.find(x=>x.k===tplKey)||{t:'Eigen bericht',subject:'',body:''};
   const subject=fill(custom&&custom.subject||t.subject,u,vars), body=fill(custom&&custom.body||t.body,u,vars);
-  d.mail.log.unshift({id:uid('m'),to:u?u.email:'',userId:u?u.id:'',tpl:tplKey||'custom',subject,body,at:now(),status:'verzonden'});
+  d.mail.log.unshift({id:uid('m'),to:u?u.email:'',userId:u?u.id:'',tpl:tplKey||'custom',subject,body,at:now(),status:'in wachtrij'});
   d.mail.log=d.mail.log.slice(0,1000); save(d);
 }
 const isAdmin=u=>u&&(u.role==='admin'||u.role==='moderator');
@@ -248,7 +218,7 @@ function fmtD(s){if(!s)return '—';const d=new Date(s);return d.toLocaleDateStr
 function fmtDT(s){if(!s)return '—';const d=new Date(s);return d.toLocaleString('nl-NL',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
 const eur=n=>'€ '+Number(n||0).toLocaleString('nl-NL',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
 function toast(t){let el=document.getElementById('pdxToast');if(!el){el=document.createElement('div');el.id='pdxToast';el.className='pdx-toast';document.body.appendChild(el);}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);}
-/* eenvoudige event-tracking (demo): profielbezoek / websiteklik / telefoonklik per pagina */
+/* event-tracking per pagina: profielbezoek / websiteklik / telefoonklik */
 function track(page,evt){let s={};try{s=JSON.parse(localStorage.getItem('pdx_stats')||'{}')}catch(e){}s[page]=s[page]||{view:0,web:0,tel:0};s[page][evt]=(s[page][evt]||0)+1;try{localStorage.setItem('pdx_stats',JSON.stringify(s))}catch(e){}}
 
 window.PDX={filePolls,normPolls,pTime,KEY,db,save,reset,audit,session,login,logout,register,mailSim,fill,isAdmin,safeNext,requireLogin,fmtD,fmtDT,eur,esc,toast,uid,now,track,daysAgo};

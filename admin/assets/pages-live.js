@@ -1,11 +1,9 @@
-/* Paydates V2 admin — functies uit het huidige (live) Paydates-admin, overgezet naar V2 (concept, localStorage).
-   Advertenties (goedkeuren/afkeuren/bewerken/verwijderen/promoten/auto-promotie/verwijderd), meldingen, support,
-   reviews, categorieën, content & menu, gebruiker-uitbreiding (niveau, bonus, historie), betalingen (agency, omzetmodel, orders).
-   Niets wordt echt verstuurd of afgerekend. */
+/* Paydates beheer — advertenties (goedkeuren/afkeuren/bewerken/verwijderen/promoten/auto-promotie), meldingen, support,
+   reviews, categorieën, content & menu, gebruiker-uitbreiding (niveau, bonus, historie), betalingen (transacties). */
 (function(){
 'use strict';
 const A=window.PDXA; if(!A)return;
-const {P,$,$$,qs,me,modal,dl,csv,audit,uById,kycB,adB,main,head,kpi,R}=A; const {db,save,esc,fmtD,fmtDT,eur,toast}=P;
+const {P,$,$$,qs,me,refId,modal,dl,csv,audit,uById,kycB,adB,main,head,kpi,R}=A; const {db,save,esc,fmtD,fmtDT,eur,toast}=P;
 const opt=(arr,cur)=>arr.map(r=>{const v=Array.isArray(r)?r[0]:r,t=Array.isArray(r)?r[1]:r;return `<option value="${esc(v)}" ${String(cur)===String(v)?'selected':''}>${esc(t)}</option>`}).join('');
 const adName=(d,id)=>{const a=d.ads.find(x=>x.id===id);return a?a.title:'(onbekend)';};
 const tabsH=(tabs,cur)=>`<div class="adm-tabs">${tabs.map(t=>`<a href="#" data-t="${t[0]}" class="${cur===t[0]?'on':''}">${t[1]} <span class="pdx-xs">(${t[2]})</span></a>`).join('')}</div>`;
@@ -13,7 +11,7 @@ const bindTabs=(F,draw)=>$$('[data-t]').forEach(t=>t.onclick=e=>{e.preventDefaul
 
 /* ================= ADVERTENTIES ================= */
 R.advertenties=function(){
-  const F={tab:qs('tab')||'wacht',q:'',owner:qs('owner')||'',cat:'',type:'',boost:'',page:0};
+  const F={tab:qs('tab')||'wacht',q:qs('q')||'',owner:qs('owner')||'',cat:'',type:'',boost:'',page:0};
   const isDel=a=>a.status==='verwijderd';
   function draw(){const d=db();const q=F.q.toLowerCase();const r=d.pay.rates;
     const cnt=k=>k==='all'?d.ads.filter(a=>!isDel(a)).length:d.ads.filter(a=>a.status===k).length;
@@ -39,12 +37,12 @@ R.advertenties=function(){
       <td style="text-align:right;white-space:nowrap">${isDel(a)?`<button class="pdx-btn sm green" data-restore="${a.id}">Herstellen</button> <button class="pdx-btn sm red" data-purge="${a.id}">Definitief</button>`:
         `${a.status!=='live'?`<button class="pdx-btn sm green" data-ok="${a.id}">Goedkeuren</button> `:''}${a.status!=='afgekeurd'?`<button class="pdx-btn sm red" data-no="${a.id}">Afkeuren</button> `:''}<button class="pdx-btn sm" data-edit="${a.id}" title="Bewerken"><i class="fa fa-pen"></i></button> <button class="pdx-btn sm pd" data-promo="${a.id}" title="Promoten"><i class="fa fa-arrow-up"></i></button> ${a.status==='live'?`<button class="pdx-btn sm" data-pause="${a.id}" title="Pauzeren"><i class="fa fa-pause"></i></button> `:''}<button class="pdx-btn sm red" data-del="${a.id}" title="Verwijderen"><i class="fa fa-trash"></i></button> ${a.listingId?`<a class="pdx-btn sm" target="_blank" href="../advertentie.html?id=${a.listingId}" title="Bekijk op site"><i class="fa fa-eye"></i></a>`:`<a class="pdx-btn sm" target="_blank" href="../advertentie.html?ad=${a.id}" title="Voorbeeld"><i class="fa fa-eye"></i></a>`}`}</td></tr>`}).join('')||'<tr><td colspan="9" class="pdx-muted" style="text-align:center;padding:24px">Niets in deze lijst. 🎉</td></tr>'}</tbody></table></div>
     <div class="adm-pager"><button class="pdx-btn sm" ${F.page?'':'disabled'} id="pp">‹</button> Pagina ${F.page+1} / ${pages} <button class="pdx-btn sm" ${F.page<pages-1?'':'disabled'} id="pn">›</button></div></div>
-    <p class="pdx-xs pdx-muted" style="margin-top:8px">Auto-promotie = elke dag automatisch omhoog voor ${r.autoBumpDay} credits (V2-verdienmodel). In productie draait dit als dagelijkse job; hier wordt het alleen opgeslagen.</p>`;
+    <p class="pdx-xs pdx-muted" style="margin-top:8px">Auto-promotie = elke dag automatisch omhoog voor ${r.autoBumpDay} credits (V2-verdienmodel). Wordt dagelijks afgeschreven van het saldo van de adverteerder.</p>`;
     bindTabs(F,draw);
     $('#pp').onclick=()=>{F.page--;draw()};$('#pn').onclick=()=>{F.page++;draw()};
     $('#aq').oninput=e=>{F.q=e.target.value;F.page=0;const p=e.target.selectionStart;draw();const n=$('#aq');n.focus();n.setSelectionRange(p,p);};
     [['acat','cat'],['atype','type'],['aboost','boost']].forEach(([id,k])=>$('#'+id).onchange=e=>{F[k]=e.target.value;F.page=0;draw();});
-    $('#aExp').onclick=()=>dl('paydates-advertenties-demo.csv',csv([['id','titel','eigenaar','categorie','soort','stad','status','vip','top','auto','bumps','loopt tot']].concat(L.map(a=>[a.id,a.title,(uById(a.owner)||{}).username,a.cat,a.type,a.city,a.status,a.vip?1:0,a.top?1:0,a.auto?1:0,a.bumps||0,a.expires]))),'text/csv');
+    $('#aExp').onclick=()=>dl('paydates-advertenties.csv',csv([['id','titel','eigenaar','categorie','soort','stad','status','vip','top','auto','bumps','loopt tot']].concat(L.map(a=>[a.id,a.title,(uById(a.owner)||{}).username,a.cat,a.type,a.city,a.status,a.vip?1:0,a.top?1:0,a.auto?1:0,a.bumps||0,a.expires]))),'text/csv');
     const upd=(id,fn,act,dt)=>{const d2=db();const a=d2.ads.find(x=>x.id===id);if(!a)return;fn(a,d2);save(d2);audit(act,a.title,dt||'');draw();};
     $$('[data-ok]').forEach(b=>b.onclick=()=>{const d2=db();const a=d2.ads.find(x=>x.id===b.dataset.ok);const u=d2.users.find(x=>x.id===a.owner);
       if(u&&u.kyc!=='goedgekeurd'&&!confirm('Eigenaar is nog niet geverifieerd (KYC: '+u.kyc+'). Toch goedkeuren?'))return;
@@ -58,7 +56,7 @@ R.advertenties=function(){
     $$('[data-del]').forEach(b=>b.onclick=()=>modal('Advertentie verwijderen','<p class="pdx-small">De advertentie gaat naar <b>Verwijderd</b> en is direct offline. Herstellen kan daar.</p><label class="pdx-lbl" style="margin-top:8px">Reden (intern)</label><input class="pdx-in" id="dr" value="Verwijderd door moderatie">',m=>{const why=m.querySelector('#dr').value;
       upd(b.dataset.del,a=>{a.prevStatus=a.status;a.status='verwijderd';a.deletedAt=P.now();a.deletedBy=me.username;a.deleteReason=why;a.vip=false;a.top=false;a.auto=false;},'ad-delete',why);},'Verwijderen'));
     $$('[data-restore]').forEach(b=>b.onclick=()=>upd(b.dataset.restore,a=>{a.status=a.prevStatus&&a.prevStatus!=='verwijderd'?a.prevStatus:'wacht';delete a.deletedAt;},'ad-restore',''));
-    $$('[data-purge]').forEach(b=>b.onclick=()=>{if(!confirm('Definitief verwijderen? Dit kan niet ongedaan worden (in de demo).'))return;const d2=db();const a=d2.ads.find(x=>x.id===b.dataset.purge);d2.ads=d2.ads.filter(x=>x.id!==b.dataset.purge);save(d2);audit('ad-purge',a?a.title:'','definitief');draw();});
+    $$('[data-purge]').forEach(b=>b.onclick=()=>{if(!confirm('Definitief verwijderen? Dit kan niet ongedaan worden.'))return;const d2=db();const a=d2.ads.find(x=>x.id===b.dataset.purge);d2.ads=d2.ads.filter(x=>x.id!==b.dataset.purge);save(d2);audit('ad-purge',a?a.title:'','definitief');draw();});
     $$('[data-promo]').forEach(b=>b.onclick=()=>promo(b.dataset.promo,draw));
     $$('[data-edit]').forEach(b=>b.onclick=()=>editAd(b.dataset.edit,draw));
   }
@@ -231,28 +229,34 @@ R.gebruiker=function(){baseUser();const d=db();const u=d.users.find(x=>x.id===qs
 
 /* ================= BETALINGEN: agency, omzetmodel, orders ================= */
 const basePay=R.betalingen;
-R.betalingen=function(){basePay();
-  function extra(){const d=db();const p=d.pay;const r=p.rates;const M=p.model;const tot=M.rows.reduce((s,x)=>s+x[2]*x[3],0);
-    const big=M.rows.filter(x=>/^(agency|club|banner|sponsor)/.test(x[0])).reduce((s,x)=>s+x[2]*x[3],0);
-    const orders=d.users.flatMap(u=>(u.ledger||[]).filter(l=>l.delta>0||/kocht|bundel|aankoop|betaal/i.test(l.t)).map(l=>({u,l})));
-    const box=document.getElementById('pdxPayExtra')||document.createElement('div');box.id='pdxPayExtra';
-    box.innerHTML=`<div class="pdx-card" style="margin-top:16px"><div class="pdx-card-h"><span><i class="fa fa-chart-line"></i> V2-verdienmodel · omzetscenario per maand</span><span class="pdx-xs pdx-muted">doel ${eur(M.target)}</span></div>
-      <div class="pdx-card-b pdx-small"><b>Instap:</b> 1× omhoog via bellen/SMS ${eur(r.smsCallEur)} (geen saldo nodig) · <b>Groei:</b> 10× omhoog ${r.bump10} cr, auto-omhoog ${r.autoBumpDay} cr/dag, VIP-plaatsing ${r.vip7} cr eenmalig (7 dagen) · <b>Groot:</b> agencies, clubpakketten, banners, sponsorweken. Het oude “promoten voor 8 credits” is vervangen.</div>
-      <div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Bron</th><th style="width:110px">Aantal / mnd</th><th style="width:110px">Prijs (€)</th><th style="text-align:right">Omzet</th></tr></thead><tbody>${M.rows.map((x,i)=>`<tr><td>${esc(x[1])}</td><td><input class="pdx-in" type="number" min="0" data-mc="${i}" value="${x[2]}"></td><td><input class="pdx-in" type="number" min="0" data-me="${i}" value="${x[3]}"></td><td style="text-align:right"><b>${eur(x[2]*x[3])}</b></td></tr>`).join('')}
-      <tr><td><b>Totaal</b></td><td></td><td></td><td style="text-align:right;font-size:16px"><b style="color:${tot>=M.target?'#2b8a3e':'#c92a2a'}">${eur(tot)}</b><div class="pdx-xs pdx-muted">${Math.round(tot/M.target*100)}% van doel · ${tot?Math.round(big/tot*100):0}% uit grote adverteerders</div></td></tr></tbody></table></div></div>
-     <div class="pdx-grid pdx-g2" style="margin-top:16px"><div class="pdx-card"><div class="pdx-card-h">Agency-accounts (per maand)</div><div class="pdx-card-b" style="display:grid;gap:10px">${p.agencyPlans.map((a,i)=>`<div class="pdx-between"><div><b>${esc(a.t)}</b><div class="pdx-xs pdx-muted">${a.features.map(esc).join(' · ')}</div></div><input class="pdx-in" style="width:90px" type="number" data-ag="${i}" value="${a.eur}"></div>`).join('')}</div></div>
-      <div class="pdx-card"><div class="pdx-card-h"><span>Orders &amp; betalingen</span><span class="pdx-xs pdx-muted">${orders.length} orders · ${d.deleted.payments.length} verwijderd</span></div><div class="pdx-scroll" style="max-height:300px"><table class="pdx-table"><tbody>${orders.slice(0,30).map(o=>`<tr><td class="pdx-xs">${fmtDT(o.l.at)}</td><td>${esc(o.u.username)}</td><td class="pdx-small">${esc(o.l.t)}</td><td><b style="color:#2b8a3e">+${o.l.delta}</b></td><td><button class="pdx-btn sm red" data-pd="${o.u.id}|${o.l.at}" title="Verwijderen (naar verwijderde betalingen)"><i class="fa fa-trash"></i></button></td></tr>`).join('')||'<tr><td class="pdx-muted">Geen orders.</td></tr>'}
-       ${d.deleted.payments.map(x=>`<tr style="opacity:.55"><td class="pdx-xs">${fmtDT(x.at)}</td><td>${esc(x.user)}</td><td class="pdx-small">${esc(x.t)} <span class="pdx-badge bad">verwijderd</span></td><td>${x.delta}</td><td><button class="pdx-btn sm" data-pr="${x.at}|${x.uid}">Herstel</button></td></tr>`).join('')}</tbody></table></div></div></div>`;
-    main().appendChild(box);
-    const upd=(fn,what)=>{const d2=db();fn(d2.pay,d2);save(d2);audit('pay-edit',what,'');extra();};
-    $$('[data-mc]').forEach(x=>x.onchange=()=>upd(p=>p.model.rows[+x.dataset.mc][2]=Math.max(0,+x.value),'omzetmodel'));
-    $$('[data-me]').forEach(x=>x.onchange=()=>upd(p=>p.model.rows[+x.dataset.me][3]=Math.max(0,+x.value),'omzetmodel'));
-    $$('[data-ag]').forEach(x=>x.onchange=()=>upd(p=>p.agencyPlans[+x.dataset.ag].eur=Math.max(0,+x.value),'agency'));
-    $$('[data-pd]').forEach(b=>b.onclick=()=>{const [uid,at]=b.dataset.pd.split('|');upd((p,d2)=>{const u=d2.users.find(y=>y.id===uid);const i=u.ledger.findIndex(l=>l.at===at);const [l]=u.ledger.splice(i,1);d2.deleted.payments.unshift(Object.assign({uid,user:u.username},l));},'betaling-verwijderd');});
-    $$('[data-pr]').forEach(b=>b.onclick=()=>{const [at,uid]=b.dataset.pr.split('|');upd((p,d2)=>{const i=d2.deleted.payments.findIndex(x=>x.at===at&&x.uid===uid);const [x]=d2.deleted.payments.splice(i,1);const u=d2.users.find(y=>y.id===uid);if(u){u.ledger=u.ledger||[];u.ledger.unshift({at:x.at,delta:x.delta,t:x.t,bal:x.bal});u.ledger.sort((a,b)=>b.at<a.at?-1:1);}},'betaling-hersteld');});
+R.betalingen=function(){
+  const tab=qs('tab')==='tarieven'?'tarieven':'transacties';
+  const tabs=`<div class="adm-tabs" id="payTabs"><a href="betalingen.html" class="${tab==='transacties'?'on':''}">Transacties</a><a href="betalingen.html?tab=tarieven" class="${tab==='tarieven'?'on':''}">Tarieven &amp; betaalmethodes</a></div>`;
+  if(tab==='tarieven'){basePay();const put=()=>{if(!document.getElementById('payTabs')){const h=main().firstElementChild;if(h)h.insertAdjacentHTML('afterend',tabs);}};put();new MutationObserver(put).observe(main(),{childList:true});return;}
+  const KIND=l=>l.kind==='correctie'||/^Correctie|^Admin:/.test(l.t||'')?'correctie':l.delta>0?'aankoop':l.delta<0?'besteding':'betaling';
+  const KL={aankoop:['ok','Aankoop'],besteding:['','Besteding'],correctie:['warn','Correctie'],betaling:['pd','Telefoon/sms']};
+  const F={q:'',kind:'',sort:'at',dir:-1,page:0};const per=25;
+  function all(){const d=db();return d.users.flatMap(u=>(u.ledger||[]).map((l,i)=>Object.assign({u,k:KIND(l),ref:refId(u.id+'|'+l.at+'|'+i)},l)));}
+  function draw(){const d=db();const A=all();const q=F.q.trim().toLowerCase();
+    const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);const M=A.filter(l=>+new Date(l.at)>=+m0);
+    const sold=M.filter(l=>l.k==='aankoop').reduce((s,l)=>s+l.delta,0),spent=M.filter(l=>l.k==='besteding').reduce((s,l)=>s-l.delta,0),corr=M.filter(l=>l.k==='correctie').length,tel=M.filter(l=>l.k==='betaling').length;
+    let L=A.filter(l=>(!F.kind||l.k===F.kind)&&(!q||[l.ref,l.u.username,l.u.email,l.t].join(' ').toLowerCase().includes(q)));
+    L.sort((a,b)=>F.dir*(F.sort==='at'?(+new Date(a.at)-+new Date(b.at)):(a.delta-b.delta)));
+    const pages=Math.max(1,Math.ceil(L.length/per));F.page=Math.min(F.page,pages-1);const rows=L.slice(F.page*per,F.page*per+per);
+    const th=(k,l)=>`<th class="adm-th-sort ${F.sort===k?'on':''}" data-s="${k}" ${k==='delta'?'style="text-align:right"':''}>${l}<i class="fa fa-${F.sort===k?(F.dir<0?'arrow-down':'arrow-up'):'sort'}"></i></th>`;
+    main().innerHTML=head('Betalingen','Creditaankopen, bestedingen en correcties van alle accounts. Bedragen volgens het tarief '+d.pay.rates.credPerEur+' credits = € 1.',`<button class="pdx-btn" id="pExp" ${A.length?'':'disabled'}><i class="fa fa-file-csv"></i> Export CSV</button>`)+tabs+
+    `${d.flags.paymentsLive?'':'<div class="pdx-demo"><i class="fa fa-circle-info"></i><div>Online betalen (iDEAL / Wero, Bancontact, creditcard) is nog niet gekoppeld. Aankopen verschijnen hier zodra de betaalprovider live is; tot die tijd boek je handmatige betalingen als correctie op het gebruikersprofiel.</div></div>'}
+    <div class="pdx-grid pdx-g4">${kpi('Omzet deze maand',eur(sold/d.pay.rates.credPerEur),sold.toLocaleString('nl-NL')+' credits verkocht')}${kpi('Credits besteed',spent.toLocaleString('nl-NL'),'deze maand')}${kpi('Telefoon/sms',tel,'1× omhoog à '+eur(d.pay.rates.smsCallEur))}${kpi('Correcties',corr,'handmatig door beheer')}</div>
+    <div class="pdx-card"><div class="adm-toolbar"><input class="pdx-in" id="pq" type="search" style="flex:1;min-width:200px;max-width:340px" placeholder="Zoek op #PD-nummer, gebruiker of omschrijving" value="${esc(F.q)}"><select class="pdx-in" id="pk" style="width:auto"><option value="">Alle soorten</option>${Object.keys(KL).map(k=>`<option value="${k}" ${F.kind===k?'selected':''}>${KL[k][1]}</option>`).join('')}</select><span class="pdx-xs pdx-muted" style="margin-left:auto">${L.length} transacties</span></div>
+    ${rows.length?`<div class="pdx-scroll"><table class="pdx-table"><thead><tr><th>Nummer</th>${th('at','Datum')}<th>Gebruiker</th><th>Omschrijving</th><th>Soort</th>${th('delta','Credits')}<th style="text-align:right">Saldo na</th></tr></thead><tbody>${rows.map(l=>`<tr><td class="pdx-xs"><b>${l.ref}</b></td><td class="pdx-xs" style="white-space:nowrap">${fmtDT(l.at)}</td><td><a href="gebruiker.html?id=${encodeURIComponent(l.u.id)}" style="color:#7351c0;font-weight:600">${esc(l.u.username)}</a></td><td class="pdx-small">${esc(l.t)}</td><td><span class="pdx-badge ${KL[l.k][0]}">${KL[l.k][1]}</span></td><td style="text-align:right;white-space:nowrap;color:${l.delta<0?'#c92a2a':l.delta>0?'#2b8a3e':'#5d738d'}"><b>${l.delta>0?'+':''}${l.delta.toLocaleString('nl-NL')}</b></td><td style="text-align:right">${l.bal!=null?l.bal.toLocaleString('nl-NL'):'—'}</td></tr>`).join('')}</tbody></table></div>
+    ${pages>1?`<div class="adm-pager"><span>Pagina ${F.page+1} van ${pages}</span><button class="pdx-btn sm" id="pp" ${F.page?'':'disabled'}>Vorige</button><button class="pdx-btn sm" id="pn" ${F.page<pages-1?'':'disabled'}>Volgende</button></div>`:''}`
+    :`<div class="adm-empty"><span class="ic"><i class="fa fa-receipt"></i></span><b>${A.length?'Geen transacties gevonden':'Nog geen transacties'}</b><p>${A.length?'Pas je zoekterm of filter aan.':'Creditaankopen, bestedingen (omhoog, bundels, VIP, auto-omhoog) en correcties verschijnen hier met een #PD-nummer.'}</p></div>`}</div>`;
+    const pq=$('#pq');pq.oninput=()=>{F.q=pq.value;F.page=0;const p=pq.selectionStart;draw();const n=$('#pq');n.focus();n.setSelectionRange(p,p);};
+    $('#pk').onchange=e=>{F.kind=e.target.value;F.page=0;draw();};
+    $$('[data-s]').forEach(t=>t.onclick=()=>{if(F.sort===t.dataset.s)F.dir*=-1;else{F.sort=t.dataset.s;F.dir=-1;}draw();});
+    if($('#pp'))$('#pp').onclick=()=>{F.page--;draw();};if($('#pn'))$('#pn').onclick=()=>{F.page++;draw();};
+    $('#pExp').onclick=()=>{dl('paydates-transacties.csv',csv([['nummer','datum','gebruiker','omschrijving','soort','credits','saldo']].concat(L.map(l=>[l.ref,l.at,l.u.username,l.t,KL[l.k][1],l.delta,l.bal]))),'text/csv');audit('export','transacties','CSV');};
   }
-  extra();
-  /* basis-draw() vervangt main(); daarna opnieuw toevoegen */
-  new MutationObserver(()=>{if(!document.getElementById('pdxPayExtra'))extra();}).observe(main(),{childList:true});
+  draw();
 };
 })();
