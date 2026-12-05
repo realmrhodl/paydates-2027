@@ -934,3 +934,15 @@ form[data-pd-form] label.flex.items-start input[type=checkbox]{
 .bn-login .lead{margin:.6rem 0 0;font-size:1.05rem;line-height:1.55;color:#5d738d;max-width:34rem}
 .bn-page #avAdv{margin-top:2rem}
 .bn-page .btn{min-height:44px}
+
+/* Footer-kolommen: 2 op mobiel, 3 op tablet/1024 (merk over de volle breedte),
+   merk + 5 linkkolommen vanaf 1280px. lg:grid-cols-7 ontbreekt in tailwind.css. */
+.pd-foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem;row-gap:2rem}
+.pd-foot-brand{grid-column:1/-1}
+@media(min-width:640px){
+  .pd-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+  .pd-foot-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .pd-foot-brand{grid-column:span 2}
+}
