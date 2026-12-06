@@ -1,16 +1,12 @@
 /* Paydates — live cams (/cams)
  *
- * Toont alleen ruimtes die nu online zijn, uit de affiliate-feed. Geen nepruimtes,
- * geen verzonnen namen, kijkers of tags.
+ * Gebruikt Chaturbate Users Online v2, client-side:
+ *   GET https://chaturbate.com/api/public/affiliates/onlinerooms/?wm=…&client_ip=request_ip
+ * Alleen ruimtes die nu online zijn. Geen nepruimtes of verzonnen cijfers.
  *
- * Server-side plan (V3 / Hetzner):
- *   1. Zet CAMS_CONFIG.proxyUrl (of Admin → Cams) op het gecachete bestand,
- *      bijv. "/api/cams.json" op hetzelfde domein. Dan is er geen CORS-probleem
- *      en hoeft de wm-code niet in de frontend te staan.
- *   2. Een cronjob (elke 2 minuten) haalt de affiliate-feed op met de geheime
- *      wm-code en schrijft de cache, zie _docs/cams-proxy.php.
- *   3. De publieke pagina leest alleen die cache; ruimtes die offline gaan
- *      verdwijnen automatisch bij de volgende verversing.
+ * Server-side (V3 / Hetzner, optioneel):
+ *   Zet CAMS_CONFIG.proxyUrl of Admin → Cams op een eigen JSON-endpoint.
+ *   De proxy moet client_ip van de bezoeker meesturen, zie _docs/cams-proxy.php.
  */
 (function(){
 'use strict';
@@ -18,12 +14,17 @@
 const LS_WM='pd-cams-wm';
 const LS_PROXY='pd-cams-proxy';
 const LS_STATUS='pd-cams-status';
-const PAGE_SIZE_DEFAULT=24;
+const PAGE_SIZE_DEFAULT=40;
+const DEFAULT_WM='dO72t';
+const DEFAULT_TOUR='YSRU';
+const DEFAULT_TRACK='paydates-cams';
 
 window.CAMS_CONFIG=Object.assign({
-  wm:'',
+  wm:DEFAULT_WM,
+  tour:DEFAULT_TOUR,
+  track:DEFAULT_TRACK,
   proxyUrl:'',
-  endpoint:'https://chaturbate.com/affiliates/api/onlinerooms/?format=json',
+  endpoint:'https://chaturbate.com/api/public/affiliates/onlinerooms/',
   refreshMs:120000,
   pageSize:PAGE_SIZE_DEFAULT
 },window.CAMS_CONFIG||{});
@@ -32,7 +33,7 @@ const GENDERS={
   all:{label:'Alle',keys:null},
   f:{label:'Vrouwen',keys:['f','female','woman','women']},
   m:{label:'Mannen',keys:['m','male','man','men']},
-  s:{label:'Trans',keys:['s','t','trans','shemale','ts']},
+  t:{label:'Trans',keys:['t','s','trans','shemale','ts']},
   c:{label:'Stellen',keys:['c','couple','couples','pair','pairs']}
 };
 
@@ -47,7 +48,9 @@ function cfg(){
     if(w) c.wm=w;
     if(p) c.proxyUrl=p;
   }catch(e){}
-  c.wm=String(c.wm||'').trim();
+  c.wm=String(c.wm||DEFAULT_WM).trim()||DEFAULT_WM;
+  c.tour=String(c.tour||DEFAULT_TOUR).trim()||DEFAULT_TOUR;
+  c.track=String(c.track||DEFAULT_TRACK).trim()||DEFAULT_TRACK;
   c.proxyUrl=String(c.proxyUrl||'').trim();
   c.pageSize=Math.max(8,+(c.pageSize||PAGE_SIZE_DEFAULT));
   c.refreshMs=Math.max(30000,+(c.refreshMs||120000));
@@ -55,6 +58,24 @@ function cfg(){
 }
 function writeStatus(s){
   try{localStorage.setItem(LS_STATUS,JSON.stringify(Object.assign({at:Date.now()},s)))}catch(e){}
+}
+function entryUrl(){
+  const c=cfg();
+  return 'https://chaturbate.com/in/?tour='+encodeURIComponent(c.tour)+'&campaign='+encodeURIComponent(c.wm)+'&track='+encodeURIComponent(c.track);
+}
+function ctaHTML(){
+  return `<a class="pd-cams-cta" href="${esc(entryUrl())}" target="_blank" rel="sponsored noopener">Bekijk live cams</a>`;
+}
+function affiliateUrl(raw){
+  const c=cfg();
+  let url=String(raw||'').trim();
+  if(!url) return entryUrl();
+  try{
+    const u=new URL(url, 'https://chaturbate.com/');
+    if(!u.searchParams.get('campaign') && !u.searchParams.get('wm')) u.searchParams.set('campaign', c.wm);
+    if(!u.searchParams.get('track')) u.searchParams.set('track', c.track);
+    return u.toString();
+  }catch(e){return url;}
 }
 function flag(cc){
   let c=String(cc||'').trim().toUpperCase();
@@ -73,9 +94,7 @@ function isNlBe(r){
   if(['NL','BE','NLD','BEL'].includes(country)) return true;
   return /\b(nl|nld|dut|dutch|nederlands|vlaams|vlaanderen|flemish)\b/i.test(langsOf(r));
 }
-function genderOf(r){
-  return String(r.gender||'').trim().toLowerCase();
-}
+function genderOf(r){return String(r.gender||'').trim().toLowerCase();}
 function tagsOf(r){
   const t=r.tags;
   if(Array.isArray(t)) return t.map(x=>String(x||'').trim()).filter(Boolean);
@@ -83,14 +102,12 @@ function tagsOf(r){
   return [];
 }
 function nameOf(r){
-  return String(r.display_name||r.displayed_username||r.username||'').trim();
+  let n=String(r.display_name||r.displayed_username||'').trim();
+  n=n.replace(/https?:\/\/\S+/gi,'').replace(/www\.\S+/gi,'').replace(/\s*[|·•]+\s*$/,'').replace(/\s+/g,' ').trim();
+  if(!n || n.length<2) n=String(r.username||'').trim();
+  return n;
 }
-function roomUrl(r){
-  return String(r.chat_room_url_revshare||r.chat_room_url||'').trim();
-}
-function imgOf(r){
-  return String(r.image_url||r.image_url_360x270||r.img||'').trim();
-}
+function imgOf(r){return String(r.image_url_360x270||r.image_url||r.img||'').trim();}
 function viewersOf(r){
   const n=Number(r.num_users);
   return Number.isFinite(n)&&n>=0?n:null;
@@ -99,6 +116,20 @@ function fmtViewers(n){
   if(n==null) return '';
   return n.toLocaleString('nl-NL')+' kijker'+(n===1?'':'s');
 }
+function subjectOf(r){
+  let s=String(r.room_subject||'');
+  s=s.replace(/<[^>]*>/g,' ');
+  s=s.replace(/&[a-zA-Z0-9#]+;/g,' ');
+  return s.replace(/\s+/g,' ').trim();
+}
+function roomLink(r){
+  return affiliateUrl(r.chat_room_url_revshare||r.chat_room_url||'');
+}
+function tagWord(q){
+  const t=String(q||'').trim();
+  if(/^[a-z0-9][a-z0-9_-]{1,49}$/i.test(t) && !/\s/.test(t)) return t.toLowerCase();
+  return '';
+}
 function matchGender(r,g){
   const keys=GENDERS[g]&&GENDERS[g].keys;
   if(!keys) return true;
@@ -106,13 +137,14 @@ function matchGender(r,g){
 }
 function matchQuery(r,q){
   if(!q) return true;
-  const hay=(nameOf(r)+' '+tagsOf(r).join(' ')+' '+String(r.username||'')).toLowerCase();
+  const hay=(nameOf(r)+' '+String(r.username||'')+' '+tagsOf(r).join(' ')+' '+subjectOf(r)).toLowerCase();
   return hay.includes(q);
 }
 
 function readFilters(){
   const p=new URLSearchParams(location.search);
-  const g=p.get('g')||'all';
+  let g=p.get('g')||'all';
+  if(g==='s') g='t';
   return{
     g:GENDERS[g]?g:'all',
     nl:p.get('nl')==='1',
@@ -120,21 +152,45 @@ function readFilters(){
     q:(p.get('q')||'').trim()
   };
 }
-function writeFilters(f,replace){
+function writeFilters(f){
   const p=new URLSearchParams(location.search);
   if(f.g&&f.g!=='all') p.set('g',f.g); else p.delete('g');
   if(f.nl) p.set('nl','1'); else p.delete('nl');
   if(f.sort==='new') p.set('sort','new'); else p.delete('sort');
   if(f.q) p.set('q',f.q); else p.delete('q');
-  // pd18 en andere bestaande params (zoals de leeftijdspoort) blijven staan
   const q=p.toString();
   const url=location.pathname+(q?'?'+q:'')+(location.hash||'');
-  history[replace?'replaceState':'pushState'](null,'',url);
+  history.replaceState(null,'',url);
+}
+
+function feedUrl(filters, offset){
+  const c=cfg();
+  if(c.proxyUrl){
+    const u=new URL(c.proxyUrl, location.href);
+    u.searchParams.set('offset', String(offset||0));
+    u.searchParams.set('limit', String(c.pageSize));
+    if(filters.g&&filters.g!=='all') u.searchParams.set('gender', filters.g);
+    if(filters.nl) u.searchParams.set('region', 'europe_russia');
+    const tag=tagWord(filters.q);
+    if(tag) u.searchParams.set('tag', tag);
+    return u.toString();
+  }
+  const u=new URL(c.endpoint);
+  u.searchParams.set('wm', c.wm);
+  u.searchParams.set('client_ip', 'request_ip');
+  u.searchParams.set('format', 'json');
+  u.searchParams.set('limit', String(c.pageSize));
+  u.searchParams.set('offset', String(offset||0));
+  if(filters.g&&filters.g!=='all') u.searchParams.append('gender', filters.g);
+  if(filters.nl) u.searchParams.append('region', 'europe_russia');
+  const tag=tagWord(filters.q);
+  if(tag) u.searchParams.append('tag', tag);
+  return u.toString();
 }
 
 function card(r){
   const name=nameOf(r)||'Cam';
-  const url=roomUrl(r);
+  const url=roomLink(r);
   if(!url) return '';
   const age=Number(r.age);
   const ageOk=Number.isFinite(age)&&age>=18?age:null;
@@ -143,9 +199,11 @@ function card(r){
   const tags=tagsOf(r).slice(0,3);
   const img=imgOf(r);
   const neu=r.is_new===true||r.is_new===1||r.is_new==='true'||r.is_new==='1';
+  const hd=r.is_hd===true||r.is_hd===1||r.is_hd==='true'||r.is_hd==='1';
   const show=String(r.current_show||'').toLowerCase();
   const showLbl=show==='private'?'Privé':show==='group'?'Groep':'';
-  return `<a class="pd-cams-card" href="${esc(url)}" target="_blank" rel="sponsored noopener" referrerpolicy="no-referrer-when-downgrade">
+  const sub=subjectOf(r);
+  return `<a class="pd-cams-card" href="${esc(url)}" target="_blank" rel="sponsored noopener">
     <div class="pd-cams-thumb">
       ${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
       <span class="pd-cams-live"><i></i>Live</span>
@@ -156,9 +214,11 @@ function card(r){
       <div class="pd-cams-sub">
         ${ageOk!=null?`<span>${ageOk}</span>`:''}
         ${fl?`<span title="${esc(String(r.country||'').toUpperCase())}">${fl}</span>`:''}
+        ${hd?`<span class="pd-cams-badge-hd">HD</span>`:''}
         ${neu?`<span class="pd-cams-badge-new">Nieuw</span>`:''}
         ${showLbl?`<span>${esc(showLbl)}</span>`:''}
       </div>
+      ${sub?`<div class="pd-cams-subline">${esc(sub)}</div>`:''}
       ${tags.length?`<div class="pd-cams-tags">${tags.map(t=>`<span class="pd-cams-tag">${esc(t)}</span>`).join('')}</div>`:''}
     </div>
   </a>`;
@@ -170,47 +230,32 @@ function skeleton(n){
 
 function emptyHTML(kind){
   const map={
-    pending:{t:'Live cams worden binnenkort gekoppeld',p:'Zodra de koppeling live is, zie je hier cammers die nu online zijn. Deze pagina is geen escortoverzicht.'},
-    error:{t:'Live cams zijn even niet beschikbaar',p:'De live lijst kon nu niet worden opgehaald. Probeer het later opnieuw.'},
-    zero:{t:'Geen live cams voor deze filters',p:'Pas je filters of zoekterm aan, of bekijk alle live cams.'}
+    pending:{t:'Live cams worden geladen',p:'Even geduld, we halen de cammers op die nu online zijn.'},
+    error:{t:'Live cams zijn even niet beschikbaar',p:'De live lijst kon nu niet worden opgehaald. Je kunt wel direct naar de cams gaan, of het later opnieuw proberen.'},
+    zero:{t:'Geen live cams voor deze filters',p:'Pas je filters of zoekterm aan, of bekijk alle live cams.'},
+    zeroNl:{t:'Nu geen Nederlandstalige cams live',p:'Er zijn op dit moment geen cammers met Nederlands of Vlaams, en geen uit Nederland of België. Zet het filter uit om alle live cams te zien, of kijk later nog eens.'}
   };
   const m=map[kind]||map.pending;
-  const retry=kind==='error'?'<p class="pd-cams-actions"><button type="button" class="pd-cams-retry" data-cams-retry>Opnieuw proberen</button></p>':'';
-  const reset=kind==='zero'?'<p class="pd-cams-actions"><button type="button" class="pd-cams-retry" data-cams-reset>Alle filters wissen</button></p>':'';
+  const retry=kind==='error'?'<button type="button" class="pd-cams-retry" data-cams-retry>Opnieuw proberen</button>':'';
+  const reset=(kind==='zero'||kind==='zeroNl')?'<button type="button" class="pd-cams-retry" data-cams-reset>Alle filters wissen</button>':'';
+  const cta=(kind==='error'||kind==='zero'||kind==='zeroNl'||kind==='pending')?ctaHTML():'';
   return `<div class="pd-cams-empty" data-cams-empty>
     <div class="ic" aria-hidden="true"><i class="fa fa-video"></i></div>
     <h2>${m.t}</h2>
-    <p>${m.p}</p>${retry}${reset}
+    <p>${m.p}</p>
+    <p class="pd-cams-actions">${cta}${retry}${reset}</p>
   </div>`;
 }
 
-async function loadRooms(){
-  const c=cfg();
-  if(!c.proxyUrl && !c.wm){
-    writeStatus({ok:false,reason:'niet-gekoppeld',source:'',count:0,error:'Geen wm-code en geen proxy-URL'});
-    return {ok:false,kind:'pending',rooms:[],source:''};
-  }
-  const source=c.proxyUrl||(c.endpoint+(c.endpoint.includes('?')?'&':'?')+'wm='+encodeURIComponent(c.wm));
-  const ctrl=typeof AbortController==='function'?new AbortController():null;
-  const t=ctrl?setTimeout(()=>ctrl.abort(),12000):null;
-  try{
-    const res=await fetch(source,{credentials:'omit',cache:'no-store',signal:ctrl?ctrl.signal:undefined});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    const list=Array.isArray(data)?data:(Array.isArray(data.rooms)?data.rooms:Array.isArray(data.results)?data.results:null);
-    if(!list) throw new Error('Ongeldig antwoord');
-    const rooms=list.filter(r=>r&&typeof r==='object'&&roomUrl(r));
-    writeStatus({ok:true,reason:'ok',source:c.proxyUrl?'proxy':'direct',count:rooms.length,error:''});
-    return {ok:true,kind:'ok',rooms,source:c.proxyUrl?'proxy':'direct'};
-  }catch(e){
-    const msg=(e&&e.name==='AbortError')?'timeout':(e&&e.message)||'netwerk';
-    writeStatus({ok:false,reason:'fetch',source:c.proxyUrl?'proxy':'direct',count:0,error:String(msg)});
-    return {ok:false,kind:'error',rooms:[],source:c.proxyUrl?'proxy':'direct',error:msg};
-  }finally{if(t)clearTimeout(t)}
-}
-
 function filterSort(rooms,f){
-  let out=rooms.filter(r=>matchGender(r,f.g)&&matchQuery(r,f.q.toLowerCase())&&(!f.nl||isNlBe(r)));
+  let out=rooms.filter(r=>{
+    const show=String(r.current_show||'').toLowerCase();
+    if(show==='away') return false;
+    if(!matchGender(r,f.g)) return false;
+    if(f.nl&&!isNlBe(r)) return false;
+    if(!matchQuery(r,f.q.toLowerCase())) return false;
+    return true;
+  });
   if(f.sort==='new'){
     out=out.slice().sort((a,b)=>{
       const an=a.is_new===true||a.is_new===1||a.is_new==='true'||a.is_new==='1';
@@ -233,10 +278,14 @@ function boot(){
   const emptySlot=$('#camsEmpty',root);
   if(!grid||!emptySlot) return;
 
-  let all=[];
+  let items=[];
+  let offset=0;
+  let apiCount=null;
+  let exhausted=false;
+  let loading=false;
   let state='pending';
-  let shown=cfg().pageSize;
   let filters=readFilters();
+  const seen=new Set();
 
   function syncControls(){
     $$('[data-cams-g]',root).forEach(b=>{
@@ -257,82 +306,138 @@ function boot(){
 
   function render(){
     syncControls();
-    emptySlot.innerHTML='';
-    more.hidden=true;
-    if(state==='pending'||state==='loading'){
-      grid.innerHTML=skeleton(8);
+    const list=filterSort(items,filters);
+    if(state==='pending'||(state==='loading'&&!items.length)){
       grid.hidden=false;
+      grid.innerHTML=skeleton(8);
       emptySlot.innerHTML=emptyHTML('pending');
       if(status) status.textContent='';
+      more.hidden=true;
       return;
     }
-    if(state==='error'){
+    if(state==='error'&&!items.length){
       grid.innerHTML=skeleton(8);
       grid.hidden=false;
       emptySlot.innerHTML=emptyHTML('error');
       if(status) status.textContent='';
+      more.hidden=true;
       const btn=$('[data-cams-retry]',emptySlot);
       if(btn) btn.onclick=()=>refresh(true);
       return;
     }
-    const list=filterSort(all,filters);
     if(status){
       const n=list.length;
-      status.textContent=n===0?'':' '+n.toLocaleString('nl-NL')+' live'+(n===1?' cam':' cams');
+      let t=n===0?'':(n.toLocaleString('nl-NL')+' live'+(n===1?' cam':' cams'));
+      if(n && apiCount && !filters.nl && !filters.q && apiCount>n) t=n.toLocaleString('nl-NL')+' van '+apiCount.toLocaleString('nl-NL')+' live cams';
+      status.textContent=t;
     }
     if(!list.length){
       grid.innerHTML='';
       grid.hidden=true;
-      emptySlot.innerHTML=emptyHTML(all.length?'zero':'pending');
+      emptySlot.innerHTML=emptyHTML(filters.nl?'zeroNl':'zero');
       const rst=$('[data-cams-reset]',emptySlot);
-      if(rst) rst.onclick=()=>{filters={g:'all',nl:false,sort:'popular',q:''};shown=cfg().pageSize;writeFilters(filters,true);render();};
+      if(rst) rst.onclick=()=>{filters={g:'all',nl:false,sort:'popular',q:''};writeFilters(filters);refresh(true);};
+      more.hidden=true;
       return;
     }
     emptySlot.innerHTML='';
-    const slice=list.slice(0,shown);
     grid.hidden=false;
-    grid.innerHTML=slice.map(card).join('');
-    if(list.length>slice.length){
-      more.hidden=false;
-      const left=list.length-slice.length;
-      more.querySelector('button').textContent='Meer live cams ('+left.toLocaleString('nl-NL')+' extra)';
+    grid.innerHTML=list.map(card).join('');
+    more.hidden=!!exhausted;
+    if(!more.hidden){
+      const left=apiCount!=null?Math.max(0,apiCount-offset):null;
+      more.querySelector('button').textContent=left?('Meer live cams ('+left.toLocaleString('nl-NL')+' extra)'):'Meer live cams';
+    }
+  }
+
+  async function fetchPage(){
+    if(loading||exhausted) return {ok:true,added:0};
+    loading=true;
+    const url=feedUrl(filters,offset);
+    const ctrl=typeof AbortController==='function'?new AbortController():null;
+    const t=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+    try{
+      const res=await fetch(url,{credentials:'omit',cache:'no-store',signal:ctrl?ctrl.signal:undefined});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      const list=Array.isArray(data)?data:(Array.isArray(data.results)?data.results:Array.isArray(data.rooms)?data.rooms:null);
+      if(!list) throw new Error('Ongeldig antwoord');
+      if(typeof data.count==='number') apiCount=data.count;
+      let added=0;
+      list.forEach(r=>{
+        if(!r||typeof r!=='object') return;
+        const id=String(r.username||r.slug||roomLink(r));
+        if(!id||seen.has(id)) return;
+        if(!roomLink(r)) return;
+        seen.add(id);
+        items.push(r);
+        added++;
+      });
+      offset+=list.length;
+      if(!list.length || (apiCount!=null && offset>=apiCount) || list.length<cfg().pageSize) exhausted=true;
+      writeStatus({ok:true,reason:'ok',source:cfg().proxyUrl?'proxy':'v2',count:apiCount!=null?apiCount:items.length,error:''});
+      return {ok:true,added};
+    }catch(e){
+      const msg=(e&&e.name==='AbortError')?'timeout':(e&&e.message)||'netwerk';
+      writeStatus({ok:false,reason:'fetch',source:cfg().proxyUrl?'proxy':'v2',count:0,error:String(msg)});
+      return {ok:false,error:msg,added:0};
+    }finally{
+      if(t)clearTimeout(t);
+      loading=false;
     }
   }
 
   async function refresh(manual){
-    if(manual){state='loading';render();}
-    const res=await loadRooms();
-    all=res.rooms||[];
-    state=res.ok?'ok':res.kind;
+    items=[]; offset=0; apiCount=null; exhausted=false; seen.clear();
+    state=manual||!items.length?'pending':'loading';
+    render();
+    const first=await fetchPage();
+    if(!first.ok){state='error';render();return;}
+    // Bij Nederlands/Vlaams kan de eerste pagina leeg filteren; haal dan nog een paar pagina's op.
+    let guard=0;
+    while(filters.nl && filterSort(items,filters).length===0 && !exhausted && guard<5){
+      const n=await fetchPage();
+      if(!n.ok) break;
+      guard++;
+    }
+    state='ok';
+    render();
+  }
+
+  async function loadMore(){
+    if(loading||exhausted) return;
+    const btn=more.querySelector('button');
+    if(btn){btn.disabled=true;btn.textContent='Laden…';}
+    const res=await fetchPage();
+    if(btn) btn.disabled=false;
+    if(!res.ok && !items.length) state='error';
     render();
   }
 
   root.addEventListener('click',e=>{
     const g=e.target.closest('[data-cams-g]');
-    if(g){filters.g=g.getAttribute('data-cams-g')||'all';shown=cfg().pageSize;writeFilters(filters,true);render();return;}
+    if(g){filters.g=g.getAttribute('data-cams-g')||'all';if(filters.g==='s')filters.g='t';writeFilters(filters);refresh(true);return;}
     const nl=e.target.closest('[data-cams-nl]');
-    if(nl){filters.nl=!filters.nl;shown=cfg().pageSize;writeFilters(filters,true);render();return;}
+    if(nl){filters.nl=!filters.nl;writeFilters(filters);refresh(true);return;}
     const s=e.target.closest('[data-cams-sort]');
-    if(s){filters.sort=s.getAttribute('data-cams-sort')||'popular';shown=cfg().pageSize;writeFilters(filters,true);render();return;}
+    if(s){filters.sort=s.getAttribute('data-cams-sort')||'popular';writeFilters(filters);render();return;}
     const m=e.target.closest('[data-cams-more]');
-    if(m){shown+=cfg().pageSize;render();}
+    if(m){loadMore();}
   });
   const qi=$('[data-cams-q]',root);
   if(qi){
     let t=null;
     qi.addEventListener('input',()=>{
       clearTimeout(t);
-      t=setTimeout(()=>{filters.q=qi.value.trim();shown=cfg().pageSize;writeFilters(filters,true);render();},200);
+      t=setTimeout(()=>{filters.q=qi.value.trim();writeFilters(filters);refresh(true);},350);
     });
   }
-  window.addEventListener('popstate',()=>{filters=readFilters();shown=cfg().pageSize;render();});
+  window.addEventListener('popstate',()=>{filters=readFilters();refresh(true);});
 
   render();
   refresh(false);
   setInterval(()=>{
     if(document.hidden) return;
-    const c=cfg();
-    if(!c.proxyUrl&&!c.wm) return;
     refresh(false);
   },cfg().refreshMs);
 }

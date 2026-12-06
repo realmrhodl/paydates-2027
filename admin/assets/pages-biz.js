@@ -133,7 +133,8 @@ R.instellingen=function(){
 /* ---------- cams koppeling ---------- */
 function camsSettingsCard(){
   let st=null; try{st=JSON.parse(localStorage.getItem('pd-cams-status')||'null')}catch(e){}
-  let wm='',proxy=''; try{wm=localStorage.getItem('pd-cams-wm')||'';proxy=localStorage.getItem('pd-cams-proxy')||''}catch(e){}
+  let wm=null,proxy=''; try{wm=localStorage.getItem('pd-cams-wm');proxy=localStorage.getItem('pd-cams-proxy')||''}catch(e){}
+  if(wm===null) wm='dO72t';
   const {fmtDT}=P;
   let status='Nog niet opgehaald.';
   if(!wm.trim()&&!proxy.trim()) status='Nog niet gekoppeld: vul een wm-code of een proxy-URL in. Zonder dat toont /cams een lege staat, zonder nepruimtes.';
@@ -143,8 +144,8 @@ function camsSettingsCard(){
     else status=when+' · mislukt'+(st.error?(' · '+st.error):'')+(st.reason==='niet-gekoppeld'?' · geen wm-code of proxy':'');
   }
   return `<form class="pdx-card" id="fCams"><div class="pdx-card-h">Cams</div><div class="pdx-card-b pdx-f">
-    <p class="pdx-small pdx-muted">Koppeling voor de pagina <a href="../cams.html?pd18=1" target="_blank" rel="noopener">/cams</a>. De wm-code en proxy-URL worden in deze browser bewaard (localStorage) tot de echte server live is. Zet de wm-code leeg en gebruik een proxy zodra V3 draait, zodat de code niet in de frontend staat.</p>
-    <div><label class="pdx-lbl">Affiliate-code (wm)</label><input class="pdx-in" name="wm" value="${esc(wm)}" autocomplete="off" spellcheck="false" placeholder="Nog niet ingevuld"></div>
+    <p class="pdx-small pdx-muted">Koppeling voor <a href="../cams.html?pd18=1" target="_blank" rel="noopener">/cams</a>. Standaard staat de affiliatecode dO72t. Een andere waarde in dit veld gaat daar boven. De live lijst komt uit Users Online v2, rechtstreeks in de browser. Een proxy-URL is optioneel (V3).</p>
+    <div><label class="pdx-lbl">Affiliate-code (wm)</label><input class="pdx-in" name="wm" value="${esc(wm)}" autocomplete="off" spellcheck="false" placeholder="dO72t"></div>
     <div><label class="pdx-lbl">Proxy-URL (optioneel)</label><input class="pdx-in" name="proxy" value="${esc(proxy)}" autocomplete="off" spellcheck="false" placeholder="/api/cams.json"></div>
     <div class="pdx-small"><b>Laatste ophaalpoging</b><div class="pdx-muted" id="camsStatusLine" style="margin-top:4px">${esc(status)}</div></div>
     <div class="pdx-row"><button class="pdx-btn pd" type="submit">Opslaan</button><button class="pdx-btn" type="button" id="camsTest">Test ophalen</button></div>
@@ -169,7 +170,7 @@ function bindCamsSettings(){
     btn.disabled=true;
     let url='';
     if(proxy) url=proxy;
-    else if(wm) url='https://chaturbate.com/affiliates/api/onlinerooms/?format=json&wm='+encodeURIComponent(wm);
+    else if(wm) url='https://chaturbate.com/api/public/affiliates/onlinerooms/?wm='+encodeURIComponent(wm)+'&client_ip=request_ip&format=json&limit=1';
     if(!url){
       const st={at:Date.now(),ok:false,reason:'niet-gekoppeld',source:'',count:0,error:'Geen wm-code en geen proxy-URL'};
       try{localStorage.setItem('pd-cams-status',JSON.stringify(st))}catch(e){}
@@ -182,11 +183,12 @@ function bindCamsSettings(){
       clearTimeout(t);
       if(!res.ok) throw new Error('HTTP '+res.status);
       const data=await res.json();
-      const list=Array.isArray(data)?data:(Array.isArray(data.rooms)?data.rooms:Array.isArray(data.results)?data.results:null);
+      const list=Array.isArray(data)?data:(Array.isArray(data.results)?data.results:Array.isArray(data.rooms)?data.rooms:null);
       if(!list) throw new Error('Ongeldig antwoord');
-      const st={at:Date.now(),ok:true,reason:'ok',source:proxy?'proxy':'direct',count:list.length,error:''};
+      const n=typeof data.count==='number'?data.count:list.length;
+      const st={at:Date.now(),ok:true,reason:'ok',source:proxy?'proxy':'v2',count:n,error:''};
       try{localStorage.setItem('pd-cams-status',JSON.stringify(st))}catch(e){}
-      if(line) line.textContent=P.fmtDT(st.at)+' · gelukt · '+list.length+' live rooms · bron: '+st.source;
+      if(line) line.textContent=P.fmtDT(st.at)+' · gelukt · '+n+' live rooms · bron: '+st.source;
       toast('Feed opgehaald');
     }catch(err){
       const msg=(err&&err.name==='AbortError')?'timeout':((err&&err.message)||'netwerk');

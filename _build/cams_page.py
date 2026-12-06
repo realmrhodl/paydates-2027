@@ -46,7 +46,7 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
     <div id="camsGrid" class="pd-cams-grid" aria-live="polite"></div>
     <div id="camsMore" class="pd-cams-more" hidden><button type="button" data-cams-more>Meer live cams</button></div>
     <p class="pd-cams-disc">Links op deze pagina zijn partnerlinks. Als je via zo&rsquo;n link een account opent, kan Paydates daar een vergoeding voor ontvangen. Dat kost jou niets. Deze sectie is geen onderdeel van de escortadvertenties.</p>
-    <noscript><div class="pd-cams-empty"><h2>Live cams worden binnenkort gekoppeld</h2><p>Zet JavaScript aan om live cams te zien zodra de koppeling live is.</p></div></noscript>
+    <noscript><div class="pd-cams-empty"><h2>Live cams</h2><p>Zet JavaScript aan om de live lijst te zien, of ga direct naar de cams.</p><p class="pd-cams-actions"><a class="pd-cams-cta" href="https://chaturbate.com/in/?tour=YSRU&amp;campaign=dO72t&amp;track=paydates-cams" target="_blank" rel="sponsored noopener">Bekijk live cams</a></p></div></noscript>
   </div>
 </div>""" % (crumbs([("Cams", None)]), chips)
 

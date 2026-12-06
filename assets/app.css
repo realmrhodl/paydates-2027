@@ -1110,9 +1110,13 @@ a.pd-cams-card:hover{box-shadow:0 8px 24px rgba(40,25,80,.1);transform:translate
 .pd-cams-empty .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#f3effb;color:#7351c0;display:flex;align-items:center;justify-content:center;font-size:22px}
 .pd-cams-empty h2{font-size:18px;font-weight:700;color:#212529;margin:0 0 6px;letter-spacing:-.02em}
 .pd-cams-empty p{margin:0 auto;max-width:46ch;font-size:14px;line-height:1.6;color:#5d738d}
-.pd-cams-actions{margin-top:14px}
-.pd-cams-retry{min-height:40px;padding:0 18px;border:1px solid #dfe4f1;background:#fff;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;color:#5b3ba3;cursor:pointer}
+.pd-cams-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pd-cams-retry{min-height:44px;padding:0 18px;border:1px solid #dfe4f1;background:#fff;border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;color:#5b3ba3;cursor:pointer}
 .pd-cams-retry:hover{background:#f3effb}
+.pd-cams-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#7351c0;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.pd-cams-cta:hover{background:#5c419a;color:#fff}
+.pd-cams-badge-hd{font-size:11px;font-weight:700;color:#fff;background:#343a40;padding:2px 7px;border-radius:999px;letter-spacing:.04em}
+.pd-cams-subline{font-size:12px;font-weight:500;color:#5d738d;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pd-cams-sk{background:linear-gradient(90deg,#ece8f6 25%,#f7f5fb 37%,#ece8f6 63%);background-size:400% 100%;animation:pd-cams-sh 1.2s ease infinite}
 @keyframes pd-cams-sh{0%{background-position:100% 0}100%{background-position:0 0}}
 .pd-cams-skln{height:12px;border-radius:6px;width:72%}

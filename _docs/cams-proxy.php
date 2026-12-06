@@ -1,32 +1,57 @@
 <?php
 /**
- * Paydates V3 — cache-proxy voor de live-cams-feed (Hetzner, niet GitHub Pages).
+ * Paydates V3 — optionele proxy voor Chaturbate Users Online v2.
  *
- * Doel
- *   De publieke /cams-pagina leest een JSON-bestand op hetzelfde domein
- *   (CAMS_CONFIG.proxyUrl, bijv. /api/cams.json). Daardoor is er geen CORS-
- *   probleem en blijft de affiliate-code (wm) van de server.
+ * Standaard haalt /cams de feed zelf op in de browser:
+ *   GET /api/public/affiliates/onlinerooms/?wm=dO72t&client_ip=request_ip
+ * Deze proxy is alleen nodig als je de wm-code van de frontend wilt houden,
+ * of als client-side ophalen ergens geblokkeerd is.
  *
- * Cron (elke 2 minuten)
+ * HTTP-gebruik (aanbevolen): geef de IP van de bezoeker door als client_ip.
+ * Cron-cache: geo-filtering is dan van de server, niet van de bezoeker.
+ *
  *   iedere 2 minuten: php /var/www/paydates/bin/cams-proxy.php
  *
- * Configuratie
- *   Zet CAMS_WM in de omgeving of in een bestand buiten de document root.
- *   Schrijf de cache atomair (temp + rename) zodat de site nooit een halve
- *   JSON ziet. Toon alleen rooms die nu online zijn (dat is wat de feed is).
+ * CAMS_WM overschrijft de standaardcode dO72t. CAMS_CACHE is het cachebestand.
  */
 declare(strict_types=1);
 
-$wm = getenv('CAMS_WM') ?: '';
+$wm = getenv('CAMS_WM') ?: 'dO72t';
 $out = getenv('CAMS_CACHE') ?: (__DIR__ . '/../api/cams.json');
-$endpoint = 'https://chaturbate.com/affiliates/api/onlinerooms/?format=json';
+$endpoint = 'https://chaturbate.com/api/public/affiliates/onlinerooms/';
 
-if ($wm === '') {
-    fwrite(STDERR, "CAMS_WM ontbreekt\n");
-    exit(1);
+$asHttp = (PHP_SAPI !== 'cli' && isset($_SERVER['REQUEST_METHOD']));
+$ip = '';
+if ($asHttp) {
+    $fwd = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
+    $ip = trim(explode(',', $fwd)[0] ?? '');
+    if ($ip === '') {
+        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    }
 }
 
-$url = $endpoint . '&wm=' . rawurlencode($wm);
+$query = [
+    'wm' => $wm,
+    'format' => 'json',
+    'limit' => 40,
+    'offset' => 0,
+];
+if ($asHttp) {
+    if (isset($_GET['limit'])) $query['limit'] = max(1, min(500, (int) $_GET['limit']));
+    if (isset($_GET['offset'])) $query['offset'] = max(0, (int) $_GET['offset']);
+    if (!empty($_GET['gender']) && in_array($_GET['gender'], ['f', 'm', 't', 'c'], true)) {
+        $query['gender'] = $_GET['gender'];
+    }
+    if (!empty($_GET['region'])) $query['region'] = $_GET['region'];
+    if (!empty($_GET['tag'])) $query['tag'] = $_GET['tag'];
+}
+if ($ip !== '') {
+    $query['client_ip'] = $ip;
+} elseif ($asHttp) {
+    $query['client_ip'] = 'request_ip';
+}
+
+$url = $endpoint . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
 $ch = curl_init($url);
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
@@ -41,6 +66,11 @@ curl_close($ch);
 
 if ($body === false || $code !== 200) {
     fwrite(STDERR, "Ophalen mislukt (HTTP $code) $err\n");
+    if ($asHttp) {
+        http_response_code(502);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['count' => 0, 'results' => [], 'error' => 'proxy']);
+    }
     exit(1);
 }
 
@@ -48,6 +78,14 @@ $data = json_decode($body, true);
 if (!is_array($data)) {
     fwrite(STDERR, "Ongeldig JSON-antwoord\n");
     exit(1);
+}
+
+if ($asHttp) {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: private, max-age=30');
+    header('X-Robots-Tag: noindex');
+    echo $body;
+    exit(0);
 }
 
 $dir = dirname($out);
@@ -63,12 +101,3 @@ if (file_put_contents($tmp, $payload) === false) {
     exit(1);
 }
 rename($tmp, $out);
-
-/* Als je dit bestand ook als HTTP-endpoint gebruikt (in plaats van een
-   statisch cams.json), stuur dan cache-headers mee:
-
-header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: public, max-age=60');
-header('X-Robots-Tag: noindex');
-readfile($out);
-*/
