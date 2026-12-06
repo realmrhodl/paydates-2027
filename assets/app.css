@@ -1077,7 +1077,7 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .pd-cams-sep i{color:#7351c0}
 
 /* Sticky filter bar */
-.pd-cams-bar{position:sticky;top:3.5rem;z-index:25;margin-top:18px;padding:10px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border:1px solid #dfe4f1;border-radius:.9rem;box-shadow:0 8px 28px rgba(40,25,80,.07);display:grid;gap:10px}
+.pd-cams-bar{position:relative;top:auto;z-index:25;margin-top:18px;padding:10px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border:1px solid #dfe4f1;border-radius:.9rem;box-shadow:0 8px 28px rgba(40,25,80,.07);display:grid;gap:10px}
 .pd-cams-seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;background:#f3f0f8;border-radius:999px;scroll-snap-type:x proximity;width:max-content;max-width:100%}
 .pd-cams-seg::-webkit-scrollbar{display:none}
 .pd-cams-seg .pd-cams-chip{scroll-snap-align:start;border:0;background:transparent;min-height:36px;padding:0 14px;box-shadow:none}
@@ -1089,7 +1089,7 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .pd-cams-chip:focus-visible{outline:none;box-shadow:0 0 0 3px #7351c033}
 .pd-cams-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(min-width:960px){
-  .pd-cams-bar{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:10px 12px}
+  .pd-cams-bar{position:sticky;top:3.5rem;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:10px 12px}
   .pd-cams-seg{flex:none}
   .pd-cams-tools{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
   .pd-cams-search{flex:1 1 auto}
