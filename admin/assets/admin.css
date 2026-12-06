@@ -156,3 +156,4 @@ body.adm-noscroll{overflow:hidden}
 .fr-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;flex:none}
 .fr-av-sm{width:32px;height:32px;font-size:13px}
 #rTbl .pdx-in{min-height:40px}
+.fr-rank-demo>div>div{display:flex;flex-direction:column;gap:2px;min-width:0}
