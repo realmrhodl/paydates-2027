@@ -133,7 +133,7 @@ R.instellingen=function(){
 /* ---------- cams koppeling ---------- */
 function camsSettingsCard(){
   let st=null; try{st=JSON.parse(localStorage.getItem('pd-cams-status')||'null')}catch(e){}
-  let wm=null,proxy=''; try{wm=localStorage.getItem('pd-cams-wm');proxy=localStorage.getItem('pd-cams-proxy')||''}catch(e){}
+  let wm=null,proxy='',broadcaster=''; try{wm=localStorage.getItem('pd-cams-wm');proxy=localStorage.getItem('pd-cams-proxy')||'';broadcaster=localStorage.getItem('pd-cams-broadcaster')||''}catch(e){}
   if(wm===null) wm='dO72t';
   const {fmtDT}=P;
   let status='Nog niet opgehaald.';
@@ -147,6 +147,7 @@ function camsSettingsCard(){
     <p class="pdx-small pdx-muted">Koppeling voor <a href="../cams.html?pd18=1" target="_blank" rel="noopener">/cams</a>. Standaard staat de affiliatecode dO72t. Een andere waarde in dit veld gaat daar boven. De live lijst komt uit Users Online v2, rechtstreeks in de browser. Een proxy-URL is optioneel (V3).</p>
     <div><label class="pdx-lbl">Affiliate-code (wm)</label><input class="pdx-in" name="wm" value="${esc(wm)}" autocomplete="off" spellcheck="false" placeholder="dO72t"></div>
     <div><label class="pdx-lbl">Proxy-URL (optioneel)</label><input class="pdx-in" name="proxy" value="${esc(proxy)}" autocomplete="off" spellcheck="false" placeholder="/api/cams.json"></div>
+    <div><label class="pdx-lbl">Aanmeldlink voor cammers (optioneel)</label><input class="pdx-in" name="broadcaster" value="${esc(broadcaster)}" autocomplete="off" spellcheck="false" placeholder="https://chaturbate.com/in/?tour=YSRU&amp;campaign=dO72t&amp;track=paydates-cammer"><p class="pdx-muted" style="margin:6px 0 0;font-size:12.5px">Leeg = de standaard affiliatelink met track <code>paydates-cammer</code>. Vul hier later de officiële cammer-aanmeldlink in zodra je die hebt.</p></div>
     <div class="pdx-small"><b>Laatste ophaalpoging</b><div class="pdx-muted" id="camsStatusLine" style="margin-top:4px">${esc(status)}</div></div>
     <div class="pdx-row"><button class="pdx-btn pd" type="submit">Opslaan</button><button class="pdx-btn" type="button" id="camsTest">Test ophalen</button></div>
   </div></form>`;
@@ -156,8 +157,8 @@ function bindCamsSettings(){
   const {toast}=P;
   form.onsubmit=e=>{
     e.preventDefault();
-    const wm=form.wm.value.trim(), proxy=form.proxy.value.trim();
-    try{localStorage.setItem('pd-cams-wm',wm);localStorage.setItem('pd-cams-proxy',proxy);}catch(err){return toast('Kon niet opslaan in deze browser');}
+    const wm=form.wm.value.trim(), proxy=form.proxy.value.trim(), broadcaster=(form.broadcaster?form.broadcaster.value.trim():'');
+    try{localStorage.setItem('pd-cams-wm',wm);localStorage.setItem('pd-cams-proxy',proxy);localStorage.setItem('pd-cams-broadcaster',broadcaster);}catch(err){return toast('Kon niet opslaan in deze browser');}
     audit('settings','cams',proxy?('proxy '+proxy):(wm?'wm ingesteld':'ontkoppeld'));
     toast('Opgeslagen');
   };

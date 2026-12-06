@@ -1137,6 +1137,29 @@ a.pd-cams-card:hover{box-shadow:0 8px 24px rgba(40,25,80,.1);transform:translate
 @media(max-width:389px){.pd-cams-h h1{font-size:24px}.pd-cams-chip{min-height:38px;padding:0 12px;font-size:12.5px}}
 @media(max-width:1023px){body[data-page="cams"] .pd-cams{padding-bottom:100px}}
 
+/* PDX-CAMS-NL */
+
+.pd-cams-nl{margin:4px 0 18px}
+.pd-cams-nl[hidden]{display:none}
+.pd-cams-nl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.pd-cams-nl-h h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.02em;color:#212529;line-height:1.3}
+.pd-cams-nl-h span{font-size:13px;font-weight:600;color:#5d738d;font-variant-numeric:tabular-nums}
+.pd-cams-nl-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:2px 0 10px;scroll-snap-type:x mandatory}
+.pd-cams-nl-card{flex:0 0 148px;width:148px;scroll-snap-align:start}
+.pd-cams-nl-card .pd-cams-subline,.pd-cams-nl-card .pd-cams-tags{display:none}
+.pd-cams-nl-card .pd-cams-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-cams-nl-card .pd-cams-body{padding:8px 9px 10px}
+@media(min-width:640px){.pd-cams-nl-card{flex-basis:168px;width:168px}}
+.pd-cams-join{margin-top:28px;background:#fff;border:1px solid #dfe4f1;border-radius:.8rem;padding:22px 18px}
+.pd-cams-join h2{margin:0 0 12px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#212529;line-height:1.3}
+.pd-cams-join ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.pd-cams-join li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.55;color:#343a40}
+.pd-cams-join li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:#7351c0}
+.pd-cams-join-alt{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#5d738d}
+.pd-cams-join-alt a{font-weight:600;color:#7351c0;text-decoration:none}
+.pd-cams-join-alt a:hover{text-decoration:underline}
+@media(min-width:640px){.pd-cams-join{padding:26px 28px}.pd-cams-join h2{font-size:20px}}
+
 /* PDX-FORUM */
 .fr{max-width:1100px;display:grid;gap:16px}
 .fr-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#5d738d}.fr-crumbs a{color:#7351c0}.fr-crumbs i{font-size:10px;color:#a1aebd}.fr-crumbs span{color:#212529;min-width:0;overflow-wrap:anywhere}

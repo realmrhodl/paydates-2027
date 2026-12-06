@@ -14,16 +14,19 @@
 const LS_WM='pd-cams-wm';
 const LS_PROXY='pd-cams-proxy';
 const LS_STATUS='pd-cams-status';
+const LS_BROADCASTER='pd-cams-broadcaster';
 const PAGE_SIZE_DEFAULT=40;
 const DEFAULT_WM='dO72t';
 const DEFAULT_TOUR='YSRU';
 const DEFAULT_TRACK='paydates-cams';
+const DEFAULT_CAMMER_TRACK='paydates-cammer';
 
 window.CAMS_CONFIG=Object.assign({
   wm:DEFAULT_WM,
   tour:DEFAULT_TOUR,
   track:DEFAULT_TRACK,
   proxyUrl:'',
+  broadcasterUrl:'',
   endpoint:'https://chaturbate.com/api/public/affiliates/onlinerooms/',
   refreshMs:120000,
   pageSize:PAGE_SIZE_DEFAULT
@@ -45,13 +48,16 @@ function cfg(){
   try{
     const w=(localStorage.getItem(LS_WM)||'').trim();
     const p=(localStorage.getItem(LS_PROXY)||'').trim();
+    const b=(localStorage.getItem(LS_BROADCASTER)||'').trim();
     if(w) c.wm=w;
     if(p) c.proxyUrl=p;
+    if(b) c.broadcasterUrl=b;
   }catch(e){}
   c.wm=String(c.wm||DEFAULT_WM).trim()||DEFAULT_WM;
   c.tour=String(c.tour||DEFAULT_TOUR).trim()||DEFAULT_TOUR;
   c.track=String(c.track||DEFAULT_TRACK).trim()||DEFAULT_TRACK;
   c.proxyUrl=String(c.proxyUrl||'').trim();
+  c.broadcasterUrl=String(c.broadcasterUrl||'').trim();
   c.pageSize=Math.max(8,+(c.pageSize||PAGE_SIZE_DEFAULT));
   c.refreshMs=Math.max(30000,+(c.refreshMs||120000));
   return c;
@@ -65,6 +71,11 @@ function entryUrl(){
 }
 function ctaHTML(){
   return `<a class="pd-cams-cta" href="${esc(entryUrl())}" target="_blank" rel="sponsored noopener">Bekijk live cams</a>`;
+}
+function broadcasterUrl(){
+  const c=cfg();
+  if(c.broadcasterUrl) return c.broadcasterUrl;
+  return 'https://chaturbate.com/in/?tour='+encodeURIComponent(c.tour)+'&campaign='+encodeURIComponent(c.wm)+'&track='+encodeURIComponent(DEFAULT_CAMMER_TRACK);
 }
 function affiliateUrl(raw){
   const c=cfg();
@@ -269,6 +280,69 @@ function filterSort(rooms,f){
   return out;
 }
 
+
+function compactCard(r){
+  const name=nameOf(r)||'Cam';
+  const url=roomLink(r);
+  if(!url) return '';
+  const fl=flag(r.country);
+  const views=fmtViewers(viewersOf(r));
+  const img=imgOf(r);
+  const age=Number(r.age);
+  const ageOk=Number.isFinite(age)&&age>=18?age:null;
+  return `<a class="pd-cams-card pd-cams-nl-card" href="${esc(url)}" target="_blank" rel="sponsored noopener">
+    <div class="pd-cams-thumb">
+      ${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+      <span class="pd-cams-live"><i></i>Live</span>
+      ${views?`<span class="pd-cams-view"><i class="fa fa-eye"></i> ${esc(views)}</span>`:''}
+    </div>
+    <div class="pd-cams-body">
+      <div class="pd-cams-name">${esc(name)}</div>
+      <div class="pd-cams-sub">${ageOk!=null?`<span>${ageOk}</span>`:''}${fl?`<span title="${esc(String(r.country||'').toUpperCase())}">${fl}</span>`:''}</div>
+    </div>
+  </a>`;
+}
+
+function regionUrl(offset, limit){
+  const c=cfg();
+  const lim=Math.max(1, Math.min(500, limit||500));
+  if(c.proxyUrl){
+    const u=new URL(c.proxyUrl, location.href);
+    u.searchParams.set('offset', String(offset||0));
+    u.searchParams.set('limit', String(lim));
+    u.searchParams.set('region', 'europe_russia');
+    return u.toString();
+  }
+  const u=new URL(c.endpoint);
+  u.searchParams.set('wm', c.wm);
+  u.searchParams.set('client_ip', 'request_ip');
+  u.searchParams.set('format', 'json');
+  u.searchParams.set('limit', String(lim));
+  u.searchParams.set('offset', String(offset||0));
+  u.searchParams.append('region', 'europe_russia');
+  return u.toString();
+}
+
+async function fetchJson(url){
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  const t=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+  try{
+    const res=await fetch(url,{credentials:'omit',cache:'no-store',signal:ctrl?ctrl.signal:undefined});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  }finally{if(t)clearTimeout(t)}
+}
+
+function renderNlRow(slot, rooms){
+  if(!slot) return;
+  if(!rooms.length){slot.hidden=true;slot.innerHTML='';return;}
+  const n=rooms.length;
+  slot.hidden=false;
+  slot.innerHTML=`<div class="pd-cams-nl-h"><h2>Nu live uit NL/BE</h2><span>${n.toLocaleString('nl-NL')} live cam${n===1?'':'s'}</span></div>
+    <div class="pd-cams-nl-row">${rooms.map(compactCard).join('')}</div>`;
+}
+
+
 function boot(){
   const root=$('.pd-cams');
   if(!root) return;
@@ -276,6 +350,9 @@ function boot(){
   const more=$('#camsMore',root);
   const status=$('#camsStatus',root);
   const emptySlot=$('#camsEmpty',root);
+  const nlSlot=$('#camsNl',root);
+  const join=$('[data-cams-join]',root);
+  if(join) join.href=broadcasterUrl();
   if(!grid||!emptySlot) return;
 
   let items=[];
@@ -434,11 +511,43 @@ function boot(){
   }
   window.addEventListener('popstate',()=>{filters=readFilters();refresh(true);});
 
+  async function loadNl(){
+    if(!nlSlot) return;
+    try{
+      let raw=[], off=0, pages=0, total=null;
+      const limit=500;
+      while(pages<2){
+        const data=await fetchJson(regionUrl(off, limit));
+        const list=Array.isArray(data)?data:(Array.isArray(data.results)?data.results:Array.isArray(data.rooms)?data.rooms:null);
+        if(!list) break;
+        if(typeof data.count==='number') total=data.count;
+        raw=raw.concat(list);
+        pages++;
+        off+=list.length;
+        if(!list.length || list.length<limit || (total!=null && off>=total)) break;
+      }
+      const rooms=raw.filter(r=>r&&typeof r==='object'&&isNlBe(r)&&String(r.current_show||'').toLowerCase()!=='away'&&roomLink(r));
+      const seen=new Set();
+      const uniq=[];
+      rooms.forEach(r=>{
+        const id=String(r.username||r.slug||'');
+        if(!id||seen.has(id)) return;
+        seen.add(id); uniq.push(r);
+      });
+      uniq.sort((a,b)=>(viewersOf(b)||0)-(viewersOf(a)||0));
+      renderNlRow(nlSlot, uniq);
+    }catch(e){
+      renderNlRow(nlSlot, []);
+    }
+  }
+
   render();
   refresh(false);
+  loadNl();
   setInterval(()=>{
     if(document.hidden) return;
     refresh(false);
+    loadNl();
   },cfg().refreshMs);
 }
 

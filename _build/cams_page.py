@@ -31,6 +31,7 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
         <div class="pd-cams-sep"><i class="fa fa-video"></i> Geen escortoverzicht &middot; alleen live cams</div>
       </div>
     </header>
+    <div id="camsNl" class="pd-cams-nl" hidden></div>
     <div class="pd-cams-bar">
       <div class="pd-cams-chips" role="group" aria-label="Filter op soort">%s</div>
       <div class="pd-cams-row">
@@ -45,6 +46,16 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
     <div id="camsEmpty"></div>
     <div id="camsGrid" class="pd-cams-grid" aria-live="polite"></div>
     <div id="camsMore" class="pd-cams-more" hidden><button type="button" data-cams-more>Meer live cams</button></div>
+    <aside class="pd-cams-join" aria-labelledby="camsJoinT">
+      <h2 id="camsJoinT">Zelf geld verdienen met cammen?</h2>
+      <ul>
+        <li>Je bepaalt zelf wanneer je online bent.</li>
+        <li>Je verdient aan tips en tokens van kijkers.</li>
+        <li>Aanmelden kan vanaf 18 jaar; bij registratie is een identiteitscontrole verplicht.</li>
+      </ul>
+      <a class="pd-cams-cta" data-cams-join href="https://chaturbate.com/in/?tour=YSRU&amp;campaign=dO72t&amp;track=paydates-cammer" target="_blank" rel="sponsored noopener">Aanmelden als cammer</a>
+      <p class="pd-cams-join-alt">Liever adverteren als escort of sekswerker? <a href="adverteren.html">Naar Adverteren</a></p>
+    </aside>
     <p class="pd-cams-disc">Links op deze pagina zijn partnerlinks. Als je via zo&rsquo;n link een account opent, kan Paydates daar een vergoeding voor ontvangen. Dat kost jou niets. Deze sectie is geen onderdeel van de escortadvertenties.</p>
     <noscript><div class="pd-cams-empty"><h2>Live cams</h2><p>Zet JavaScript aan om de live lijst te zien, of ga direct naar de cams.</p><p class="pd-cams-actions"><a class="pd-cams-cta" href="https://chaturbate.com/in/?tour=YSRU&amp;campaign=dO72t&amp;track=paydates-cams" target="_blank" rel="sponsored noopener">Bekijk live cams</a></p></div></noscript>
   </div>
