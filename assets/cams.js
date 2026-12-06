@@ -26,7 +26,7 @@ window.CAMS_CONFIG=Object.assign({
   tour:DEFAULT_TOUR,
   track:DEFAULT_TRACK,
   proxyUrl:'',
-  broadcasterUrl:'',
+  broadcasterUrl:'https://chaturbate.com/in/?tour=NwNd&campaign=dO72t&track=paydates-cammer',
   endpoint:'https://chaturbate.com/api/public/affiliates/onlinerooms/',
   refreshMs:120000,
   pageSize:PAGE_SIZE_DEFAULT
@@ -75,7 +75,8 @@ function ctaHTML(){
 function broadcasterUrl(){
   const c=cfg();
   if(c.broadcasterUrl) return c.broadcasterUrl;
-  return 'https://chaturbate.com/in/?tour='+encodeURIComponent(c.tour)+'&campaign='+encodeURIComponent(c.wm)+'&track='+encodeURIComponent(DEFAULT_CAMMER_TRACK);
+  const wm=c.wm||DEFAULT_WM;
+  return 'https://chaturbate.com/in/?tour=NwNd&campaign='+encodeURIComponent(wm)+'&track='+encodeURIComponent(DEFAULT_CAMMER_TRACK);
 }
 function affiliateUrl(raw){
   const c=cfg();
@@ -204,7 +205,7 @@ function card(r){
   const url=roomLink(r);
   if(!url) return '';
   const age=Number(r.age);
-  const ageOk=Number.isFinite(age)&&age>=18?age:null;
+  const ageOk=Number.isFinite(age)&&age>=18&&age<80?age:null;
   const fl=flag(r.country);
   const views=fmtViewers(viewersOf(r));
   const tags=tagsOf(r).slice(0,3);
@@ -213,23 +214,19 @@ function card(r){
   const hd=r.is_hd===true||r.is_hd===1||r.is_hd==='true'||r.is_hd==='1';
   const show=String(r.current_show||'').toLowerCase();
   const showLbl=show==='private'?'Privé':show==='group'?'Groep':'';
-  const sub=subjectOf(r);
   return `<a class="pd-cams-card" href="${esc(url)}" target="_blank" rel="sponsored noopener">
     <div class="pd-cams-thumb">
       ${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
       <span class="pd-cams-live"><i></i>Live</span>
+      <span class="pd-cams-badges">${hd?`<span class="pd-cams-badge-hd">HD</span>`:''}${neu?`<span class="pd-cams-badge-new">Nieuw</span>`:''}${showLbl?`<span class="pd-cams-badge-show">${esc(showLbl)}</span>`:''}</span>
       ${views?`<span class="pd-cams-view"><i class="fa fa-eye"></i> ${esc(views)}</span>`:''}
     </div>
     <div class="pd-cams-body">
-      <div class="pd-cams-name">${esc(name)}</div>
+      <div class="pd-cams-name" title="${esc(name)}">${esc(name)}</div>
       <div class="pd-cams-sub">
         ${ageOk!=null?`<span>${ageOk}</span>`:''}
         ${fl?`<span title="${esc(String(r.country||'').toUpperCase())}">${fl}</span>`:''}
-        ${hd?`<span class="pd-cams-badge-hd">HD</span>`:''}
-        ${neu?`<span class="pd-cams-badge-new">Nieuw</span>`:''}
-        ${showLbl?`<span>${esc(showLbl)}</span>`:''}
       </div>
-      ${sub?`<div class="pd-cams-subline">${esc(sub)}</div>`:''}
       ${tags.length?`<div class="pd-cams-tags">${tags.map(t=>`<span class="pd-cams-tag">${esc(t)}</span>`).join('')}</div>`:''}
     </div>
   </a>`;
@@ -289,7 +286,7 @@ function compactCard(r){
   const views=fmtViewers(viewersOf(r));
   const img=imgOf(r);
   const age=Number(r.age);
-  const ageOk=Number.isFinite(age)&&age>=18?age:null;
+  const ageOk=Number.isFinite(age)&&age>=18&&age<80?age:null;
   return `<a class="pd-cams-card pd-cams-nl-card" href="${esc(url)}" target="_blank" rel="sponsored noopener">
     <div class="pd-cams-thumb">
       ${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
@@ -297,7 +294,7 @@ function compactCard(r){
       ${views?`<span class="pd-cams-view"><i class="fa fa-eye"></i> ${esc(views)}</span>`:''}
     </div>
     <div class="pd-cams-body">
-      <div class="pd-cams-name">${esc(name)}</div>
+      <div class="pd-cams-name" title="${esc(name)}">${esc(name)}</div>
       <div class="pd-cams-sub">${ageOk!=null?`<span>${ageOk}</span>`:''}${fl?`<span title="${esc(String(r.country||'').toUpperCase())}">${fl}</span>`:''}</div>
     </div>
   </a>`;
@@ -338,8 +335,66 @@ function renderNlRow(slot, rooms){
   if(!rooms.length){slot.hidden=true;slot.innerHTML='';return;}
   const n=rooms.length;
   slot.hidden=false;
-  slot.innerHTML=`<div class="pd-cams-nl-h"><h2>Nu live uit NL/BE</h2><span>${n.toLocaleString('nl-NL')} live cam${n===1?'':'s'}</span></div>
-    <div class="pd-cams-nl-row">${rooms.map(compactCard).join('')}</div>`;
+  slot.innerHTML=`<div class="pd-cams-nl-h"><h2>Nu live uit NL/BE</h2><span class="pd-cams-nl-count">${n.toLocaleString('nl-NL')} live cam${n===1?'':'s'}</span></div>
+    <div class="pd-cams-nl-scroller"><div class="pd-cams-nl-row">${rooms.map(compactCard).join('')}</div></div>`;
+}
+
+function collectNl(raw){
+  const seen=new Set();
+  let nlPool=[];
+  let nlReady=false;
+  let nlError=false;
+  let nlPromise=null;
+
+  async function ensureNl(force){
+    if(nlPromise && !force) return nlPromise;
+    if(nlReady && !force) return nlPool;
+    const run=async()=>{
+      try{
+        const rooms=await fetchNlPool();
+        nlPool=rooms;
+        nlReady=true;
+        nlError=false;
+        renderNlRow(nlSlot, nlPool);
+        return nlPool;
+      }catch(e){
+        nlError=true;
+        if(!nlReady) renderNlRow(nlSlot, []);
+        throw e;
+      }finally{nlPromise=null;}
+    };
+    nlPromise=run();
+    return nlPromise;
+  }
+  const uniq=[];
+  (raw||[]).forEach(r=>{
+    if(!r||typeof r!=='object') return;
+    if(!isNlBe(r)) return;
+    if(String(r.current_show||'').toLowerCase()==='away') return;
+    if(!roomLink(r)) return;
+    const id=String(r.username||r.slug||'');
+    if(!id||seen.has(id)) return;
+    seen.add(id);
+    uniq.push(r);
+  });
+  uniq.sort((a,b)=>(viewersOf(b)||0)-(viewersOf(a)||0));
+  return uniq;
+}
+
+async function fetchNlPool(){
+  let raw=[], off=0, pages=0, total=null;
+  const limit=500;
+  while(pages<2){
+    const data=await fetchJson(regionUrl(off, limit));
+    const list=Array.isArray(data)?data:(Array.isArray(data.results)?data.results:Array.isArray(data.rooms)?data.rooms:null);
+    if(!list) break;
+    if(typeof data.count==='number') total=data.count;
+    raw=raw.concat(list);
+    pages++;
+    off+=list.length;
+    if(!list.length || list.length<limit || (total!=null && off>=total)) break;
+  }
+  return collectNl(raw);
 }
 
 
@@ -405,7 +460,11 @@ function boot(){
     if(status){
       const n=list.length;
       let t=n===0?'':(n.toLocaleString('nl-NL')+' live'+(n===1?' cam':' cams'));
-      if(n && apiCount && !filters.nl && !filters.q && apiCount>n) t=n.toLocaleString('nl-NL')+' van '+apiCount.toLocaleString('nl-NL')+' live cams';
+      if(n && filters.nl){
+        const pool=nlPool.length;
+        if((filters.g!=='all'||filters.q) && pool>n) t=n.toLocaleString('nl-NL')+' van '+pool.toLocaleString('nl-NL')+' cams uit NL/BE';
+        else t=n.toLocaleString('nl-NL')+' live cam'+(n===1?'':'s')+' uit NL/BE';
+      }else if(n && apiCount && !filters.q && apiCount>n) t=n.toLocaleString('nl-NL')+' van '+apiCount.toLocaleString('nl-NL')+' live cams';
       status.textContent=t;
     }
     if(!list.length){
@@ -465,18 +524,28 @@ function boot(){
   }
 
   async function refresh(manual){
+    if(filters.nl){
+      const wait=!nlReady;
+      if(wait){items=[];offset=0;apiCount=null;exhausted=true;seen.clear();state='pending';render();}
+      try{await ensureNl(false);}
+      catch(e){
+        if(!nlReady){state='error';items=[];render();return;}
+      }
+      items=nlPool.slice();
+      apiCount=nlPool.length;
+      offset=items.length;
+      exhausted=true;
+      seen.clear();
+      items.forEach(r=>{const id=String(r.username||r.slug||'');if(id) seen.add(id);});
+      state='ok';
+      render();
+      return;
+    }
     items=[]; offset=0; apiCount=null; exhausted=false; seen.clear();
     state=manual||!items.length?'pending':'loading';
     render();
     const first=await fetchPage();
     if(!first.ok){state='error';render();return;}
-    // Bij Nederlands/Vlaams kan de eerste pagina leeg filteren; haal dan nog een paar pagina's op.
-    let guard=0;
-    while(filters.nl && filterSort(items,filters).length===0 && !exhausted && guard<5){
-      const n=await fetchPage();
-      if(!n.ok) break;
-      guard++;
-    }
     state='ok';
     render();
   }
@@ -511,43 +580,13 @@ function boot(){
   }
   window.addEventListener('popstate',()=>{filters=readFilters();refresh(true);});
 
-  async function loadNl(){
-    if(!nlSlot) return;
-    try{
-      let raw=[], off=0, pages=0, total=null;
-      const limit=500;
-      while(pages<2){
-        const data=await fetchJson(regionUrl(off, limit));
-        const list=Array.isArray(data)?data:(Array.isArray(data.results)?data.results:Array.isArray(data.rooms)?data.rooms:null);
-        if(!list) break;
-        if(typeof data.count==='number') total=data.count;
-        raw=raw.concat(list);
-        pages++;
-        off+=list.length;
-        if(!list.length || list.length<limit || (total!=null && off>=total)) break;
-      }
-      const rooms=raw.filter(r=>r&&typeof r==='object'&&isNlBe(r)&&String(r.current_show||'').toLowerCase()!=='away'&&roomLink(r));
-      const seen=new Set();
-      const uniq=[];
-      rooms.forEach(r=>{
-        const id=String(r.username||r.slug||'');
-        if(!id||seen.has(id)) return;
-        seen.add(id); uniq.push(r);
-      });
-      uniq.sort((a,b)=>(viewersOf(b)||0)-(viewersOf(a)||0));
-      renderNlRow(nlSlot, uniq);
-    }catch(e){
-      renderNlRow(nlSlot, []);
-    }
-  }
-
   render();
   refresh(false);
-  loadNl();
+  if(!filters.nl) ensureNl(false).catch(()=>{});
   setInterval(()=>{
     if(document.hidden) return;
-    refresh(false);
-    loadNl();
+    if(filters.nl){ ensureNl(true).then(()=>refresh(false)).catch(()=>refresh(false)); }
+    else { refresh(false); ensureNl(true).catch(()=>{}); }
   },cfg().refreshMs);
 }
 
