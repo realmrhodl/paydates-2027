@@ -142,3 +142,9 @@ body.adm-noscroll{overflow:hidden}
 .kyc-log li{display:grid;grid-template-columns:auto 1fr;gap:10px}.kyc-log time{color:#5d738d;white-space:nowrap}
 .kyc-actions{display:flex;gap:8px;flex-wrap:wrap}.kyc-actions .pdx-btn{min-height:44px;flex:1}
 .kyc-err{color:#c92a2a;font-size:12.5px;min-height:1em}
+
+/* PDX-FORUM-ADMIN */
+.fr-adm-post{border:1px solid #e3dcf3;background:#faf8fe;border-radius:.5rem;padding:12px 14px}.fr-adm-post.is-hidden{background:#fff5f5;border-color:#f1b0b0}
+.fr-adm-body{margin-top:6px;font-size:14px;line-height:1.55;color:#212529;overflow-wrap:anywhere}
+.fr-adm-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fr-adm-act .pdx-btn{min-height:40px}
+#fR{min-height:64px}

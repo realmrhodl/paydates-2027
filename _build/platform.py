@@ -23,7 +23,7 @@ wr('admin/README-GAP.md','\n'.join(md)+EXTRA_MD)
 wr('admin/assets/gap.js','/* gegenereerd door _build/platform.py */\nwindow.PDX_GAP='+json.dumps([{'p':p,'t':a,'s':s,'d':d} for (p,a,s,d) in GAP],ensure_ascii=False)+';\n')
 
 # ---------- admin pages ----------
-ADMIN={'index':'Dashboard','gebruikers':'Gebruikers','gebruiker':'Gebruiker','advertenties':'Advertenties','kyc':'KYC-wachtrij','email':'E-mail','bv':'BV & eigendom','betalingen':'Betalingen & tarieven','seksclubs':'Seksclubs-beheer','meldingen':'Meldingen','support':'Support','reviews':'Reviews','categorieen':'Categorieën','content':'Content & menu','claims':'Claims','polls':'Community polls','instellingen':'Instellingen','audit':'Auditlog','gap':'Gap-analyse'}
+ADMIN={'index':'Dashboard','forum':'Forum moderatie','gebruikers':'Gebruikers','gebruiker':'Gebruiker','advertenties':'Advertenties','kyc':'KYC-wachtrij','email':'E-mail','bv':'BV & eigendom','betalingen':'Betalingen & tarieven','seksclubs':'Seksclubs-beheer','meldingen':'Meldingen','support':'Support','reviews':'Reviews','categorieen':'Categorieën','content':'Content & menu','claims':'Claims','polls':'Community polls','instellingen':'Instellingen','audit':'Auditlog','gap':'Gap-analyse'}
 for k,t in ADMIN.items():
     extra='<script src="assets/clubs-inventory.js"></script>\n' if k in('seksclubs','index') else ''
     extra+='<script src="assets/gap.js"></script>\n' if k=='gap' else ''
@@ -36,8 +36,8 @@ for k,t in ADMIN.items():
 <link rel="stylesheet" href="../assets/pdx.css"><link rel="stylesheet" href="assets/admin.css">
 </head><body data-page="{k}"><noscript>JavaScript is nodig voor het adminpanel.</noscript>
 <script src="../assets/data.js"></script>
-{extra}<script src="../assets/pdx.js"></script><script src="../assets/clubs-data.js"></script><script src="../assets/clubs-store.js"></script>
-<script src="assets/admin.js"></script><script src="assets/pages-users.js"></script><script src="assets/pages-content.js"></script><script src="assets/pages-biz.js"></script><script src="assets/pages-clubs.js"></script><script src="assets/pages-live.js"></script><script src="assets/boot.js"></script>
+{extra}<script src="../assets/pdx.js"></script><script src="../assets/forum-store.js"></script><script src="../assets/clubs-data.js"></script><script src="../assets/clubs-store.js"></script>
+<script src="assets/admin.js"></script><script src="assets/pages-users.js"></script><script src="assets/pages-content.js"></script><script src="assets/pages-biz.js"></script><script src="assets/pages-clubs.js"></script><script src="assets/pages-live.js"></script><script src="assets/pages-forum.js"></script><script src="assets/boot.js"></script>
 </body></html>
 ''')
 

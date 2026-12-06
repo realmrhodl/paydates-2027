@@ -15,7 +15,7 @@ const isAdmin=u=>u.role==='admin'||u.role==='moderator';
 const home=u=>isAdmin(u)?'admin/index.html':(u.role==='klant'?'account.html':'dashboard.html');
 const nl=n=>Number(n||0).toLocaleString('nl-NL');
 function items(u){
-  const L=[['dashboard','dashboard.html','fa-gauge','Dashboard'],['mijn-advertenties','mijn-advertenties.html','fa-rectangle-list','Mijn ads'],['advertentie-plaatsen','advertentie-plaatsen.html','fa-plus','Plaatsen'],['wallet','wallet.html','fa-wallet','Wallet'],['berichten','berichten.html','fa-envelope','Berichten'],['kyc','kyc.html','fa-id-card','Verificatie'],['account-instellingen','account-instellingen.html','fa-gear','Instellingen']];
+  const L=[['dashboard','dashboard.html','fa-gauge','Dashboard'],['mijn-advertenties','mijn-advertenties.html','fa-rectangle-list','Mijn ads'],['advertentie-plaatsen','advertentie-plaatsen.html','fa-plus','Plaatsen'],['wallet','wallet.html','fa-wallet','Wallet'],['berichten','berichten.html','fa-envelope','Berichten'],['kyc','kyc.html','fa-id-card','Verificatie'],['forum','forum.html?mijn=1','fa-comments','Forum'],['account-instellingen','account-instellingen.html','fa-gear','Instellingen']];
   if(u.role==='klant'){L.splice(0,3);L.splice(2,1);L.unshift(['account','account.html','fa-circle-user','Account']);}
   if(u.role==='bedrijf')L.splice(5,0,['bedrijf-claimen','bedrijf-claimen.html','fa-building','Bedrijf claimen']);
   if(isAdmin(u))L.push(['admin','admin/index.html','fa-user-shield','Admin']);
