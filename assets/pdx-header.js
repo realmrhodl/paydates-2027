@@ -48,7 +48,7 @@ function apply(){
       bar.className='border-t border-[#e9ecef] bg-[#f8f9fb]';
       bar.innerHTML=`<div class="max-w-[1400px] mx-auto px-3 lg:px-6 flex flex-wrap items-center gap-x-1 gap-y-1 py-1.5 text-[12.5px]">
         <span class="hidden sm:inline text-ink-soft mr-1.5"><i class="fa fa-circle-user text-pd mr-1"></i>${esc(u.username)}</span>
-        ${items(u).map(i=>`<a href="${i[1]}" class="px-2.5 py-1 rounded-full font-semibold ${i[0]===act?'bg-[#7351c0] text-white':'text-ink-muted hover:bg-[#7351c017] hover:text-pd'}">${i[3]}${i[0]==='wallet'?` <b class="font-bold" data-pdx-credits>${cr}</b>`:''}</a>`).join('')}
+        ${items(u).map(i=>`<a href="${i[1]}" class="px-2.5 py-1 rounded-full font-semibold ${i[0]===act?'bg-[#7351c0] text-white':'text-ink-muted hover:bg-[#7351c017] hover:text-pd'}">${i[3]}${i[0]==='wallet'?`<b class="pd-cr" data-pdx-credits>${cr}</b>`:''}</a>`).join('')}
         <a href="#" class="px-2.5 py-1 rounded-full font-semibold text-[#c92a2a] hover:bg-[#c92a2a14] ml-auto" data-pdx-logout><i class="fa fa-right-from-bracket mr-1"></i>Uitloggen</a>
       </div>`;
       wrap.insertAdjacentElement('afterend', bar);
@@ -61,7 +61,7 @@ function apply(){
   if(dr&&!dr.querySelector('[data-pdx-accblock]')){
     const b=document.createElement('div');b.setAttribute('data-pdx-accblock','');b.className='grid gap-0.5';
     b.innerHTML=`<div class="px-3 pt-1 pb-1 text-[10.5px] font-bold uppercase tracking-[.12em] text-ink-soft">Mijn account · ${esc(u.username)}</div>`+
-      items(u).map(i=>`<a href="${i[1]}" class="px-3 py-2.5 rounded hover:bg-[#7351c017]${i[0]===page?' text-pd bg-[#7351c017]':''}"><i class="fa ${i[2]} w-4 mr-2 text-pd text-center"></i>${i[3]}${i[0]==='wallet'?` <b class="ml-1 text-pd" data-pdx-credits>${cr}</b>`:''}</a>`).join('')+
+      items(u).map(i=>`<a href="${i[1]}" class="px-3 py-2.5 rounded hover:bg-[#7351c017]${i[0]===page?' text-pd bg-[#7351c017]':''}"><i class="fa ${i[2]} w-4 mr-2 text-pd text-center"></i>${i[3]}${i[0]==='wallet'?`<b class="pd-cr" data-pdx-credits>${cr}</b>`:''}</a>`).join('')+
       `<a href="#" class="px-3 py-2.5 rounded hover:bg-[#c92a2a14] text-[#c92a2a]" data-pdx-logout><i class="fa fa-right-from-bracket w-4 mr-2 text-center"></i>Uitloggen</a>`+
       `<div class="px-3 pt-4 pb-1 text-[10.5px] font-bold uppercase tracking-[.12em] text-ink-soft">Ontdekken</div>`;
     dr.insertBefore(b,dr.firstChild);

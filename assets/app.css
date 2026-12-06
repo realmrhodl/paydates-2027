@@ -1024,3 +1024,33 @@ form[data-pd-form] label.flex.items-start input[type=checkbox]{
 .msg-body{font-size:14px;line-height:1.6}
 .pd-empty b{font-size:16px;font-weight:700;letter-spacing:-.015em}
 .pd-empty p{font-size:13.5px;font-weight:500;line-height:1.5}
+
+/* PDX-WALLET-POLISH */
+.pd-cr{display:inline-flex;align-items:center;margin-left:6px;padding:0 7px;height:18px;border-radius:999px;background:#7351c01a;color:#7351c0;font-size:11.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;vertical-align:middle}
+.pd-cr::after{content:"\00a0cr"}
+a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
+#pdDrawer .pd-cr{margin-left:8px}
+.pdx-nav a{display:flex;align-items:center}
+.pdx-nav a i{display:inline-flex;align-items:center;justify-content:center;width:20px;flex:none;margin-right:10px;font-size:14px;color:#7351c0}
+.pdx-nav a.on i{color:#fff}
+.pdx-nav a .pdx-nav-n{margin-left:auto}
+@media(max-width:1023px){.pdx-nav a .pdx-nav-n{margin-left:6px}}
+.wl-kpis{gap:12px}
+.wl-kpis .pdx-kpi{display:flex;flex-direction:column;gap:2px;padding:14px 16px}
+@media(max-width:639px){.wl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wl-kpis>:first-child{grid-column:1/-1}.wl-kpis .pdx-kpi .n{font-size:22px}}
+.wl-rates>div{min-height:72px}
+.wl-t td{vertical-align:middle;padding-top:10px;padding-bottom:10px}
+.wl-t td .pdx-badge{white-space:nowrap}
+.wl-list{display:none;margin:0;padding:0;list-style:none}
+.wl-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;border-top:1px solid #eef1f7}
+.wl-list li:first-child{border-top:0}
+.wl-l{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.wl-l>b{font-size:14px;font-weight:600;color:#212529;line-height:1.35;overflow-wrap:anywhere}
+.wl-l>span:not(.pdx-badge){font-size:12px;font-weight:500;color:#5d738d}
+.wl-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right}
+.wl-r>b{font-size:16px;font-weight:700}
+.wl-r>span{font-size:12px;font-weight:500;color:#5d738d;font-variant-numeric:tabular-nums}
+@media(max-width:639px){.pdx-scroll:has(>.wl-t){display:none}.wl-list{display:block}}
+.wl-tool .pdx-in{width:100%}
+@media(max-width:639px){.wl-tool .pdx-in{max-width:none}body[data-page="wallet"] .pdx-between>.pdx-btn.pd{width:100%}}
+.wl-l i{font-style:normal}
