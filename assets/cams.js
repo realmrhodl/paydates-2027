@@ -341,31 +341,6 @@ function renderNlRow(slot, rooms){
 
 function collectNl(raw){
   const seen=new Set();
-  let nlPool=[];
-  let nlReady=false;
-  let nlError=false;
-  let nlPromise=null;
-
-  async function ensureNl(force){
-    if(nlPromise && !force) return nlPromise;
-    if(nlReady && !force) return nlPool;
-    const run=async()=>{
-      try{
-        const rooms=await fetchNlPool();
-        nlPool=rooms;
-        nlReady=true;
-        nlError=false;
-        renderNlRow(nlSlot, nlPool);
-        return nlPool;
-      }catch(e){
-        nlError=true;
-        if(!nlReady) renderNlRow(nlSlot, []);
-        throw e;
-      }finally{nlPromise=null;}
-    };
-    nlPromise=run();
-    return nlPromise;
-  }
   const uniq=[];
   (raw||[]).forEach(r=>{
     if(!r||typeof r!=='object') return;
@@ -418,6 +393,31 @@ function boot(){
   let state='pending';
   let filters=readFilters();
   const seen=new Set();
+  let nlPool=[];
+  let nlReady=false;
+  let nlError=false;
+  let nlPromise=null;
+
+  async function ensureNl(force){
+    if(nlPromise && !force) return nlPromise;
+    if(nlReady && !force) return nlPool;
+    const run=async()=>{
+      try{
+        const rooms=await fetchNlPool();
+        nlPool=rooms;
+        nlReady=true;
+        nlError=false;
+        renderNlRow(nlSlot, nlPool);
+        return nlPool;
+      }catch(e){
+        nlError=true;
+        if(!nlReady) renderNlRow(nlSlot, []);
+        throw e;
+      }finally{nlPromise=null;}
+    };
+    nlPromise=run();
+    return nlPromise;
+  }
 
   function syncControls(){
     $$('[data-cams-g]',root).forEach(b=>{
