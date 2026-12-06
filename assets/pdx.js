@@ -214,8 +214,9 @@ function requireLogin(opts){opts=opts||{};const u=session();const here=location.
   if(!u){location.href=(opts.base||'')+'login.html?next='+encodeURIComponent(opts.next||location.pathname.split('/').pop()+location.search);return null;}
   if(opts.admin&&!isAdmin(u)){document.body.innerHTML='<div style="font-family:Poppins,sans-serif;max-width:520px;margin:80px auto;padding:24px;background:#fff;border-radius:8px;text-align:center"><h1 style="font-size:20px;font-weight:700">Geen toegang</h1><p style="color:#5d738d">Alleen beheerders hebben toegang tot het adminpanel.</p><p><a style="color:#7351c0;font-weight:600" href="'+(opts.base||'')+'dashboard.html">Naar mijn dashboard</a></p></div>';return null;}
   return u;}
-function fmtD(s){if(!s)return '—';const d=new Date(s);return d.toLocaleDateString('nl-NL',{day:'2-digit',month:'short',year:'numeric'});}
-function fmtDT(s){if(!s)return '—';const d=new Date(s);return d.toLocaleString('nl-NL',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}
+const MON=['jan.','feb.','mrt.','apr.','mei','jun.','jul.','aug.','sep.','okt.','nov.','dec.'];
+function fmtD(s){if(!s)return '—';const d=new Date(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();}
+function fmtDT(s){if(!s)return '—';const d=new Date(s);return fmtD(s)+' om '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 const eur=n=>'€ '+Number(n||0).toLocaleString('nl-NL',{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
 function toast(t){let el=document.getElementById('pdxToast');if(!el){el=document.createElement('div');el.id='pdxToast';el.className='pdx-toast';document.body.appendChild(el);}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);}
 /* event-tracking per pagina: profielbezoek / websiteklik / telefoonklik */

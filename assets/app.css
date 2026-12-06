@@ -1054,3 +1054,15 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .wl-tool .pdx-in{width:100%}
 @media(max-width:639px){.wl-tool .pdx-in{max-width:none}body[data-page="wallet"] .pdx-between>.pdx-btn.pd{width:100%}}
 .wl-l i{font-style:normal}
+
+/* PDX-MOBILE-POLISH */
+.pdx-hcred{flex-direction:row!important;align-items:center!important;gap:6px;padding:5px 11px!important;border-radius:999px!important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pdx-hcred i{font-size:13px;margin:0!important}
+.pdx-hcred .pd-cv{font-weight:600}
+.pd-cu-l{display:none}
+@media(min-width:640px){.pd-cu-s{display:none}.pd-cu-l{display:inline}}
+[data-pdx-accbar]>div{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:4px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-top:6px!important;padding-bottom:6px!important}
+[data-pdx-accbar]>div::-webkit-scrollbar{display:none}
+[data-pdx-accbar]>div>a{flex:none;white-space:nowrap;min-height:34px;display:inline-flex;align-items:center;padding-left:12px!important;padding-right:12px!important}
+@media(min-width:1024px){[data-pdx-accbar]>div{-webkit-mask-image:none;mask-image:none}}
+@media(max-width:1023px){body[data-page="dashboard"] .pdx-wrap,body[data-page="wallet"] .pdx-wrap,body[data-page="mijn-advertenties"] .pdx-wrap,body[data-page="berichten"] .pdx-wrap,body[data-page="kyc"] .pdx-wrap,body[data-page="account-instellingen"] .pdx-wrap,body[data-page="forum"] .pdx-wrap{padding-bottom:84px}}

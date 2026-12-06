@@ -273,6 +273,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         if(r.right>nr.right-padR) delta=r.right-(nr.right-padR);
         if(delta) mainNav.scrollLeft+=delta;
       }
+      else if(mainNav.scrollLeft>0&&mainNav.scrollLeft<=16){mainNav.style.scrollSnapType='none';mainNav.scrollLeft=0;requestAnimationFrame(()=>{mainNav.style.scrollSnapType='';});}
       edge(mainNav);
       avoidMidCut();
       edge(mainNav);
