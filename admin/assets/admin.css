@@ -148,3 +148,11 @@ body.adm-noscroll{overflow:hidden}
 .fr-adm-body{margin-top:6px;font-size:14px;line-height:1.55;color:#212529;overflow-wrap:anywhere}
 .fr-adm-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fr-adm-act .pdx-btn{min-height:40px}
 #fR{min-height:64px}
+
+/* PDX-FORUM-RANKS */
+.fr-rank-demo{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:8px}
+.fr-rank-demo>div{display:flex;gap:10px;align-items:center;border:1px solid #eef1f7;border-radius:.5rem;padding:10px 12px}
+.fr-pips{display:inline-flex;gap:3px}.fr-pips i{width:7px;height:7px;border-radius:50%;background:#dfe4f1;display:block}.fr-pips i.on{background:currentColor}
+.fr-av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;flex:none}
+.fr-av-sm{width:32px;height:32px;font-size:13px}
+#rTbl .pdx-in{min-height:40px}
