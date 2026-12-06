@@ -1078,7 +1078,7 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 
 /* Sticky filter bar */
 .pd-cams-bar{position:sticky;top:3.5rem;z-index:25;margin-top:18px;padding:10px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border:1px solid #dfe4f1;border-radius:.9rem;box-shadow:0 8px 28px rgba(40,25,80,.07);display:grid;gap:10px}
-.pd-cams-seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;background:#f3f0f8;border-radius:999px;scroll-snap-type:x proximity}
+.pd-cams-seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;background:#f3f0f8;border-radius:999px;scroll-snap-type:x proximity;width:max-content;max-width:100%}
 .pd-cams-seg::-webkit-scrollbar{display:none}
 .pd-cams-seg .pd-cams-chip{scroll-snap-align:start;border:0;background:transparent;min-height:36px;padding:0 14px;box-shadow:none}
 .pd-cams-seg .pd-cams-chip:hover{background:#fff;color:#5b3ba3}
@@ -1088,6 +1088,12 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .pd-cams-chip.on,.pd-cams-chip[aria-pressed="true"]{background:#7351c0;border-color:#7351c0;color:#fff}
 .pd-cams-chip:focus-visible{outline:none;box-shadow:0 0 0 3px #7351c033}
 .pd-cams-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(min-width:960px){
+  .pd-cams-bar{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:10px 12px}
+  .pd-cams-seg{flex:none}
+  .pd-cams-tools{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+  .pd-cams-search{flex:1 1 auto}
+}
 .pd-cams-nlbtn{background:#f3effb;border-color:#e4d8f6;color:#5b3ba3;white-space:nowrap}
 .pd-cams-nlbtn:hover{background:#ede6f8;border-color:#d4c4ef;color:#5b3ba3}
 .pd-cams-nlbtn.on,.pd-cams-nlbtn[aria-pressed="true"]{background:#7351c0;border-color:#7351c0;color:#fff}
@@ -1165,7 +1171,8 @@ a.pd-cams-card:active{transform:scale(.985)}
   .pd-cams-name{font-size:13.5px}
 }
 @media(max-width:389px){.pd-cams-h h1{font-size:24px}.pd-cams-chip{min-height:36px;padding:0 12px;font-size:12.5px}}
-@media(max-width:1023px){body[data-page="cams"] .pd-cams{padding-bottom:100px}}
+@media(max-width:1023px){body[data-page="cams"] .pd-cams{padding-bottom:140px}.pd-cams-disc{padding-bottom:8px}.pd-cams-join{scroll-margin-bottom:130px}}
+.pd-cams-meta,.pd-cams-grid{scroll-margin-top:7.5rem}
 
 /* PDX-CAMS-NL */
 .pd-cams-nl{margin:6px 0 4px}
