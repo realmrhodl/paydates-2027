@@ -1,4 +1,4 @@
-/* Paydates V2 — platform-concept (dashboard, wizard, KYC, polls, admin). Eigen klassen (pdx-), los van tailwind.css. */
+/* Paydates — ledenomgeving en gedeelde UI (dashboard, wizard, verificatie, polls, beheer). Eigen klassen (pdx-), los van tailwind.css. */
 .pdx-wrap{max-width:1200px;margin:0 auto;padding:20px 12px}
 @media(min-width:1024px){.pdx-wrap{padding:20px 24px}}
 .pdx-grid{display:grid;gap:12px}
@@ -7,35 +7,35 @@
 @media(min-width:1024px){.pdx-g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pdx-side{display:grid;gap:16px}@media(min-width:1024px){.pdx-side{grid-template-columns:220px minmax(0,1fr)}}
 .pdx-card{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(214,221,237,.6);min-width:0}
-.pdx-card-h{padding:.65rem 1rem;background:#f8f9fc;border-bottom:1px solid #dfe4f1;border-radius:.5rem .5rem 0 0;font-weight:600;font-size:13px;color:#212529;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pdx-card-h{padding:.65rem 1rem;background:#f8f9fc;border-bottom:1px solid #dfe4f1;border-radius:.5rem .5rem 0 0;font-weight:600;font-size:14px;color:#212529;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .pdx-card-b{padding:1rem}
-.pdx-h1{font-size:22px;font-weight:700;color:#212529;line-height:1.25}
-.pdx-sub{color:#5d738d;font-size:13px}
-.pdx-kpi .n{font-size:24px;font-weight:700;color:#212529}.pdx-kpi .l{font-size:12px;color:#5d738d}.pdx-kpi .s{font-size:11px;color:#5d738d}
+.pdx-h1{font-size:22px;font-weight:700;color:#212529;line-height:1.25;letter-spacing:-.02em}
+.pdx-sub{color:#5d738d;font-size:13.5px;font-weight:500;line-height:1.45}
+.pdx-kpi .n{font-size:24px;font-weight:700;color:#212529;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.pdx-kpi .l{font-size:12.5px;font-weight:500;color:#5d738d}.pdx-kpi .s{font-size:12px;font-weight:500;color:#5d738d}
 .pdx-nav{display:flex;gap:2px;overflow-x:auto;padding:8px;font-size:13px;height:max-content}
 @media(min-width:1024px){.pdx-nav{flex-direction:column}}
 .pdx-nav a{flex-shrink:0;padding:8px 12px;border-radius:.4rem;white-space:nowrap;color:#343a40}
 .pdx-nav a:hover{background:#7351c017}.pdx-nav a.on{background:#7351c0;color:#fff}.pdx-nav a i{width:20px;color:#7351c0}.pdx-nav a.on i{color:#fff}
-.pdx-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#edf0f7;color:#5d738d;white-space:nowrap}
+.pdx-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;background:#edf0f7;color:#5d738d;white-space:nowrap}
 .pdx-badge.ok{background:#2f9e4420;color:#2b8a3e}.pdx-badge.warn{background:#f59f0022;color:#b35c00}.pdx-badge.bad{background:#e0313122;color:#c92a2a}.pdx-badge.pd{background:#7351c01c;color:#5b3ba3}.pdx-badge.gold{background:#ffd43b55;color:#7a5b00}
 .pdx-demo{display:flex;gap:10px;align-items:flex-start;background:#fff8e1;border:1px solid #ffe08a;color:#7a5b00;border-radius:.5rem;padding:10px 12px;font-size:12.5px}
-.pdx-table{width:100%;border-collapse:collapse;font-size:13px}
-.pdx-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#5d738d;font-weight:600;padding:8px 10px;border-bottom:1px solid #dfe4f1;background:#f8f9fc;white-space:nowrap}
+.pdx-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pdx-table th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.02em;color:#5d738d;font-weight:600;padding:8px 10px;border-bottom:1px solid #dfe4f1;background:#f8f9fc;white-space:nowrap}
 .pdx-table td{padding:8px 10px;border-bottom:1px solid #eef1f7;vertical-align:top}
 .pdx-table tr:hover td{background:#fafbff}
 .pdx-scroll{overflow-x:auto}
-.pdx-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:600;font-size:13px;padding:7px 14px;border:1px solid #cdc1e9;background:#fff;color:#7351c0;cursor:pointer;white-space:nowrap;transition:.15s}
+.pdx-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:600;font-size:14px;padding:7px 14px;border:1px solid #cdc1e9;background:#fff;color:#7351c0;cursor:pointer;white-space:nowrap;transition:.15s;font-family:inherit}
 .pdx-btn:hover{background:#7351c010}.pdx-btn.pd{background:#7351c0;border-color:#7351c0;color:#fff}.pdx-btn.pd:hover{background:#5c419a}
 .pdx-btn.red{color:#c92a2a;border-color:#f1b0b0}.pdx-btn.red:hover{background:#c92a2a10}.pdx-btn.green{color:#2b8a3e;border-color:#a6d8b2}
-.pdx-btn.sm{padding:4px 10px;font-size:12px}.pdx-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pdx-btn.sm{padding:4px 10px;font-size:13px}.pdx-btn[disabled]{opacity:.45;cursor:not-allowed}
 .pdx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pdx-between{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.pdx-in{width:100%;border:1px solid #dfe4f1;border-radius:.4rem;background:#fff;padding:.5rem .65rem;font-size:13px;outline:none;font-family:inherit}
+.pdx-in{width:100%;border:1px solid #dfe4f1;border-radius:.4rem;background:#fff;padding:.5rem .65rem;font-size:14px;outline:none;font-family:inherit}
 .pdx-in:focus{border-color:#7351c0;box-shadow:0 0 0 3px #7351c022}
 textarea.pdx-in{min-height:110px;resize:vertical}
-.pdx-lbl{display:block;font-size:12px;font-weight:600;color:#343a40;margin-bottom:4px}
+.pdx-lbl{display:block;font-size:13px;font-weight:600;color:#343a40;margin-bottom:4px}
 .pdx-f{display:grid;gap:12px}@media(min-width:640px){.pdx-f.two{grid-template-columns:1fr 1fr}.pdx-f .full{grid-column:1/-1}}
-.pdx-muted{color:#5d738d}.pdx-small{font-size:12px}.pdx-xs{font-size:11px}
+.pdx-muted{color:#5d738d}.pdx-small{font-size:13px;line-height:1.45}.pdx-xs{font-size:12px;line-height:1.4}
 .pdx-toast{position:fixed;left:50%;bottom:calc(var(--pd-chat-clear,88px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#212529;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:200}
 .pdx-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .pdx-steps{display:flex;gap:6px;flex-wrap:wrap;counter-reset:s}
@@ -130,3 +130,9 @@ body[data-page="advertentie-plaatsen"] .pdx-wrap{max-width:760px}
 @media(max-width:639px){
   body[data-page="advertentie-plaatsen"] .pdx-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* typografie: één stack (Poppins, zoals de voorkant), cijfers in tabelvorm, geen Courier voor #PD-nummers */
+code,.pd-id,.pd-num{font-family:inherit;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-weight:600;letter-spacing:.01em}
+code,.pd-id{font-size:inherit;background:#f1f3f8;padding:.12em .4em;border-radius:4px;color:#212529}
+.pd-num{font-weight:600}

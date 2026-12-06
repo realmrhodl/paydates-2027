@@ -49,7 +49,7 @@ function shell(){
   q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){res.hidden=true;return;}const D=db();
     const us=D.users.filter(u=>[u.username,u.email,u.name,refId(u.id)].join(' ').toLowerCase().includes(v)).slice(0,5).map(u=>`<a href="gebruiker.html?id=${encodeURIComponent(u.id)}"><i class="fa fa-user"></i><span><b>${esc(u.username)}</b><small>${esc(u.email)} · ${esc(u.role)}</small></span></a>`);
     const as=D.ads.filter(a=>a.status!=='verwijderd'&&[a.title,a.city,refId(a.id)].join(' ').toLowerCase().includes(v)).slice(0,5).map(a=>`<a href="advertenties.html?tab=all&q=${encodeURIComponent(a.title)}"><i class="fa fa-rectangle-ad"></i><span><b>${esc(a.title)}</b><small>${esc(a.city||'—')} · ${esc(a.status)}</small></span></a>`);
-    const ks=D.kyc.filter(k=>refId(k.id).toLowerCase().includes(v)).slice(0,3).map(k=>`<a href="kyc.html?id=${encodeURIComponent(k.id)}"><i class="fa fa-id-card"></i><span><b>${refId(k.id)}</b><small>Verificatie · ${esc(k.status)}</small></span></a>`);
+    const ks=D.kyc.filter(k=>refId(k.id).toLowerCase().includes(v)).slice(0,3).map(k=>`<a href="kyc.html?id=${encodeURIComponent(k.id)}"><i class="fa fa-id-card"></i><span><b class="pd-id">${refId(k.id)}</b><small>Verificatie · ${esc(k.status)}</small></span></a>`);
     res.innerHTML=(us.length?'<div class="adm-sres-h">Gebruikers</div>'+us.join(''):'')+(ks.length?'<div class="adm-sres-h">Verificaties</div>'+ks.join(''):'')+(as.length?'<div class="adm-sres-h">Advertenties</div>'+as.join(''):'')||`<div class="adm-sres-e">Geen resultaten voor “${esc(q.value.trim())}”.</div>`;res.hidden=false;};
   q.onkeydown=e=>{if(e.key==='Enter'){const f=res.querySelector('a');if(f)location.href=f.href;}};
 }

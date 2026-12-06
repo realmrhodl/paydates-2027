@@ -1001,3 +1001,26 @@ form[data-pd-form] label.flex.items-start input[type=checkbox]{
 .msg-form{margin-top:16px;display:grid;gap:6px}.msg-form .pdx-btn{justify-self:end;min-height:44px}
 .msg-back{display:none;margin-bottom:10px}
 @media(max-width:899px){.msg-wrap.has-sel .msg-list{display:none}.msg-wrap:not(.has-sel) .msg-read{display:none}.msg-back{display:inline-flex}.msg-list{border-right:0;max-height:none}}
+
+
+/* typografie ledenomgeving: zelfde Poppins als de voorkant, leesbaar vanaf 390px (PDX-TYPE-V2) */
+.pdx-wrap{
+  font-family:Poppins,sans-serif;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.pdx-wrap .pdx-nav{font-size:14px;font-weight:500}
+.kyc-card h2{font-size:17px;letter-spacing:-.015em}
+.kyc-card .kyc-card-h p{font-size:13.5px;font-weight:500;line-height:1.45}
+.kyc-steps li{font-size:13.5px}
+.kyc-steps li small{font-size:12.5px;font-weight:500}
+.wl-rates b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wl-tabs button{font-size:14px}
+.msg-read h2{font-size:18px;letter-spacing:-.015em}
+.msg-sub{font-size:14px}
+.msg-body{font-size:14px;line-height:1.6}
+.pd-empty b{font-size:16px;font-weight:700;letter-spacing:-.015em}
+.pd-empty p{font-size:13.5px;font-weight:500;line-height:1.5}

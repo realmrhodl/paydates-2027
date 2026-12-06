@@ -1,6 +1,6 @@
 /* Paydates — beheeromgeving. Eigen shell, gebruikt ook ../assets/pdx.css. */
 *{box-sizing:border-box}
-body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#edf0f7;color:#343a40;font-size:14px}
+body{margin:0;font-family:Poppins,sans-serif;font-size:14px;font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#edf0f7;color:#343a40;line-height:1.45}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit}
 .adm{display:grid;min-height:100vh;grid-template-columns:1fr}
@@ -9,17 +9,17 @@ button,input,select,textarea{font-family:inherit}
 @media(min-width:1024px){.adm-side{display:block}}
 .adm-side.open{display:block;position:fixed;inset:0 auto 0 0;width:260px;z-index:120}
 .adm-brand{display:flex;align-items:center;gap:8px;padding:4px 8px 14px;color:#fff;font-weight:700;font-size:16px}
-.adm-brand img{height:26px}.adm-brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#a089d4}
-.adm-sec{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8d7cc2;padding:12px 10px 4px}
-.adm-side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:.4rem;font-size:13px}
+.adm-brand img{height:26px}.adm-brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:#a089d4}
+.adm-sec{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:#8d7cc2;padding:12px 10px 4px}
+.adm-side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:.4rem;font-size:14px;font-weight:500}
 .adm-side a i{width:18px;text-align:center;color:#a089d4}
 .adm-side a:hover{background:#ffffff12;color:#fff}.adm-side a.on{background:#7351c0;color:#fff}.adm-side a.on i{color:#fff}
-.adm-side a .cnt{margin-left:auto;background:#f59f00;color:#2a1b4f;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px}
+.adm-side a .cnt{margin-left:auto;background:#f59f00;color:#2a1b4f;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
 .adm-top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #dfe4f1;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .adm-top .burger{display:inline-flex}@media(min-width:1024px){.adm-top .burger{display:none}}
 .adm-main{padding:16px;min-width:0;display:grid;gap:16px;align-content:start}
 @media(min-width:1024px){.adm-main{padding:20px 24px}}
-.adm-h1{font-size:20px;font-weight:700;color:#212529;margin:0}
+.adm-h1{font-size:22px;font-weight:700;color:#212529;margin:0;letter-spacing:-.02em;line-height:1.25}
 .adm-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid #dfe4f1}
 .adm-tabs a,.adm-tabs button{padding:8px 12px;font-size:13px;font-weight:600;color:#5d738d;border:0;background:none;border-bottom:2px solid transparent;cursor:pointer}
 .adm-tabs .on{color:#7351c0;border-bottom-color:#7351c0}
@@ -76,19 +76,19 @@ body.adm-noscroll{overflow:hidden}
 @media(min-width:1024px){.adm-top .burger{display:none}}
 .adm-search{position:relative;flex:1;max-width:520px;min-width:0}
 .adm-search>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8a9bb0;font-size:13px}
-.adm-search input{width:100%;height:44px;border:1px solid #dfe4f1;background:#f6f7fb;border-radius:.5rem;padding:0 12px 0 36px;font-size:13.5px;color:#212529;outline:none}
+.adm-search input{width:100%;height:44px;border:1px solid #dfe4f1;background:#f6f7fb;border-radius:.5rem;padding:0 12px 0 36px;font-size:14px;font-weight:500;color:#212529;outline:none;font-family:inherit}
 .adm-search input:focus{background:#fff;border-color:#a089d4;box-shadow:0 0 0 3px #7351c022}
 .adm-sres{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe4f1;border-radius:.6rem;box-shadow:0 12px 32px rgba(33,37,41,.14);z-index:80;max-height:70vh;overflow:auto;padding:6px}
 .adm-sres a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:.4rem;min-height:44px}
 .adm-sres a:hover{background:#f3effb}.adm-sres a i{color:#7351c0;width:16px;text-align:center}
 .adm-sres a span{display:flex;flex-direction:column;min-width:0}.adm-sres a small{color:#5d738d;font-size:11.5px}
-.adm-sres-h{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a9bb0;padding:8px 10px 2px}
+.adm-sres-h{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:#8a9bb0;padding:8px 10px 2px}
 .adm-sres-e{padding:14px 10px;color:#5d738d;font-size:13px}
 .adm-acc{position:relative;margin-left:auto;flex:none}
 .adm-accbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px 4px 4px;border:1px solid transparent;background:none;border-radius:999px;cursor:pointer;color:#343a40}
 .adm-accbtn:hover{background:#f3f4f8}
 .adm-av{width:34px;height:34px;border-radius:50%;background:#7351c0;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-.adm-accn{display:flex;flex-direction:column;align-items:flex-start;font-size:13px;font-weight:600;line-height:1.15}.adm-accn small{font-size:11px;color:#5d738d;font-weight:500}
+.adm-accn{display:flex;flex-direction:column;align-items:flex-start;font-size:13.5px;font-weight:600;line-height:1.2}.adm-accn small{font-size:12px;color:#5d738d;font-weight:500}
 .adm-accbtn>i{font-size:10px;color:#8a9bb0}
 @media(max-width:640px){.adm-accn,.adm-accbtn>i{display:none}.adm-accbtn{padding:4px}}
 .adm-menu{position:absolute;right:0;top:calc(100% + 6px);width:240px;background:#fff;border:1px solid #dfe4f1;border-radius:.6rem;box-shadow:0 12px 32px rgba(33,37,41,.14);padding:6px;z-index:90}
@@ -125,11 +125,11 @@ body.adm-noscroll{overflow:hidden}
 .adm-drawer{position:fixed;top:0;right:0;bottom:0;width:min(100vw,520px);background:#fff;z-index:141;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.2);animation:admIn .18s ease}
 @keyframes admIn{from{transform:translateX(30px);opacity:.4}}
 .adm-drawer-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid #eef1f7}
-.adm-drawer-h h2{font-size:17px;font-weight:700;color:#212529;margin:0}.adm-drawer-h p{margin:2px 0 0;font-size:12.5px;color:#5d738d}
+.adm-drawer-h h2{font-size:18px;font-weight:700;color:#212529;margin:0;letter-spacing:-.015em}.adm-drawer-h p{margin:2px 0 0;font-size:13px;color:#5d738d;font-weight:500}
 .adm-drawer-b{flex:1;overflow:auto;padding:16px 18px;display:grid;gap:18px;align-content:start}
 .adm-drawer-f{border-top:1px solid #eef1f7;padding:12px 18px;display:grid;gap:10px;background:#fbfbfd}
 .adm-dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13px;margin:0}.adm-dl dt{color:#5d738d}.adm-dl dd{margin:0;color:#212529;font-weight:500;min-width:0;overflow-wrap:anywhere}
-.adm-h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5d738d;font-weight:700;margin:0 0 8px}
+.adm-h3{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5d738d;font-weight:600;margin:0 0 8px}
 .kyc-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .kyc-doc{border:1px dashed #cdd5e3;border-radius:.5rem;padding:12px;min-height:96px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;background:#fafbfd}
 .kyc-doc.ok{border-style:solid;border-color:#b9e2c3;background:#f3fbf5}
