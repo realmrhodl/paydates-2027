@@ -1068,7 +1068,8 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 @media(max-width:1023px){body[data-page="dashboard"] .pdx-wrap,body[data-page="wallet"] .pdx-wrap,body[data-page="mijn-advertenties"] .pdx-wrap,body[data-page="berichten"] .pdx-wrap,body[data-page="kyc"] .pdx-wrap,body[data-page="account-instellingen"] .pdx-wrap,body[data-page="forum"] .pdx-wrap{padding-bottom:84px}}
 
 /* PDX-CAMS */
-.pd-cams{padding-bottom:48px}
+.pd-cams,.pd-cams-bar,.pd-cams-tools,.pd-cams-seg,.pd-cams-search,.pd-cams-search input,.pd-cams-nl,.pd-cams-nl-scroller,.pd-cams-grid,.pd-cams-join{box-sizing:border-box}
+.pd-cams{padding-bottom:48px;width:100%;max-width:100%;min-width:0}
 .pd-cams-h{margin-top:8px}
 .pd-cams-h h1{font-size:26px;font-weight:700;color:#212529;letter-spacing:-.03em;line-height:1.2;margin:0}
 @media(min-width:640px){.pd-cams-h h1{font-size:32px}}
@@ -1077,8 +1078,8 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .pd-cams-sep i{color:#7351c0}
 
 /* Sticky filter bar */
-.pd-cams-bar{position:relative;top:auto;z-index:25;margin-top:18px;padding:10px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border:1px solid #dfe4f1;border-radius:.9rem;box-shadow:0 8px 28px rgba(40,25,80,.07);display:grid;gap:10px}
-.pd-cams-seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;background:#f3f0f8;border-radius:999px;scroll-snap-type:x proximity;width:max-content;max-width:100%}
+.pd-cams-bar{position:relative;top:auto;z-index:25;margin-top:18px;padding:10px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border:1px solid #dfe4f1;border-radius:.9rem;box-shadow:0 8px 28px rgba(40,25,80,.07);display:grid;gap:10px;width:100%;max-width:100%;min-width:0}
+.pd-cams-seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;background:#f3f0f8;border-radius:999px;scroll-snap-type:x proximity;width:100%;max-width:100%;min-width:0}
 .pd-cams-seg::-webkit-scrollbar{display:none}
 .pd-cams-seg .pd-cams-chip{scroll-snap-align:start;border:0;background:transparent;min-height:36px;padding:0 14px;box-shadow:none}
 .pd-cams-seg .pd-cams-chip:hover{background:#fff;color:#5b3ba3}
@@ -1087,12 +1088,12 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .pd-cams-chip:hover{border-color:#c5b6e8;color:#5b3ba3}
 .pd-cams-chip.on,.pd-cams-chip[aria-pressed="true"]{background:#7351c0;border-color:#7351c0;color:#fff}
 .pd-cams-chip:focus-visible{outline:none;box-shadow:0 0 0 3px #7351c033}
-.pd-cams-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pd-cams-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;max-width:100%;min-width:0}
 @media(min-width:960px){
   .pd-cams-bar{position:sticky;top:3.5rem;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:10px 12px}
-  .pd-cams-seg{flex:none}
-  .pd-cams-tools{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
-  .pd-cams-search{flex:1 1 auto}
+  .pd-cams-seg{flex:0 1 auto;width:auto;max-width:46%}
+  .pd-cams-tools{flex:1 1 auto;min-width:0;width:auto;flex-wrap:nowrap}
+  .pd-cams-search{flex:1 1 auto;width:auto}
 }
 .pd-cams-nlbtn{background:#f3effb;border-color:#e4d8f6;color:#5b3ba3;white-space:nowrap}
 .pd-cams-nlbtn:hover{background:#ede6f8;border-color:#d4c4ef;color:#5b3ba3}
@@ -1102,12 +1103,12 @@ a.bg-\[\#7351c0\] .pd-cr{background:rgba(255,255,255,.24);color:#fff}
 .pd-cams-sort button:hover{color:#5b3ba3}
 .pd-cams-sort button.on,.pd-cams-sort button[aria-pressed="true"]{background:#fff;color:#5b3ba3;box-shadow:0 1px 3px rgba(40,25,80,.12)}
 .pd-cams-sort button:focus-visible{outline:none;box-shadow:0 0 0 3px #7351c033}
-.pd-cams-search{position:relative;flex:1 1 180px;min-width:0}
+.pd-cams-search{position:relative;flex:1 1 100%;width:100%;min-width:0;max-width:100%}
 .pd-cams-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8a94a6;font-size:13px;pointer-events:none}
-.pd-cams-search input{width:100%;min-height:40px;border:1px solid #dfe4f1;border-radius:999px;background:#fff;padding:0 14px 0 34px;font:inherit;font-size:14px;font-weight:500;color:#212529}
+.pd-cams-search input{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:40px;border:1px solid #dfe4f1;border-radius:999px;background:#fff;padding:0 14px 0 34px;font:inherit;font-size:14px;font-weight:500;color:#212529}
 .pd-cams-search input:focus{outline:none;border-color:#7351c0;box-shadow:0 0 0 3px #7351c022}
 @media(max-width:639px){
-  .pd-cams-search{flex:1 1 100%}
+  .pd-cams-search{flex:1 1 100%;width:100%}
   .pd-cams-nlbtn{min-height:36px}
 }
 .pd-cams-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-top:14px;font-size:13px;color:#5d738d;font-weight:500;font-variant-numeric:tabular-nums}
@@ -1181,9 +1182,9 @@ a.pd-cams-card:active{transform:scale(.985)}
 .pd-cams-nl-h h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.03em;color:#212529;line-height:1.3;display:flex;align-items:center;gap:8px}
 .pd-cams-nl-h h2:before{content:"";width:8px;height:8px;border-radius:50%;background:#e03131;box-shadow:0 0 0 4px rgba(224,49,49,.18);flex:none}
 .pd-cams-nl-count{font-size:12.5px;font-weight:700;color:#5b3ba3;background:#f3effb;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.pd-cams-nl-scroller{position:relative;margin:0 -4px}
+.pd-cams-nl-scroller{position:relative;margin:0;width:100%;max-width:100%;min-width:0;overflow:hidden}
 .pd-cams-nl-scroller:after{content:"";position:absolute;top:0;right:0;bottom:10px;width:28px;pointer-events:none;background:linear-gradient(90deg,transparent,#edf0f7)}
-.pd-cams-nl-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d4c4ef transparent;-webkit-overflow-scrolling:touch;padding:2px 4px 12px;scroll-snap-type:x mandatory}
+.pd-cams-nl-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d4c4ef transparent;-webkit-overflow-scrolling:touch;padding:2px 4px 12px;scroll-snap-type:x mandatory;max-width:100%;min-width:0}
 .pd-cams-nl-card{flex:0 0 156px;width:156px;scroll-snap-align:start}
 .pd-cams-nl-card .pd-cams-subline,.pd-cams-nl-card .pd-cams-tags,.pd-cams-nl-card .pd-cams-badges{display:none}
 .pd-cams-nl-card .pd-cams-name{font-size:13px}

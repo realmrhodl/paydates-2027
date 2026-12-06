@@ -241,7 +241,7 @@ function emptyHTML(kind){
     pending:{t:'Live cams worden geladen',p:'Even geduld, we halen de cammers op die nu online zijn.'},
     error:{t:'Live cams zijn even niet beschikbaar',p:'De live lijst kon nu niet worden opgehaald. Je kunt wel direct naar de cams gaan, of het later opnieuw proberen.'},
     zero:{t:'Geen live cams voor deze filters',p:'Pas je filters of zoekterm aan, of bekijk alle live cams.'},
-    zeroNl:{t:'Nu geen Nederlandstalige cams live',p:'Er zijn op dit moment geen cammers met Nederlands of Vlaams, en geen uit Nederland of België. Zet het filter uit om alle live cams te zien, of kijk later nog eens.'}
+    zeroNl:{t:'Nu geen Nederlandstalige cams live',p:'Er zijn op dit moment geen Nederlandstalige cams live, en geen uit Nederland of België. Zet het filter uit om alle live cams te zien, of kijk later nog eens.'}
   };
   const m=map[kind]||map.pending;
   const retry=kind==='error'?'<button type="button" class="pd-cams-retry" data-cams-retry>Opnieuw proberen</button>':'';

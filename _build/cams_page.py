@@ -6,13 +6,13 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from layout import page, crumbs
 
 TITLE = "Live cams | Paydates.nl"
-DESC = "Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands/Vlaams."
+DESC = "Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands."
 SEO = """<!-- pd-seo -->
 <link rel="canonical" href="https://paydates.nl/cams.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://paydates.nl/cams.html">
 <meta property="og:image" content="https://paydates.nl/img/og/paydates-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Live cams | Paydates.nl">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Live cams | Paydates.nl"><meta name="twitter:description" content="Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands/Vlaams."><meta name="twitter:image" content="https://paydates.nl/img/og/paydates-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Live cams | Paydates.nl"><meta name="twitter:description" content="Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands."><meta name="twitter:image" content="https://paydates.nl/img/og/paydates-default.jpg">
 <!-- /pd-seo -->"""
 
 chips = "".join(
@@ -35,7 +35,7 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
     <div class="pd-cams-bar" data-cams-bar>
       <div class="pd-cams-seg" role="group" aria-label="Filter op soort">%s</div>
       <div class="pd-cams-tools">
-        <button type="button" class="pd-cams-chip pd-cams-nlbtn" data-cams-nl aria-pressed="false" aria-label="Alleen cams uit Nederland, België of met Nederlands of Vlaams">Nederlands/Vlaams</button>
+        <button type="button" class="pd-cams-chip pd-cams-nlbtn" data-cams-nl aria-pressed="false" aria-label="Alleen cams uit Nederland, België of met Nederlands">Nederlands</button>
         <div class="pd-cams-sort" role="group" aria-label="Sorteren">
           <button type="button" class="on" data-cams-sort="popular" aria-pressed="true">Populair</button>
           <button type="button" data-cams-sort="new" aria-pressed="false">Nieuw</button>
