@@ -1,24 +1,45 @@
 #!/usr/bin/env python3
 """Genereert cams.html (live cams). Niet via all.sh aanroepen."""
-import os, sys
+import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from layout import page, crumbs
 
-TITLE = "Live cams | Paydates.nl"
-DESC = "Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands."
-SEO = """<!-- pd-seo -->
-<link rel="canonical" href="https://paydates.nl/cams.html">
+TITLE = "Live cams – Nederlandse cammers live | Paydates.nl"
+DESC = "Kijk live cams op Paydates. Filter op vrouwen, mannen, trans, stellen of Nederlandse cammers. Via een partnerlink open je de room die nu online is. Alleen 18+."
+CANON = "https://paydates.nl/cams.html"
+OG_IMG = "https://paydates.nl/img/og/paydates-default.jpg"
+ld_page = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": TITLE,
+    "description": DESC,
+    "url": CANON,
+    "inLanguage": "nl-NL",
+    "isPartOf": {"@type": "WebSite", "name": "Paydates.nl", "url": "https://paydates.nl/"},
+}
+ld_crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paydates.nl/"},
+        {"@type": "ListItem", "position": 2, "name": "Cams", "item": CANON},
+    ],
+}
+SEO = f"""<!-- pd-seo -->
+<link rel="canonical" href="{CANON}">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL">
-<meta property="og:url" content="https://paydates.nl/cams.html">
-<meta property="og:image" content="https://paydates.nl/img/og/paydates-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Live cams | Paydates.nl">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Live cams | Paydates.nl"><meta name="twitter:description" content="Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands."><meta name="twitter:image" content="https://paydates.nl/img/og/paydates-default.jpg">
-<!-- /pd-seo -->"""
+<meta property="og:url" content="{CANON}">
+<meta property="og:image" content="{OG_IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{TITLE}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{TITLE}"><meta name="twitter:description" content="{DESC}"><meta name="twitter:image" content="{OG_IMG}">
+<!-- /pd-seo -->
+<script type="application/ld+json">{json.dumps(ld_crumbs, ensure_ascii=False, separators=(',', ':'))}</script>
+<script type="application/ld+json">{json.dumps(ld_page, ensure_ascii=False, separators=(',', ':'))}</script>"""
 
 chips = "".join(
     '<button type="button" class="pd-cams-chip%s" data-cams-g="%s" aria-pressed="%s">%s</button>'
     % ((" on" if k == "all" else ""), k, ("true" if k == "all" else "false"), lbl)
-    for k, lbl in (("all", "Alle"), ("f", "Vrouwen"), ("m", "Mannen"), ("s", "Trans"), ("c", "Stellen"))
+    for k, lbl in (("all", "Alle"), ("f", "Vrouwen"), ("m", "Mannen"), ("t", "Trans"), ("c", "Stellen"))
 )
 
 body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
@@ -27,8 +48,7 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
     <header class="pd-cams-h">
       <div>
         <h1>Live cams</h1>
-        <p class="pd-cams-lead">Bekijk cammers die op dit moment live zijn. Deze sectie staat los van de escortadvertenties op Paydates.</p>
-        <div class="pd-cams-sep"><i class="fa fa-video"></i> Geen escortoverzicht &middot; alleen live cams</div>
+        <p class="pd-cams-lead">Kijk naar cammers die nu live zijn, met een filter voor Nederlandse cams.</p>
       </div>
     </header>
     <div id="camsNl" class="pd-cams-nl" hidden></div>
@@ -43,7 +63,7 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
         <label class="pd-cams-search"><i class="fa fa-magnifying-glass"></i><input type="search" data-cams-q placeholder="Zoek op naam of tag&hellip;" autocomplete="off" enterkeyhint="search" aria-label="Zoek op naam of tag"></label>
       </div>
     </div>
-    <div class="pd-cams-meta"><span id="camsStatus"></span></div>
+    <div class="pd-cams-meta"><h2 class="pd-cams-grid-h">Live overzicht</h2><span id="camsStatus"></span></div>
     <div id="camsEmpty"></div>
     <div id="camsGrid" class="pd-cams-grid" aria-live="polite"></div>
     <div id="camsMore" class="pd-cams-more" hidden><button type="button" data-cams-more>Meer live cams</button></div>
@@ -62,7 +82,7 @@ body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
       </div>
     </aside>
     <p class="pd-cams-disc">Links op deze pagina zijn partnerlinks. Als je via zo&rsquo;n link een account opent, kan Paydates daar een vergoeding voor ontvangen. Dat kost jou niets. Deze sectie is geen onderdeel van de escortadvertenties.</p>
-    <noscript><div class="pd-cams-empty"><h2>Live cams</h2><p>Zet JavaScript aan om de live lijst te zien, of ga direct naar de cams.</p><p class="pd-cams-actions"><a class="pd-cams-cta" href="https://chaturbate.com/in/?tour=YSRU&amp;campaign=dO72t&amp;track=paydates-cams" target="_blank" rel="sponsored noopener">Bekijk live cams</a></p></div></noscript>
+    <noscript><div class="pd-cams-empty"><p>Zet JavaScript aan om de live lijst te zien, of ga direct naar de cams.</p><p class="pd-cams-actions"><a class="pd-cams-cta" href="https://chaturbate.com/in/?tour=YSRU&amp;campaign=dO72t&amp;track=paydates-cams" target="_blank" rel="sponsored noopener">Bekijk live cams</a></p></div></noscript>
   </div>
 </div>""" % (crumbs([("Cams", None)]), chips)
 
