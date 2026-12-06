@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Genereert cams.html (live cams). Niet via all.sh aanroepen."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+from layout import page, crumbs
+
+TITLE = "Live cams | Paydates.nl"
+DESC = "Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands/Vlaams."
+SEO = """<!-- pd-seo -->
+<link rel="canonical" href="https://paydates.nl/cams.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://paydates.nl/cams.html">
+<meta property="og:image" content="https://paydates.nl/img/og/paydates-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Live cams | Paydates.nl">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Live cams | Paydates.nl"><meta name="twitter:description" content="Bekijk live cams, los van de escortadvertenties op Paydates.nl. Filter op vrouwen, mannen, trans, stellen of Nederlands/Vlaams."><meta name="twitter:image" content="https://paydates.nl/img/og/paydates-default.jpg">
+<!-- /pd-seo -->"""
+
+chips = "".join(
+    '<button type="button" class="pd-cams-chip%s" data-cams-g="%s" aria-pressed="%s">%s</button>'
+    % ((" on" if k == "all" else ""), k, ("true" if k == "all" else "false"), lbl)
+    for k, lbl in (("all", "Alle"), ("f", "Vrouwen"), ("m", "Mannen"), ("s", "Trans"), ("c", "Stellen"))
+)
+
+body = """<div class="max-w-[1280px] mx-auto px-3 lg:px-6 py-5">
+  %s
+  <div class="pd-cams">
+    <header class="pd-cams-h">
+      <div>
+        <h1>Live cams</h1>
+        <p class="pd-cams-lead">Bekijk cammers die op dit moment live zijn. Deze sectie staat los van de escortadvertenties op Paydates.</p>
+        <div class="pd-cams-sep"><i class="fa fa-video"></i> Geen escortoverzicht &middot; alleen live cams</div>
+      </div>
+    </header>
+    <div class="pd-cams-bar">
+      <div class="pd-cams-chips" role="group" aria-label="Filter op soort">%s</div>
+      <div class="pd-cams-row">
+        <button type="button" class="pd-cams-chip" data-cams-nl aria-pressed="false">Nederlands/Vlaams</button>
+        <span class="pd-cams-label">Sorteren</span>
+        <button type="button" class="pd-cams-chip on" data-cams-sort="popular" aria-pressed="true">Populair</button>
+        <button type="button" class="pd-cams-chip" data-cams-sort="new" aria-pressed="false">Nieuw</button>
+        <label class="pd-cams-search"><i class="fa fa-magnifying-glass"></i><input type="search" data-cams-q placeholder="Zoek op naam of tag&hellip;" autocomplete="off" enterkeyhint="search" aria-label="Zoek op naam of tag"></label>
+      </div>
+    </div>
+    <div class="pd-cams-meta"><span id="camsStatus"></span></div>
+    <div id="camsEmpty"></div>
+    <div id="camsGrid" class="pd-cams-grid" aria-live="polite"></div>
+    <div id="camsMore" class="pd-cams-more" hidden><button type="button" data-cams-more>Meer live cams</button></div>
+    <p class="pd-cams-disc">Links op deze pagina zijn partnerlinks. Als je via zo&rsquo;n link een account opent, kan Paydates daar een vergoeding voor ontvangen. Dat kost jou niets. Deze sectie is geen onderdeel van de escortadvertenties.</p>
+    <noscript><div class="pd-cams-empty"><h2>Live cams worden binnenkort gekoppeld</h2><p>Zet JavaScript aan om live cams te zien zodra de koppeling live is.</p></div></noscript>
+  </div>
+</div>""" % (crumbs([("Cams", None)]), chips)
+
+page("cams.html", TITLE, DESC, body, "cams", scripts='<script src="assets/cams.js"></script>', extra_head=SEO)
+print("cams.html geschreven")

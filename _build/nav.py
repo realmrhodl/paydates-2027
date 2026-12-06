@@ -8,7 +8,7 @@ CHAT_BADGE=''  # geen nep-online-teller tot er echte data is
 NAV=[('vrouwen','vrouwen.html','Vrouwen'),('mannen','mannen.html','Mannen'),('trans shemales','trans.html','Trans'),
      ('stellen','stellen.html','Stellen'),('agency','agency.html','Agencies'),
      ('videos','videos.html',"Video's"),('chatten','chatten.html','<i class="fa fa-comments mr-1 text-pd"></i>Chatten'+CHAT_BADGE),
-     ('nieuws','nieuws.html','Nieuws'),('forum','forum.html','Forum')]
+     ('nieuws','nieuws.html','Nieuws'),('forum','forum.html','Forum'),('cams','cams.html','Cams')]
 
 # Meer: Jobs + informatieve pagina's
 MEER=[('Informatie',[('seksclubs.html','fa-building','Seksclubs &amp; Privéhuizen'),('pornsterren.html','fa-clapperboard','Pornsterren'),('jobs.html','fa-briefcase','Werken bij een seksbedrijf'),('partners.html','fa-bag-shopping','Erotische webshops'),('woordenboek.html','fa-book','Woordenboek'),

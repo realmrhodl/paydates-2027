@@ -121,12 +121,86 @@ R.instellingen=function(){
       <div><label class="pdx-lbl">Looptijd advertentie (dagen)</label><input class="pdx-in" type="number" name="adDays" value="${d.settings.adDays}"></div>
       <label class="pdx-opt"><input type="checkbox" name="modRequired" ${d.settings.modRequired?'checked':''}> Moderatie verplicht voor nieuwe/gewijzigde advertenties</label>
       <button class="pdx-btn pd">Opslaan</button></div></form></div>
-    <div class="pdx-card"><div class="pdx-card-h">Gegevens</div><div class="pdx-card-b pdx-row"><button class="pdx-btn" id="ex"><i class="fa fa-download"></i> Export gegevens (JSON, zonder wachtwoorden)</button></div></div>`;
+    <div class="pdx-card"><div class="pdx-card-h">Gegevens</div><div class="pdx-card-b pdx-row"><button class="pdx-btn" id="ex"><i class="fa fa-download"></i> Export gegevens (JSON, zonder wachtwoorden)</button></div></div>`+camsSettingsCard();
     $$('[data-f]').forEach(x=>x.onchange=()=>{if(LOCK[x.dataset.f]){x.checked=false;return;}const d2=db();d2.flags[x.dataset.f]=x.checked;save(d2);audit('flag',x.dataset.f,String(x.checked));toast('Opgeslagen');});
     $('#fS').onsubmit=e=>{e.preventDefault();const f=e.target;if(/^info@/i.test(f.supportEmail.value))return toast('Gebruik support@, niet info@');const d2=db();d2.settings.siteName=f.siteName.value;d2.settings.supportEmail=f.supportEmail.value;d2.settings.minAgeAdvertiser=+f.minAgeAdvertiser.value;d2.settings.adDays=Math.max(1,+f.adDays.value);d2.settings.modRequired=f.modRequired.checked;save(d2);audit('settings','algemeen','');toast('Opgeslagen');};
     $('#ex').onclick=()=>{const d2=db();const c=JSON.parse(JSON.stringify(d2));c.users.forEach(u=>delete u.pw);dl('paydates-db.json',JSON.stringify(c,null,2));audit('export','database','JSON');};
+    bindCamsSettings();
   }
   draw();
+};
+
+/* ---------- cams koppeling ---------- */
+function camsSettingsCard(){
+  let st=null; try{st=JSON.parse(localStorage.getItem('pd-cams-status')||'null')}catch(e){}
+  let wm='',proxy=''; try{wm=localStorage.getItem('pd-cams-wm')||'';proxy=localStorage.getItem('pd-cams-proxy')||''}catch(e){}
+  const {fmtDT}=P;
+  let status='Nog niet opgehaald.';
+  if(!wm.trim()&&!proxy.trim()) status='Nog niet gekoppeld: vul een wm-code of een proxy-URL in. Zonder dat toont /cams een lege staat, zonder nepruimtes.';
+  if(st&&st.at){
+    const when=fmtDT(st.at);
+    if(st.ok) status=when+' · gelukt · '+(st.count||0)+' live rooms · bron: '+(st.source||'—');
+    else status=when+' · mislukt'+(st.error?(' · '+st.error):'')+(st.reason==='niet-gekoppeld'?' · geen wm-code of proxy':'');
+  }
+  return `<form class="pdx-card" id="fCams"><div class="pdx-card-h">Cams</div><div class="pdx-card-b pdx-f">
+    <p class="pdx-small pdx-muted">Koppeling voor de pagina <a href="../cams.html?pd18=1" target="_blank" rel="noopener">/cams</a>. De wm-code en proxy-URL worden in deze browser bewaard (localStorage) tot de echte server live is. Zet de wm-code leeg en gebruik een proxy zodra V3 draait, zodat de code niet in de frontend staat.</p>
+    <div><label class="pdx-lbl">Affiliate-code (wm)</label><input class="pdx-in" name="wm" value="${esc(wm)}" autocomplete="off" spellcheck="false" placeholder="Nog niet ingevuld"></div>
+    <div><label class="pdx-lbl">Proxy-URL (optioneel)</label><input class="pdx-in" name="proxy" value="${esc(proxy)}" autocomplete="off" spellcheck="false" placeholder="/api/cams.json"></div>
+    <div class="pdx-small"><b>Laatste ophaalpoging</b><div class="pdx-muted" id="camsStatusLine" style="margin-top:4px">${esc(status)}</div></div>
+    <div class="pdx-row"><button class="pdx-btn pd" type="submit">Opslaan</button><button class="pdx-btn" type="button" id="camsTest">Test ophalen</button></div>
+  </div></form>`;
+}
+function bindCamsSettings(){
+  const form=$('#fCams'); if(!form) return;
+  const {toast}=P;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const wm=form.wm.value.trim(), proxy=form.proxy.value.trim();
+    try{localStorage.setItem('pd-cams-wm',wm);localStorage.setItem('pd-cams-proxy',proxy);}catch(err){return toast('Kon niet opslaan in deze browser');}
+    audit('settings','cams',proxy?('proxy '+proxy):(wm?'wm ingesteld':'ontkoppeld'));
+    toast('Opgeslagen');
+  };
+  const btn=$('#camsTest');
+  if(btn) btn.onclick=async()=>{
+    const wm=form.wm.value.trim(), proxy=form.proxy.value.trim();
+    try{localStorage.setItem('pd-cams-wm',wm);localStorage.setItem('pd-cams-proxy',proxy);}catch(e){}
+    const line=$('#camsStatusLine');
+    if(line) line.textContent='Bezig met ophalen…';
+    btn.disabled=true;
+    let url='';
+    if(proxy) url=proxy;
+    else if(wm) url='https://chaturbate.com/affiliates/api/onlinerooms/?format=json&wm='+encodeURIComponent(wm);
+    if(!url){
+      const st={at:Date.now(),ok:false,reason:'niet-gekoppeld',source:'',count:0,error:'Geen wm-code en geen proxy-URL'};
+      try{localStorage.setItem('pd-cams-status',JSON.stringify(st))}catch(e){}
+      if(line) line.textContent='Nog niet gekoppeld: vul een wm-code of een proxy-URL in.';
+      btn.disabled=false; return;
+    }
+    try{
+      const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),12000);
+      const res=await fetch(url,{credentials:'omit',cache:'no-store',signal:ctrl.signal});
+      clearTimeout(t);
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      const list=Array.isArray(data)?data:(Array.isArray(data.rooms)?data.rooms:Array.isArray(data.results)?data.results:null);
+      if(!list) throw new Error('Ongeldig antwoord');
+      const st={at:Date.now(),ok:true,reason:'ok',source:proxy?'proxy':'direct',count:list.length,error:''};
+      try{localStorage.setItem('pd-cams-status',JSON.stringify(st))}catch(e){}
+      if(line) line.textContent=P.fmtDT(st.at)+' · gelukt · '+list.length+' live rooms · bron: '+st.source;
+      toast('Feed opgehaald');
+    }catch(err){
+      const msg=(err&&err.name==='AbortError')?'timeout':((err&&err.message)||'netwerk');
+      const st={at:Date.now(),ok:false,reason:'fetch',source:proxy?'proxy':'direct',count:0,error:String(msg)};
+      try{localStorage.setItem('pd-cams-status',JSON.stringify(st))}catch(e){}
+      if(line) line.textContent=P.fmtDT(st.at)+' · mislukt · '+String(msg);
+      toast('Ophalen mislukt');
+    }
+    btn.disabled=false;
+  };
+}
+R.cams=function(){
+  main().innerHTML=head('Cams','Instellingen voor de live-cams-pagina. Zonder wm-code of proxy toont /cams een nette lege staat, zonder nepruimtes.',`<a class="pdx-btn" href="../cams.html?pd18=1" target="_blank" rel="noopener"><i class="fa fa-arrow-up-right-from-square"></i> Naar /cams</a>`)+camsSettingsCard();
+  bindCamsSettings();
 };
 
 /* ---------- auditlog ---------- */
